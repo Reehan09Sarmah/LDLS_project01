@@ -1,0 +1,7 @@
+models/hf/mamba2-1.3b/pytorch_model.bin: OK
+got models/hf/llama-3.2-1b/config.json
+got models/hf/llama-3.2-1b/generation_config.json
+got models/hf/llama-3.2-1b/special_tokens_map.json
+got models/hf/llama-3.2-1b/tokenizer_config.json
+models/hf/llama-3.2-1b/tokenizer.json: OK
+models/hf/llama-3.2-1b/model.safetensors: OK
