@@ -1,0 +1,52 @@
+{
+  "written": "2026-11-11T23:48+05:30, before any kernel code or measurement existed",
+  "rule": "an element passes if |ours - ref| <= atol + rtol * |ref|; a check passes only if every element of y and of the state passes at every step",
+  "steps": 1000,
+  "seed": 20261112,
+  "vs_ggml": {
+    "ref": "ggml SSM_SCAN, fp32, same build",
+    "atol": 1e-6,
+    "rtol": 1e-5,
+    "compare": ["y", "state"],
+    "every_step": true,
+    "expect": "state bit-identical (same operation order); y may differ only by summation order",
+    "why": "both sides are fp32 with the same formulas, so only reduction order can differ"
+  },
+  "vs_torch_f64": {
+    "ref": "state-spaces/mamba selective_state_update_ref run in float64",
+    "atol": 1e-5,
+    "rtol": 1e-4,
+    "compare": ["y", "state"],
+    "every_step": true,
+    "expect": "ggml and our kernel show the same error against float64",
+    "why": "measures fp32 rounding against an exact reference; 1000 steps without decay can add up to about 1000 roundings of 6e-8 each"
+  },
+  "bonus_vs_torch_f64": {
+    "ref": "state-spaces/mamba mamba3_siso_step_ref and mamba3_MIMO_step_ref run in float64",
+    "atol": 1e-5,
+    "rtol": 1e-4,
+    "compare": ["out", "ssm_state", "angle_state", "k_state", "v_state"],
+    "every_step": true,
+    "why": "same reasoning as vs_torch_f64; cos, sin and exp add at most a few roundings per step"
+  },
+  "policy": {
+    "repeats": 3,
+    "warmup_runs": 1,
+    "cv_max": 0.05,
+    "max_reruns": 2,
+    "drop_outliers": false,
+    "timing_sample_min_ms": 1.0,
+    "start_temp_max_c": 60,
+    "run_temp_max_c": 95,
+    "start_load_max": 0.5,
+    "start_mem_min_gib": 4.0,
+    "swap_delta_max": 0,
+    "throttle_delta_max": 0,
+    "charger_required": true,
+    "epp_required": "performance",
+    "canary_every": 20,
+    "canary_drift_max": 0.05,
+    "kernel_rss_max_gib": 0.5,
+    "model_rss_max_gib": 4.5
+  }
+}

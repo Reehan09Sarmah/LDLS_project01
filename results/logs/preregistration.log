@@ -1,0 +1,70 @@
+2026-11-11T23:48:18+05:30
+b3e4aba9b961a452371136776256bc2dff1efa7d93b989e07cdec0663bafc3a6  config/check.json
+5114745320a47147f3c59a20e8b45db9ef8cbc2656fe9180f96d0d4257dacca9  config/sweep.json
+ls: cannot access 'kernel': No such file or directory
+ls: cannot access 'tools': No such file or directory
+ls: cannot access 'bench': No such file or directory
+2026-11-11T23:48:28+05:30
+change: corrected the 'written' time field in both files from 23:55 to 23:48 (the real time); no rule, tolerance or grid value changed
+984a8ad6d2cc2a319c2c71fa1f282920db8f00e5044a4f3ba441d6c51cda912d  config/check.json
+9d8c51e9f708a8eb02242c241bb8973c6cc86dc186badec81b02fa52e1d8754c  config/sweep.json
+2026-11-12T00:03:39+05:30
+change: added kernel variant 'pair' (two rows per pass sharing the B and C loads), written after the kernel code and before any timing run (results/raw/kernel.csv did not exist); tolerances and policy unchanged
+984a8ad6d2cc2a319c2c71fa1f282920db8f00e5044a4f3ba441d6c51cda912d  config/check.json
+502ba50015fb3761106f3ba0bc50e4a8e7b00eb39ea58ebf39147def6dd1f5ef  config/sweep.json
+2026-11-12T00:30:51+05:30
+contingency, written before the throttle probe and before any timing run: if a light probe (4 threads, one physical core each, started at <= 60 C, run of <= 10 s) increases the throttle counters, the 'throttle' flag is redefined as: counter increased AND the lowest sampled frequency of the pinned cores fell below the 2.8 GHz base clock. The raw counter delta stays in every row. If the probe shows no increase, the rule stays as written (any increase flags the run).
+2026-11-12T04:37:24+05:30
+change: added the 'roof' grid (read-only bandwidth over 12 working-set sizes and AVX2 FMA peak, at 1, 2, 3, 4 and 8 threads, 3 repeats) for the roofline ceilings required by PLAN 5.4 and RUBRIC B3.6/E36; no roof run existed (results/raw/roof.csv absent); tolerances and policy unchanged
+984a8ad6d2cc2a319c2c71fa1f282920db8f00e5044a4f3ba441d6c51cda912d  config/check.json
+c75716b36d7e9c38ccd3a494cf3d8505be3c7afa55a4c55e7f3592a17434d12d  config/sweep.json
+2026-11-12T04:39:31+05:30
+throttle probe result (results/logs/throttle_probe.log): 4 threads on CPUs 0-3 for 4.5 s, start 51 C, max 79 C, throttle counter delta 0, lowest core frequency 3.2 GHz. Per the contingency logged at 00:30, the rule stays as written: any throttle-counter increase flags a run. Cooling from 77 C to 52 C takes about 2 s.
+kernel.csv and model.csv do not exist yet: no kernel or model timing has been taken
+bb779369a522f0f4b072ad86b037bf7f6a84995f51591d2a4eafa893162a69e3 results/predictions/kernel_bytes.csv
+4abdbd65e43e669127cecd43b7ba4307aa927d0f0ea00a677f2868ce6284d61b results/predictions/model_bytes.csv
+adb930ae12e935875298b7c5de9643ed0ebe1080b967d6ac7e54c4f135e944dd results/predictions/README.md
+2026-11-12T04:43:31+0530
+2026-11-12T18:08:00+05:30
+deviation approved by the team: a run whose only rerun-worthy flag is 'throttle' is no longer rerun. Reason: under sustained 4-core load this laptop throttles in every run; all 9 completed laptop reference attempts (pp512 and tg128, flash attention on and off) were throttle-flagged (10,000+ events each, mean frequency 3.18-3.31 GHz, minimum 2.86 GHz), so reruns cannot produce an unthrottled result and only triple the machine time. Every row keeps its throttle flag, its throttle count and its sampled frequency; charger, power mode, swap, overheating (> 95 C), crash and parse failures are still rerun up to 2 times. Applies to all runs after this time; the report states it as a deviation. config/check.json is unchanged.
+2026-11-12T21:33:54+05:30
+spread rule for kernel cells, approved by the team before any rerun. It applies cv_max 0.05 and max_reruns 2 of config/check.json, which bench/run.py had applied only to health flags:
+- a cell is (shape, residency, variant, threads). Its value for a repeat is us_per_step of the last attempt of that repeat that has a value. CV = sample standard deviation / mean over its 3 repeats.
+- round 1 reruns, as a whole (3 new repeats, same command and seeds), every cell of results/raw/kernel.csv with CV > 0.05. Round 2 reruns, as a whole, every round-1 cell whose round-1 CV is still > 0.05. There is no round 3.
+- reruns are written to results/raw/kernel-rerun.csv with a 'round' column. kernel.csv is not changed. Health-flag reruns inside a round follow the existing rules.
+- the reported value of a cell is its last round (round 0 = kernel.csv). No round is chosen for being better and nothing is dropped. A cell still over 0.05 after its last round is reported with the flag 'cv' and a reason.
+- run order inside a round follows the original sweep (shape, residency, threads, repeat, variant), restricted to the selected cells. Canary at the start and end of each round and every 20 runs.
+- at the time of writing, 137 of 300 cells are over 0.05 (90 of 150 in cache, 47 of 150 in DRAM).
+2026-11-12T22:38:12+05:30
+deviation approved by the team: the whole kernel grid is measured a second time (sweep 2) after profiling, under the conditions of the spread reruns. Reason: the canary (same kernel, same settings) had a median of 41.5 us/step during the first kernel sweep (18:11-19:26 on 12 Nov, range 32.7-62.6) and 33.2 us/step during the spread reruns (22:16-22:31, range 32.0-44.8). Rerun cells came out at 0.80x (cache) and 0.85x (DRAM) of their first-sweep median but about 1.0x of their fastest first-sweep repeat, so the first sweep was slowed broadly, not only in its noisy cells. A desktop app ran in the background until 19:46. Mixing first-sweep cells with rerun cells could bias comparisons by up to about 20%.
+- sweep 2 uses the same grid, commands, seeds, run order and health rules as the first sweep. It is written to results/raw/kernel2.csv; its log files start with kernel2-.
+- the spread rule logged at 21:33:54 applies to sweep 2 unchanged; its reruns go to results/raw/kernel2-rerun.csv.
+- sweep 2 with its spread reruns is the reported kernel data. The first sweep and its reruns stay in the raw data, and the report shows them as the first, noisier sweep, with the canary evidence.
+- this was decided before any sweep-2 timing existed; no sweep-2 result is chosen or dropped because of its value.
+2026-11-12T23:59:08+05:30
+added diagnostic, approved by the team: a heat check (bench/heatcheck.py), run once after spread2 ends, taking about 10 minutes. It measures no grid cell and replaces no data. Reason: sweep 2 gives the same cell medians as the first sweep (0.99x in cache and 0.96x in DRAM, median over the 282 cells complete at 23:42), so the background app mentioned in the 22:38:12 entry did not slow the first sweep in any way we can see. Slow cache runs instead track recent load: over all cache runs so far (first sweep, its reruns and sweep 2), a run is at least 15% slower than the best run of its cell in 6% of runs that start at a 1-minute load average below 2, in 32% at 2-4 and in 54% at 4 or more. The check tests this directly.
+- 3 cycles. Each cycle: one heavy sweep run (the sweep command for mamba2-2.7b, dram, ggml_plus_copy, 8 threads, rep 0; about 40 s; started after the usual cool-down); then 3 canary runs at once (hot); then the usual cool-down to 60 C and 3 canary runs (cooled); then 60 s with nothing running and 3 canary runs (idle). Canary runs within a group are 2 s apart.
+- the canary is the sweep canary (avx2, 64 heads, 1 layer, 4 threads, 1,000 steps), wrapped in perf stat (cycles and task-clock), which gives its mean clock in GHz.
+- after the cycles: 30 s with nothing running, then the system-wide memory traffic (uncore_imc data_reads and data_writes) over 20 s, as an estimate of the background traffic inside the per-token and per-step DRAM figures.
+- outputs: results/raw/heatcheck.csv, results/raw/background_traffic.csv, results/raw/perf/heat/, results/logs/heat.log.
+- decision rule: the explanation is supported if the median of the 9 cooled canaries is at least 5% slower than the median of the 9 idle canaries. If it is supported, a median clock lower by at least half that fraction points to the clock as the cause. Otherwise the report says the cause is not established. The hot canaries show the size of the effect right after heavy work.
+- the background rate is shown next to the raw traffic figures as a stated adjustment; the raw figures stay as measured.
+2026-11-13T00:53:41+05:30
+added measurement, approved by the team: the timing half of RUBRIC E07 (subnormal states, with and without flush-to-zero), run once now (bench/subnormal.py). It measures no grid cell and replaces no data. The correctness half already exists (check.csv, case E07).
+- settings: mamba2-1.3b layer shape, 1 layer (state in cache), 4 threads, 1,000 steps after 100 warm-up steps, seed 20261112 + rep, as in the sweeps.
+- inputs: --scale 1 (normal values, as in the sweeps) and --scale 1e-39 (state and x in the subnormal range, as check.py case E07).
+- kernels: ggml (the operator alone), our avx2 and our fused.
+- flush-to-zero off and on, meaning both FTZ and DAZ. Our kernels: --ftz 0 or 1 (each worker thread clears or sets both bits). ggml has no switch of its own, so "on" for ggml means tools/ftz.c preloaded (LD_LIBRARY_PATH=build, LD_PRELOAD=libftz.so), which sets both bits in the main thread at start; every OpenMP thread inherits them (checked: MXCSR 0x9fc0 in all threads). The benchmark binary is unchanged.
+- 3 repeats; order: repeat, then kernel, then scale, then flush mode. Health rules, reruns and the canary as in the sweeps (run.measure).
+- outputs: results/raw/subnormal.csv, results/logs/subnormal.log, results/logs/runs/subnormal-*.
+- prediction: without flush-to-zero, subnormal inputs slow every kernel by at least 2x against normal inputs; with flush-to-zero, subnormal runs are within 10% of normal runs. Results are not compared here, because flush-to-zero changes them by design; equality under the same mode is covered by check.csv.
+2026-11-13T01:59:45+05:30
+added checks, approved by the team (review findings R-05 and R-16), run once now. They measure no grid cell and replace no data.
+- R-05: scripts/hardware.sh writes results/env/hardware.txt: lscpu, cache sizes, the SMT sibling map, memory, kernel, OS, compiler, frequency driver, governor, power preference and transparent huge pages. RAM speed and channels need sudo dmidecode, which the user runs. test-backend-ops from our llama.cpp build runs SSM_SCAN in test mode (results/logs/op_test.log) and in perf mode with CSV output (results/raw/op_test.csv).
+- R-16: bench/buffers.py loads each mamba2-1.3b quant once with llama-completion (mmap, 4 threads, context 1,024, 8 generated tokens, no warm-up). It records every reported buffer size and the peak RSS (results/raw/buffers.csv, results/logs/buffers-*.log), to explain the decode RSS.
+- prediction (R-16): Q4_K_M shows a CPU_REPACK buffer of several hundred MiB next to the mapped file, and Q8_0 shows little or none; RSS is about the mapped file plus the repacked copy plus the compute and state buffers.
+2026-11-13T07:48:17+05:30
+added check, approved by the team (second review findings P-04 and P-02), run once now. It measures no grid cell and replaces no data.
+- P-04 sample outputs: build/capture (our own tool, greedy decoding) for 3 fixed prompts ("The history of the city", "Photosynthesis is the process by which", "To make a cup of tea, first") x 2 quants (Q4_K_M, Q8_0), 64 generated tokens, 4 threads, no layer capture (--layers ""). Outputs: results/raw/samples/<quant>-<i>/meta.json (prompt and generated token IDs) and generated.txt, one row per run in results/raw/samples.csv (failed runs included), logs results/logs/samples-*.log.
+- P-02 llama.cpp's own timings: llama-completion --perf, greedy (--temp 0), prompt 1, 64 tokens, 4 threads, once per quant; logs results/logs/llamaperf-<quant>.log.
+- prediction: both quants give coherent English for all 3 prompts; the two quants may diverge after some tokens.
