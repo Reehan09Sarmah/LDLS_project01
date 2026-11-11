@@ -1,0 +1,2 @@
+compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+flags: -O3 -g -fopenmp -ffp-contract=off -fPIC -march=native (libssm.so, ssm-bench); -O3 -g -fopenmp -ffp-contract=off -fPIC -march=x86-64 (libssm-noavx2.so)
