@@ -1,0 +1,168 @@
+command: objdump -d --no-show-raw-insn --start-address=0x256a0 --stop-address=0x258e0 /lib/x86_64-linux-gnu/libgomp.so.1
+library sha256: 135f3c8f006d2fe5e68e51281c7974cb991a03de3bfb3593d68d174dfcf854d1
+addresses: perf could not name these addresses; the model profiles put their THREAD_SYNC samples at 0x256c0 to 0x258ab
+
+
+/lib/x86_64-linux-gnu/libgomp.so.1:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000256a0 <omp_get_num_procs@@OMP_1.0+0x2f0>:
+   256a0:	mov    0x300c1(%rip),%rsi        # 55768 <acc_update_self_async_array_h_@@OACC_2.5+0xeb40>
+   256a7:	mov    0x2fd6a(%rip),%rax        # 55418 <acc_update_self_async_array_h_@@OACC_2.5+0xe7f0>
+   256ae:	cmp    %rax,0x2fd6b(%rip)        # 55420 <acc_update_self_async_array_h_@@OACC_2.5+0xe7f8>
+   256b5:	jb     25720 <omp_get_num_procs@@OMP_1.0+0x370>
+   256b7:	xor    %eax,%eax
+   256b9:	test   %rsi,%rsi
+   256bc:	jne    256cb <omp_get_num_procs@@OMP_1.0+0x31b>
+   256be:	jmp    256e0 <omp_get_num_procs@@OMP_1.0+0x330>
+   256c0:	pause
+   256c2:	add    $0x1,%rax
+   256c6:	cmp    %rsi,%rax
+   256c9:	je     256e0 <omp_get_num_procs@@OMP_1.0+0x330>
+   256cb:	mov    (%rdi),%ecx
+   256cd:	cmp    %ecx,%edx
+   256cf:	je     256c0 <omp_get_num_procs@@OMP_1.0+0x310>
+   256d1:	mov    (%rdi),%eax
+   256d3:	cmp    %edx,%eax
+   256d5:	je     256a0 <omp_get_num_procs@@OMP_1.0+0x2f0>
+   256d7:	ret
+   256d8:	nopl   0x0(%rax,%rax,1)
+   256e0:	mov    0x2fd8a(%rip),%esi        # 55470 <acc_update_self_async_array_h_@@OACC_2.5+0xe848>
+   256e6:	xor    %r10d,%r10d
+   256e9:	mov    %r8d,%eax
+   256ec:	syscall
+   256ee:	cmp    $0xffffffffffffffda,%rax
+   256f2:	jne    256d1 <omp_get_num_procs@@OMP_1.0+0x321>
+   256f4:	mov    0x2fd76(%rip),%esi        # 55470 <acc_update_self_async_array_h_@@OACC_2.5+0xe848>
+   256fa:	xor    %r10d,%r10d
+   256fd:	mov    %r8d,%eax
+   25700:	andl   $0xffffff7f,0x2fd6a(%rip)        # 55474 <acc_update_self_async_array_h_@@OACC_2.5+0xe84c>
+   2570a:	and    $0x7f,%sil
+   2570e:	mov    %esi,0x2fd5c(%rip)        # 55470 <acc_update_self_async_array_h_@@OACC_2.5+0xe848>
+   25714:	syscall
+   25716:	mov    (%rdi),%eax
+   25718:	cmp    %edx,%eax
+   2571a:	je     256a0 <omp_get_num_procs@@OMP_1.0+0x2f0>
+   2571c:	ret
+   2571d:	nopl   (%rax)
+   25720:	mov    0x30039(%rip),%rsi        # 55760 <acc_update_self_async_array_h_@@OACC_2.5+0xeb38>
+   25727:	jmp    256b7 <omp_get_num_procs@@OMP_1.0+0x307>
+   25729:	mov    (%rax),%edx
+   2572b:	mov    %edx,0x40(%rax)
+   2572e:	mov    0x4(%rax),%edx
+   25731:	add    $0x8,%edx
+   25734:	mov    %edx,0x4(%rax)
+   25737:	mov    %r8d,%eax
+   2573a:	mov    $0x7fffffff,%edx
+   2573f:	mov    0x2fd2f(%rip),%esi        # 55474 <acc_update_self_async_array_h_@@OACC_2.5+0xe84c>
+   25745:	syscall
+   25747:	cmp    $0xffffffffffffffda,%rax
+   2574b:	jne    256d7 <omp_get_num_procs@@OMP_1.0+0x327>
+   2574d:	mov    0x2fd21(%rip),%esi        # 55474 <acc_update_self_async_array_h_@@OACC_2.5+0xe84c>
+   25753:	mov    %r8d,%eax
+   25756:	andl   $0xffffff7f,0x2fd10(%rip)        # 55470 <acc_update_self_async_array_h_@@OACC_2.5+0xe848>
+   25760:	and    $0x7f,%sil
+   25764:	mov    %esi,0x2fd0a(%rip)        # 55474 <acc_update_self_async_array_h_@@OACC_2.5+0xe84c>
+   2576a:	syscall
+   2576c:	ret
+   2576d:	nopl   (%rax)
+   25770:	endbr64
+   25774:	mov    0x4(%rdi),%esi
+   25777:	and    $0xfffffffc,%esi
+   2577a:	lock subl $0x1,0x40(%rdi)
+   2577f:	sete   %dl
+   25782:	mov    %esi,%eax
+   25784:	or     $0x1,%eax
+   25787:	test   %dl,%dl
+   25789:	cmovne %eax,%esi
+   2578c:	jmp    25680 <omp_get_num_procs@@OMP_1.0+0x2d0>
+   25791:	data16 cs nopw 0x0(%rax,%rax,1)
+   2579c:	nopl   0x0(%rax)
+   257a0:	endbr64
+   257a4:	mov    0x4(%rdi),%esi
+   257a7:	lock subl $0x1,0x40(%rdi)
+   257ac:	jne    257c0 <omp_get_num_procs@@OMP_1.0+0x410>
+   257ae:	and    $0xfffffffc,%esi
+   257b1:	or     $0x1,%esi
+   257b4:	jmp    25680 <omp_get_num_procs@@OMP_1.0+0x2d0>
+   257b9:	nopl   0x0(%rax)
+   257c0:	ret
+   257c1:	data16 cs nopw 0x0(%rax,%rax,1)
+   257cc:	nopl   0x0(%rax)
+   257d0:	endbr64
+   257d4:	test   %esi,%esi
+   257d6:	mov    %esi,%edx
+   257d8:	mov    $0x7fffffff,%eax
+   257dd:	mov    $0xca,%r8d
+   257e3:	cmove  %eax,%edx
+   257e6:	mov    0x2fc88(%rip),%esi        # 55474 <acc_update_self_async_array_h_@@OACC_2.5+0xe84c>
+   257ec:	add    $0x4,%rdi
+   257f0:	mov    %r8d,%eax
+   257f3:	syscall
+   257f5:	cmp    $0xffffffffffffffda,%rax
+   257f9:	je     25800 <omp_get_num_procs@@OMP_1.0+0x450>
+   257fb:	ret
+   257fc:	nopl   0x0(%rax)
+   25800:	mov    0x2fc6e(%rip),%esi        # 55474 <acc_update_self_async_array_h_@@OACC_2.5+0xe84c>
+   25806:	mov    %r8d,%eax
+   25809:	andl   $0xffffff7f,0x2fc5d(%rip)        # 55470 <acc_update_self_async_array_h_@@OACC_2.5+0xe848>
+   25813:	and    $0x7f,%sil
+   25817:	mov    %esi,0x2fc57(%rip)        # 55474 <acc_update_self_async_array_h_@@OACC_2.5+0xe84c>
+   2581d:	syscall
+   2581f:	ret
+   25820:	endbr64
+   25824:	push   %rbp
+   25825:	mov    %rsp,%rbp
+   25828:	push   %r15
+   2582a:	push   %r14
+   2582c:	push   %r13
+   2582e:	push   %r12
+   25830:	mov    %rdi,%r12
+   25833:	push   %rbx
+   25834:	mov    %esi,%ebx
+   25836:	sub    $0x8,%rsp
+   2583a:	and    $0x1,%esi
+   2583d:	jne    25954 <omp_get_num_procs@@OMP_1.0+0x5a4>
+   25843:	mov    %ebx,%r15d
+   25846:	add    $0x4,%r12
+   2584a:	mov    $0xca,%r14d
+   25850:	and    $0xfffffffb,%r15d
+   25854:	lea    0x8(%r15),%r13d
+   25858:	nopl   0x0(%rax,%rax,1)
+   25860:	mov    0x2ff01(%rip),%rdx        # 55768 <acc_update_self_async_array_h_@@OACC_2.5+0xeb40>
+   25867:	mov    0x2fbaa(%rip),%rax        # 55418 <acc_update_self_async_array_h_@@OACC_2.5+0xe7f0>
+   2586e:	cmp    %rax,0x2fbab(%rip)        # 55420 <acc_update_self_async_array_h_@@OACC_2.5+0xe7f8>
+   25875:	jb     25948 <omp_get_num_procs@@OMP_1.0+0x598>
+   2587b:	xor    %eax,%eax
+   2587d:	test   %rdx,%rdx
+   25880:	jne    258ab <omp_get_num_procs@@OMP_1.0+0x4fb>
+   25882:	jmp    258e0 <omp_get_num_procs@@OMP_1.0+0x530>
+   25884:	data16 cs nopw 0x0(%rax,%rax,1)
+   2588f:	data16 cs nopw 0x0(%rax,%rax,1)
+   2589a:	nopw   0x0(%rax,%rax,1)
+   258a0:	pause
+   258a2:	add    $0x1,%rax
+   258a6:	cmp    %rdx,%rax
+   258a9:	je     258e0 <omp_get_num_procs@@OMP_1.0+0x530>
+   258ab:	mov    (%r12),%ecx
+   258af:	cmp    %ecx,%ebx
+   258b1:	je     258a0 <omp_get_num_procs@@OMP_1.0+0x4f0>
+   258b3:	mov    (%r12),%eax
+   258b7:	test   $0x1,%al
+   258b9:	jne    25930 <omp_get_num_procs@@OMP_1.0+0x580>
+   258bb:	mov    %eax,%edx
+   258bd:	and    $0x2,%edx
+   258c0:	or     %edx,%ebx
+   258c2:	cmp    %r13d,%eax
+   258c5:	jne    25860 <omp_get_num_procs@@OMP_1.0+0x4b0>
+   258c7:	add    $0x8,%rsp
+   258cb:	pop    %rbx
+   258cc:	pop    %r12
+   258ce:	pop    %r13
+   258d0:	pop    %r14
+   258d2:	pop    %r15
+   258d4:	pop    %rbp
+   258d5:	ret
+   258d6:	cs nopw 0x0(%rax,%rax,1)

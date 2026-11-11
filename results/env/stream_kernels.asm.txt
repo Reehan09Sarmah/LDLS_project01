@@ -1,0 +1,307 @@
+command: objdump -d --no-show-raw-insn third_party/stream/stream (functions main._omp_fn.4 to main._omp_fn.7)
+binary sha256: 6c3abaec78271acfa797cb8b18e644a68dfa6e87fb71478a0d7fb38775962edc
+glibc: ldd (Ubuntu GLIBC 2.39-0ubuntu8.9) 2.39
+glibc.cpu.x86_rep_movsb_threshold: 0x2000 (min: 0x100, max: 0xffffffffffffffff)
+glibc.cpu.x86_non_temporal_threshold: 0x300000 (min: 0x4040, max: 0xfffffffffffffff)
+kernels: Copy = main._omp_fn.4 (c = a, a tail call to memcpy); Scale = main._omp_fn.5 (b = scalar * c);
+         Add = main._omp_fn.6 (c = a + b); Triad = main._omp_fn.7 (a = b + scalar * c)
+
+00000000000019a0 <main._omp_fn.7>:
+    19a0:	endbr64
+    19a4:	push   %rbp
+    19a5:	mov    %rsp,%rbp
+    19a8:	push   %r12
+    19aa:	push   %rbx
+    19ab:	mov    %rdi,%rbx
+    19ae:	and    $0xffffffffffffffe0,%rsp
+    19b2:	call   1120 <omp_get_num_threads@plt>
+    19b7:	movslq %eax,%r12
+    19ba:	call   10e0 <omp_get_thread_num@plt>
+    19bf:	movslq %eax,%rcx
+    19c2:	mov    $0x2faf080,%eax
+    19c7:	cqto
+    19c9:	idiv   %r12
+    19cc:	cmp    %rdx,%rcx
+    19cf:	jl     1ab8 <main._omp_fn.7+0x118>
+    19d5:	imul   %rax,%rcx
+    19d9:	add    %rcx,%rdx
+    19dc:	lea    (%rax,%rdx,1),%rcx
+    19e0:	cmp    %rcx,%rdx
+    19e3:	jge    1aac <main._omp_fn.7+0x10c>
+    19e9:	lea    -0x1(%rax),%rcx
+    19ed:	vmovsd (%rbx),%xmm0
+    19f1:	mov    %rdx,%r11
+    19f4:	cmp    $0x2,%rcx
+    19f8:	jbe    1ac8 <main._omp_fn.7+0x128>
+    19fe:	mov    %rax,%r10
+    1a01:	lea    0x0(,%rdx,8),%rsi
+    1a09:	lea    0x17d7ba90(%rip),%r8        # 17d7d4a0 <b>
+    1a10:	xor    %ecx,%ecx
+    1a12:	lea    0x3687(%rip),%r9        # 50a0 <c>
+    1a19:	lea    0x2faf3e80(%rip),%rdi        # 2faf58a0 <a>
+    1a20:	vbroadcastsd %xmm0,%ymm2
+    1a25:	shr    $0x2,%r10
+    1a29:	lea    (%r8,%rsi,1),%r12
+    1a2d:	lea    (%r9,%rsi,1),%rbx
+    1a31:	shl    $0x5,%r10
+    1a35:	add    %rdi,%rsi
+    1a38:	nopl   0x0(%rax,%rax,1)
+    1a40:	vmovupd (%rbx,%rcx,1),%ymm1
+    1a45:	vfmadd213pd (%r12,%rcx,1),%ymm2,%ymm1
+    1a4b:	vmovupd %ymm1,(%rsi,%rcx,1)
+    1a50:	add    $0x20,%rcx
+    1a54:	cmp    %r10,%rcx
+    1a57:	jne    1a40 <main._omp_fn.7+0xa0>
+    1a59:	mov    %rax,%rcx
+    1a5c:	and    $0xfffffffffffffffc,%rcx
+    1a60:	add    %rcx,%rdx
+    1a63:	cmp    %rcx,%rax
+    1a66:	je     1ae8 <main._omp_fn.7+0x148>
+    1a6c:	vzeroupper
+    1a6f:	sub    %rcx,%rax
+    1a72:	cmp    $0x1,%rax
+    1a76:	je     1a9b <main._omp_fn.7+0xfb>
+    1a78:	add    %r11,%rcx
+    1a7b:	vmovddup %xmm0,%xmm1
+    1a7f:	vmovupd (%r8,%rcx,8),%xmm4
+    1a85:	vfmadd132pd (%r9,%rcx,8),%xmm4,%xmm1
+    1a8b:	vmovupd %xmm1,(%rdi,%rcx,8)
+    1a90:	test   $0x1,%al
+    1a92:	je     1aac <main._omp_fn.7+0x10c>
+    1a94:	and    $0xfffffffffffffffe,%rax
+    1a98:	add    %rax,%rdx
+    1a9b:	vmovsd (%r8,%rdx,8),%xmm3
+    1aa1:	vfmadd132sd (%r9,%rdx,8),%xmm3,%xmm0
+    1aa7:	vmovsd %xmm0,(%rdi,%rdx,8)
+    1aac:	lea    -0x10(%rbp),%rsp
+    1ab0:	pop    %rbx
+    1ab1:	pop    %r12
+    1ab3:	pop    %rbp
+    1ab4:	ret
+    1ab5:	nopl   (%rax)
+    1ab8:	inc    %rax
+    1abb:	xor    %edx,%edx
+    1abd:	jmp    19d5 <main._omp_fn.7+0x35>
+    1ac2:	nopw   0x0(%rax,%rax,1)
+    1ac8:	xor    %ecx,%ecx
+    1aca:	lea    0x17d7b9cf(%rip),%r8        # 17d7d4a0 <b>
+    1ad1:	lea    0x35c8(%rip),%r9        # 50a0 <c>
+    1ad8:	lea    0x2faf3dc1(%rip),%rdi        # 2faf58a0 <a>
+    1adf:	jmp    1a6f <main._omp_fn.7+0xcf>
+    1ae1:	nopl   0x0(%rax)
+    1ae8:	vzeroupper
+    1aeb:	lea    -0x10(%rbp),%rsp
+    1aef:	pop    %rbx
+    1af0:	pop    %r12
+    1af2:	pop    %rbp
+    1af3:	ret
+    1af4:	data16 cs nopw 0x0(%rax,%rax,1)
+    1aff:	nop
+
+0000000000001b00 <main._omp_fn.6>:
+    1b00:	endbr64
+    1b04:	push   %rbp
+    1b05:	mov    %rsp,%rbp
+    1b08:	push   %r12
+    1b0a:	push   %rbx
+    1b0b:	and    $0xffffffffffffffe0,%rsp
+    1b0f:	call   1120 <omp_get_num_threads@plt>
+    1b14:	movslq %eax,%rbx
+    1b17:	call   10e0 <omp_get_thread_num@plt>
+    1b1c:	movslq %eax,%rcx
+    1b1f:	mov    $0x2faf080,%eax
+    1b24:	cqto
+    1b26:	idiv   %rbx
+    1b29:	cmp    %rdx,%rcx
+    1b2c:	jl     1c00 <main._omp_fn.6+0x100>
+    1b32:	imul   %rax,%rcx
+    1b36:	add    %rcx,%rdx
+    1b39:	lea    (%rax,%rdx,1),%rcx
+    1b3d:	cmp    %rcx,%rdx
+    1b40:	jge    1bf4 <main._omp_fn.6+0xf4>
+    1b46:	lea    -0x1(%rax),%rcx
+    1b4a:	mov    %rdx,%r11
+    1b4d:	cmp    $0x2,%rcx
+    1b51:	jbe    1c10 <main._omp_fn.6+0x110>
+    1b57:	mov    %rax,%r10
+    1b5a:	lea    0x0(,%rdx,8),%rsi
+    1b62:	lea    0x2faf3d37(%rip),%r9        # 2faf58a0 <a>
+    1b69:	xor    %ecx,%ecx
+    1b6b:	lea    0x17d7b92e(%rip),%r8        # 17d7d4a0 <b>
+    1b72:	lea    0x3527(%rip),%rdi        # 50a0 <c>
+    1b79:	shr    $0x2,%r10
+    1b7d:	lea    (%r9,%rsi,1),%r12
+    1b81:	lea    (%r8,%rsi,1),%rbx
+    1b85:	shl    $0x5,%r10
+    1b89:	add    %rdi,%rsi
+    1b8c:	nopl   0x0(%rax)
+    1b90:	vmovupd (%r12,%rcx,1),%ymm1
+    1b96:	vaddpd (%rbx,%rcx,1),%ymm1,%ymm0
+    1b9b:	vmovupd %ymm0,(%rsi,%rcx,1)
+    1ba0:	add    $0x20,%rcx
+    1ba4:	cmp    %r10,%rcx
+    1ba7:	jne    1b90 <main._omp_fn.6+0x90>
+    1ba9:	mov    %rax,%rcx
+    1bac:	and    $0xfffffffffffffffc,%rcx
+    1bb0:	add    %rcx,%rdx
+    1bb3:	cmp    %rcx,%rax
+    1bb6:	je     1c30 <main._omp_fn.6+0x130>
+    1bb8:	vzeroupper
+    1bbb:	sub    %rcx,%rax
+    1bbe:	cmp    $0x1,%rax
+    1bc2:	je     1be3 <main._omp_fn.6+0xe3>
+    1bc4:	add    %r11,%rcx
+    1bc7:	vmovupd (%r9,%rcx,8),%xmm2
+    1bcd:	vaddpd (%r8,%rcx,8),%xmm2,%xmm0
+    1bd3:	vmovupd %xmm0,(%rdi,%rcx,8)
+    1bd8:	test   $0x1,%al
+    1bda:	je     1bf4 <main._omp_fn.6+0xf4>
+    1bdc:	and    $0xfffffffffffffffe,%rax
+    1be0:	add    %rax,%rdx
+    1be3:	vmovsd (%r9,%rdx,8),%xmm0
+    1be9:	vaddsd (%r8,%rdx,8),%xmm0,%xmm0
+    1bef:	vmovsd %xmm0,(%rdi,%rdx,8)
+    1bf4:	lea    -0x10(%rbp),%rsp
+    1bf8:	pop    %rbx
+    1bf9:	pop    %r12
+    1bfb:	pop    %rbp
+    1bfc:	ret
+    1bfd:	nopl   (%rax)
+    1c00:	inc    %rax
+    1c03:	xor    %edx,%edx
+    1c05:	jmp    1b32 <main._omp_fn.6+0x32>
+    1c0a:	nopw   0x0(%rax,%rax,1)
+    1c10:	xor    %ecx,%ecx
+    1c12:	lea    0x2faf3c87(%rip),%r9        # 2faf58a0 <a>
+    1c19:	lea    0x17d7b880(%rip),%r8        # 17d7d4a0 <b>
+    1c20:	lea    0x3479(%rip),%rdi        # 50a0 <c>
+    1c27:	jmp    1bbb <main._omp_fn.6+0xbb>
+    1c29:	nopl   0x0(%rax)
+    1c30:	vzeroupper
+    1c33:	lea    -0x10(%rbp),%rsp
+    1c37:	pop    %rbx
+    1c38:	pop    %r12
+    1c3a:	pop    %rbp
+    1c3b:	ret
+    1c3c:	nopl   0x0(%rax)
+
+0000000000001c40 <main._omp_fn.5>:
+    1c40:	endbr64
+    1c44:	push   %rbp
+    1c45:	mov    %rsp,%rbp
+    1c48:	push   %r12
+    1c4a:	push   %rbx
+    1c4b:	mov    %rdi,%rbx
+    1c4e:	and    $0xffffffffffffffe0,%rsp
+    1c52:	call   1120 <omp_get_num_threads@plt>
+    1c57:	movslq %eax,%r12
+    1c5a:	call   10e0 <omp_get_thread_num@plt>
+    1c5f:	movslq %eax,%rcx
+    1c62:	mov    $0x2faf080,%eax
+    1c67:	cqto
+    1c69:	idiv   %r12
+    1c6c:	cmp    %rdx,%rcx
+    1c6f:	jl     1d30 <main._omp_fn.5+0xf0>
+    1c75:	imul   %rax,%rcx
+    1c79:	add    %rcx,%rdx
+    1c7c:	lea    (%rax,%rdx,1),%rcx
+    1c80:	cmp    %rcx,%rdx
+    1c83:	jge    1d27 <main._omp_fn.5+0xe7>
+    1c89:	lea    -0x1(%rax),%rcx
+    1c8d:	vmovsd (%rbx),%xmm0
+    1c91:	mov    %rdx,%r10
+    1c94:	cmp    $0x2,%rcx
+    1c98:	jbe    1d40 <main._omp_fn.5+0x100>
+    1c9e:	mov    %rax,%r9
+    1ca1:	lea    0x0(,%rdx,8),%rsi
+    1ca9:	lea    0x33f0(%rip),%r8        # 50a0 <c>
+    1cb0:	xor    %ecx,%ecx
+    1cb2:	lea    0x17d7b7e7(%rip),%rdi        # 17d7d4a0 <b>
+    1cb9:	lea    (%r8,%rsi,1),%r11
+    1cbd:	vbroadcastsd %xmm0,%ymm2
+    1cc2:	shr    $0x2,%r9
+    1cc6:	add    %rdi,%rsi
+    1cc9:	shl    $0x5,%r9
+    1ccd:	nopl   (%rax)
+    1cd0:	vmulpd (%r11,%rcx,1),%ymm2,%ymm1
+    1cd6:	vmovupd %ymm1,(%rsi,%rcx,1)
+    1cdb:	add    $0x20,%rcx
+    1cdf:	cmp    %r9,%rcx
+    1ce2:	jne    1cd0 <main._omp_fn.5+0x90>
+    1ce4:	mov    %rax,%rcx
+    1ce7:	and    $0xfffffffffffffffc,%rcx
+    1ceb:	add    %rcx,%rdx
+    1cee:	cmp    %rcx,%rax
+    1cf1:	je     1d58 <main._omp_fn.5+0x118>
+    1cf3:	vzeroupper
+    1cf6:	sub    %rcx,%rax
+    1cf9:	cmp    $0x1,%rax
+    1cfd:	je     1d1c <main._omp_fn.5+0xdc>
+    1cff:	add    %r10,%rcx
+    1d02:	vmovddup %xmm0,%xmm1
+    1d06:	vmulpd (%r8,%rcx,8),%xmm1,%xmm1
+    1d0c:	vmovupd %xmm1,(%rdi,%rcx,8)
+    1d11:	test   $0x1,%al
+    1d13:	je     1d27 <main._omp_fn.5+0xe7>
+    1d15:	and    $0xfffffffffffffffe,%rax
+    1d19:	add    %rax,%rdx
+    1d1c:	vmulsd (%r8,%rdx,8),%xmm0,%xmm0
+    1d22:	vmovsd %xmm0,(%rdi,%rdx,8)
+    1d27:	lea    -0x10(%rbp),%rsp
+    1d2b:	pop    %rbx
+    1d2c:	pop    %r12
+    1d2e:	pop    %rbp
+    1d2f:	ret
+    1d30:	inc    %rax
+    1d33:	xor    %edx,%edx
+    1d35:	jmp    1c75 <main._omp_fn.5+0x35>
+    1d3a:	nopw   0x0(%rax,%rax,1)
+    1d40:	xor    %ecx,%ecx
+    1d42:	lea    0x3357(%rip),%r8        # 50a0 <c>
+    1d49:	lea    0x17d7b750(%rip),%rdi        # 17d7d4a0 <b>
+    1d50:	jmp    1cf6 <main._omp_fn.5+0xb6>
+    1d52:	nopw   0x0(%rax,%rax,1)
+    1d58:	vzeroupper
+    1d5b:	lea    -0x10(%rbp),%rsp
+    1d5f:	pop    %rbx
+    1d60:	pop    %r12
+    1d62:	pop    %rbp
+    1d63:	ret
+    1d64:	data16 cs nopw 0x0(%rax,%rax,1)
+    1d6f:	nop
+
+0000000000001d70 <main._omp_fn.4>:
+    1d70:	endbr64
+    1d74:	push   %rbx
+    1d75:	call   1120 <omp_get_num_threads@plt>
+    1d7a:	movslq %eax,%rbx
+    1d7d:	call   10e0 <omp_get_thread_num@plt>
+    1d82:	movslq %eax,%rsi
+    1d85:	mov    $0x2faf080,%eax
+    1d8a:	cqto
+    1d8c:	idiv   %rbx
+    1d8f:	cmp    %rdx,%rsi
+    1d92:	jl     1dd8 <main._omp_fn.4+0x68>
+    1d94:	imul   %rax,%rsi
+    1d98:	add    %rsi,%rdx
+    1d9b:	lea    (%rax,%rdx,1),%rcx
+    1d9f:	cmp    %rcx,%rdx
+    1da2:	jge    1dd0 <main._omp_fn.4+0x60>
+    1da4:	shl    $0x3,%rdx
+    1da8:	lea    0x32f1(%rip),%rdi        # 50a0 <c>
+    1daf:	shl    $0x3,%rax
+    1db3:	lea    0x2faf3ae6(%rip),%rcx        # 2faf58a0 <a>
+    1dba:	add    %rdx,%rdi
+    1dbd:	lea    (%rdx,%rcx,1),%rsi
+    1dc1:	pop    %rbx
+    1dc2:	mov    %rax,%rdx
+    1dc5:	jmp    1130 <memcpy@plt>
+    1dca:	nopw   0x0(%rax,%rax,1)
+    1dd0:	pop    %rbx
+    1dd1:	ret
+    1dd2:	nopw   0x0(%rax,%rax,1)
+    1dd8:	inc    %rax
+    1ddb:	xor    %edx,%edx
+    1ddd:	jmp    1d94 <main._omp_fn.4+0x24>
+    1ddf:	nop
+
