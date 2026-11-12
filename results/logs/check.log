@@ -1,0 +1,37 @@
+mamba2-1.3b: scalar=ok, avx2=ok, pair=ok, fused=ok
+mamba2-130m: scalar=ok, avx2=ok, pair=ok, fused=ok
+mamba2-2.7b: scalar=ok, avx2=ok, pair=ok, fused=ok
+E01-ds100-hd64-g1-q1: scalar=ok, avx2=ok, pair=ok, fused=ok
+E01-ds129-hd64-g1-q1: scalar=ok, avx2=ok, pair=ok, fused=ok
+E02-ds128-hd63-g1-q1: scalar=ok, avx2=ok, pair=ok, fused=ok
+E03-ds128-hd64-g2-q1: scalar=ok, avx2=ok, pair=ok, fused=ok
+E03-ds128-hd64-g8-q1: scalar=ok, avx2=ok, pair=ok, fused=ok
+E04-ds128-hd64-g1-q3: scalar=ok, avx2=ok, pair=ok, fused=ok
+E05-dt19.99: scalar=ok, avx2=ok, pair=ok, fused=ok
+E05-dt20.0: scalar=ok, avx2=ok, pair=ok, fused=ok
+E05-dt20.01: scalar=ok, avx2=ok, pair=ok, fused=ok
+E05-dt30.0: scalar=ok, avx2=ok, pair=ok, fused=ok
+E05-dt-30.0: scalar=ok, avx2=ok, pair=ok, fused=ok
+E06-a-50.0: scalar=ok, avx2=ok, pair=ok, fused=ok
+E06-a-1e-06: scalar=ok, avx2=ok, pair=ok, fused=ok
+E07-subnormal: scalar=ok, avx2=ok, pair=ok, fused=ok
+E08-nan: scalar=ok, avx2=ok, pair=ok, fused=ok
+E09-unaligned: scalar=ok, avx2=ok, pair=ok, fused=ok
+E10-h64-t3: scalar=ok, avx2=ok, pair=ok, fused=ok
+E10-h2-t4: scalar=ok, avx2=ok, pair=ok, fused=ok
+E15-zero-init: scalar=ok, avx2=ok, pair=ok, fused=ok
+E11 thread invariance scalar: ok
+E11 thread invariance avx2: ok
+E11 thread invariance pair: ok
+E11 thread invariance fused: ok
+E11 thread invariance ggml: ok
+E12 determinism scalar: ok
+E12 determinism avx2: ok
+E12 determinism pair: ok
+E12 determinism fused: ok
+E12 determinism ggml: ok
+E17 no-AVX2 build: scalar=ok, avx2=ok, pair=ok, fused=ok
+vs ggml: 92 of 92 rows pass; failing: none
+vs torch_f64: 100 of 115 rows pass; failing: E05-dt19.99:avx2, E05-dt19.99:fused, E05-dt19.99:ggml, E05-dt19.99:pair, E05-dt19.99:scalar, E05-dt30.0:avx2, E05-dt30.0:fused, E05-dt30.0:ggml, E05-dt30.0:pair, E05-dt30.0:scalar, E06-a-1e-06:avx2, E06-a-1e-06:fused, E06-a-1e-06:ggml, E06-a-1e-06:pair, E06-a-1e-06:scalar
+vs self: 10 of 10 rows pass; failing: none
+217 rows, 15 failed, 1760 s, written to results/raw/check.csv

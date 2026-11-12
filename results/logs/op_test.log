@@ -1,0 +1,22 @@
+== test mode
+Testing 1 devices
+
+Backend 1/1: CPU
+  Skipping CPU backend
+1/1 backends passed
+[1;32mOK[0m
+exit 0
+== perf mode, CPU backend selected (without -b CPU the tool skips the CPU backend)
+Testing 1 devices
+
+Backend 1/1: CPU
+  Device description: Intel(R) Core(TM) i7-7700HQ CPU @ 2.80GHz
+  Device memory: 15872 MB (15872 MB free)
+
+  SSM_SCAN(type=f32,d_state=128,head_dim=64,n_head=48,n_group=1,n_seq_tokens=512,n_seqs=1,xbc_overlap=0,K=1,weak_decay=0):               526 runs - 10019.10 us/run -    15968 kB/run -    1.52 GB/s
+  SSM_SCAN(type=f32,d_state=128,head_dim=64,n_head=48,n_group=1,n_seq_tokens=1,n_seqs=1,xbc_overlap=0,K=1,weak_decay=0):               37926 runs -    27.09 us/run -     3097 kB/run -  109.06 GB/s
+  SSM_SCAN(type=f32,d_state=128,head_dim=80,n_head=128,n_group=1,n_seq_tokens=512,n_seqs=1,xbc_overlap=0,K=1,weak_decay=0):                      162 runs - 64466.01 us/run -    51968 kB/run -    0.77 GB/s
+  SSM_SCAN(type=f32,d_state=128,head_dim=80,n_head=128,n_group=1,n_seq_tokens=1,n_seqs=1,xbc_overlap=0,K=1,weak_decay=0):               2439 runs -   528.01 us/run -    10322 kB/run -   18.64 GB/s
+  Backend CPU: OK
+1/1 backends passed
+OK
