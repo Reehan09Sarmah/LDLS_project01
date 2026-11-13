@@ -1,0 +1,17 @@
+start reference: {'time': 1794485573.8967803, 'charger': '1', 'epp': 'performance', 'governor': 'powersave', 'temp_c': 66.0, 'load1': 1.23, 'mem_avail_gib': 11.534069061279297, 'swap_used_gib': 0.0, 'pswpin': 0, 'pswpout': 0, 'throttle': 0}
+Traceback (most recent call last):
+  File "<project>/bench/run.py", line 395, in <module>
+    main()
+  File "<project>/bench/run.py", line 384, in main
+    run_reference()
+  File "<project>/bench/run.py", line 333, in run_reference
+    llama_bench(raw / "reference.csv", "llama-3.2-1b", r["quant"], "reference", r["prompt"], r["decode"], 0, t, flags, fa)
+  File "<project>/bench/run.py", line 302, in llama_bench
+    measure(path, model_fields, model_keys, settings, cmd, threads, parse_llama_bench, label)
+  File "<project>/bench/run.py", line 171, in measure
+    row.update(parse(out) if meta["exit"] == 0 else {})
+               ^^^^^^^^^^
+  File "<project>/bench/run.py", line 289, in parse_llama_bench
+    "n_params": d["n_params"], "build_commit": d["build_commit"]}
+                ~^^^^^^^^^^^^
+KeyError: 'n_params'

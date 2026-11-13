@@ -1,0 +1,21 @@
+start reference: {'time': 1794487088.2833447, 'charger': '1', 'epp': 'performance', 'governor': 'powersave', 'temp_c': 74.0, 'load1': 2.9, 'mem_avail_gib': 8.999374389648438, 'swap_used_gib': 0.000850677490234375, 'pswpin': 0, 'pswpout': 223, 'throttle': 190830}
+done reference
+start kernel: {'time': 1794487088.288137, 'charger': '1', 'epp': 'performance', 'governor': 'powersave', 'temp_c': 75.0, 'load1': 2.9, 'mem_avail_gib': 8.999374389648438, 'swap_used_gib': 0.000850677490234375, 'pswpin': 0, 'pswpout': 223, 'throttle': 190830}
+canary kernel-start: 44.459561 us/step load|temp
+kernel-mamba2-370m-dram-ggml-t8-r0 attempt 1: load|temp|throttle
+kernel-mamba2-370m-dram-ggml_plus_copy-t8-r0 attempt 1: load|temp
+kernel-mamba2-370m-dram-scalar-t8-r0 attempt 1: load
+kernel-mamba2-370m-dram-avx2-t8-r0 attempt 1: load|throttle
+kernel-mamba2-370m-dram-pair-t8-r0 attempt 1: load
+kernel-mamba2-370m-dram-fused-t8-r0 attempt 1: load
+kernel-mamba2-370m-dram-ggml-t8-r1 attempt 1: load|throttle
+kernel-mamba2-370m-dram-ggml_plus_copy-t8-r1 attempt 1: load|temp|throttle
+kernel-mamba2-370m-dram-scalar-t8-r1 attempt 1: load|temp|throttle
+kernel-mamba2-370m-dram-avx2-t8-r1 attempt 1: load|temp
+kernel-mamba2-370m-dram-pair-t8-r1 attempt 1: load|temp
+kernel-mamba2-370m-dram-fused-t8-r1 attempt 1: load|temp|throttle
+kernel-mamba2-370m-dram-ggml-t8-r2 attempt 1: load|temp
+kernel-mamba2-370m-dram-ggml_plus_copy-t8-r2 attempt 1: load|temp
+kernel-mamba2-370m-dram-scalar-t8-r2 attempt 1: load|throttle
+kernel-mamba2-370m-dram-avx2-t8-r2 attempt 1: load|temp|throttle
+kernel-mamba2-370m-dram-pair-t8-r2 attempt 1: load|throttle
