@@ -1,0 +1,4 @@
+<project>/build/ssm-bench --kind ggml_copy --d_state 128 --head_dim 64 --n_head 24 --n_group 1 --n_layer 24 --threads 1 --steps 1000 --warmup 100 --seed 20261113
+
+=== stdout ===
+{"kind": "ggml_copy", "d_state": 128, "head_dim": 64, "n_head": 24, "n_group": 1, "n_layer": 24, "threads": 1, "steps": 1000, "warmup": 100, "ftz": 0, "scale": 1, "seconds": 2.902127084, "us_per_step": 2902.127084, "us_per_layer": 120.921962, "check": -63.9389305}

@@ -1,0 +1,4 @@
+<project>/build/ssm-bench --kind fused --d_state 128 --head_dim 64 --n_head 48 --n_group 1 --n_layer 1 --threads 8 --steps 1000 --warmup 100 --seed 20261112
+
+=== stdout ===
+{"kind": "fused", "d_state": 128, "head_dim": 64, "n_head": 48, "n_group": 1, "n_layer": 1, "threads": 8, "steps": 1000, "warmup": 100, "ftz": 0, "scale": 1, "seconds": 0.019298209, "us_per_step": 19.298209, "us_per_layer": 19.298209, "check": -5.60280995}
