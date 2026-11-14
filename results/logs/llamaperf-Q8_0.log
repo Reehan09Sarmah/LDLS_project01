@@ -1,0 +1,26 @@
+0.00.001.630 I llama_completion: llama backend init
+0.00.003.456 I llama_completion: load the model and apply lora adapter, if any
+0.00.341.986 I cmn          init: llama threadpool init, n_threads = 4
+0.00.455.455 I 
+0.00.455.616 I system_info: n_threads = 4 (n_threads_batch = 4) / 8 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.455.617 I 
+0.00.455.691 I sampler seed: 4294967295
+0.00.455.704 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.00.455.711 I sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.00.455.712 I generate: n_ctx = 1048576, n_batch = 2048, n_predict = 64, n_keep = 0
+0.00.455.713 I 
+The history of the city of St. Louis is one of great growth and change. The city was founded in 1811 by the French, and was named after the city of St. Louis, Missouri. The city was incorporated in 1821, and was the first city in the United States to be incorporated by a female mayor. The city was
+
+0.06.506.944 I common_perf_print:    sampling time =       9.45 ms
+0.06.506.945 I common_perf_print:    samplers time =       3.64 ms /    69 tokens
+0.06.506.950 I common_perf_print:        load time =     338.32 ms
+0.06.506.952 I common_perf_print: prompt eval time =     182.49 ms /     5 tokens (   36.50 ms per token,    27.40 tokens per second)
+0.06.506.954 I common_perf_print:        eval time =    5853.16 ms /    63 runs   (   92.91 ms per token,    10.76 tokens per second)
+0.06.506.955 I common_perf_print:       total time =    6051.50 ms /    68 tokens
+0.06.506.956 I common_perf_print: unaccounted time =       6.40 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)
+0.06.506.956 I common_perf_print:    graphs reused =         62
+0.06.506.957 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)

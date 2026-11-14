@@ -1,0 +1,38 @@
+start profile: {'time': 1794502981.9889612, 'charger': '1', 'epp': 'performance', 'governor': 'powersave', 'temp_c': 62.0, 'load1': 1.43, 'mem_avail_gib': 11.243637084960938, 'swap_used_gib': 0.00084686279296875, 'pswpin': 1, 'pswpout': 223, 'throttle': 16440512}
+ops-Q4_K_M-prefill: MUL_MAT 71.1%, SSM_SCAN 9.0%, OTHER 8.4%, ELEMENTWISE 2.9%, SSM_CONV 2.5%
+ops-Q4_K_M-decode: MUL_MAT 63.1%, SSM_SCAN 13.8%, OTHER 10.4%, CPY 8.3%, OS_KERNEL 1.0%
+ctr-Q4_K_M-prefill: IPC 2.44
+ctr-Q4_K_M-decode: IPC 1.00
+ops-Q8_0-prefill: MUL_MAT 79.3%, SSM_SCAN 7.5%, OTHER 5.2%, ELEMENTWISE 2.2%, SSM_CONV 2.0%
+ops-Q8_0-decode: MUL_MAT 77.2%, SSM_SCAN 8.1%, CPY 7.5%, OTHER 4.6%, OS_KERNEL 0.5%
+ctr-Q8_0-prefill: IPC 2.57
+ctr-Q8_0-decode: IPC 0.84
+ops-kernel-ggml-cache: SSM_SCAN 80.6%, OTHER 15.6%, OS_KERNEL 2.0%, THREAD_SYNC 1.5%, CPY 0.0%
+ctr-kernel-ggml-cache: IPC 1.20
+ops-kernel-ggml-dram: SSM_SCAN 92.0%, OTHER 6.1%, OS_KERNEL 0.7%, CPY 0.2%, THREAD_SYNC 0.1%
+ctr-kernel-ggml-dram: IPC 0.21
+ops-kernel-ggml_plus_copy-cache: SSM_SCAN 44.4%, CPY 39.9%, OTHER 12.8%, OS_KERNEL 1.0%, THREAD_SYNC 1.0%
+ctr-kernel-ggml_plus_copy-cache: IPC 0.70
+ops-kernel-ggml_plus_copy-dram: SSM_SCAN 69.5%, CPY 22.3%, OTHER 6.0%, OS_KERNEL 0.8%, THREAD_SYNC 0.2%
+ctr-kernel-ggml_plus_copy-dram: IPC 0.23
+ops-kernel-avx2-cache: OTHER 97.9%, OS_KERNEL 1.6%, THREAD_SYNC 0.2%
+ctr-kernel-avx2-cache: IPC 0.82
+ops-kernel-avx2-dram: OTHER 96.5%, OS_KERNEL 1.8%, CPY 0.2%, THREAD_SYNC 0.1%
+ctr-kernel-avx2-dram: IPC 0.40
+ops-kernel-pair-cache: OTHER 96.8%, OS_KERNEL 1.9%, THREAD_SYNC 0.1%
+ctr-kernel-pair-cache: IPC 0.63
+ops-kernel-pair-dram: OTHER 96.6%, OS_KERNEL 2.0%, CPY 0.2%, THREAD_SYNC 0.1%
+ctr-kernel-pair-dram: IPC 0.47
+ops-kernel-fused-cache: OTHER 97.6%, OS_KERNEL 1.8%, THREAD_SYNC 0.3%, CPY 0.0%
+ctr-kernel-fused-cache: IPC 1.52
+ops-kernel-fused-dram: OTHER 98.1%, OS_KERNEL 0.6%, CPY 0.1%, THREAD_SYNC 0.0%
+ctr-kernel-fused-dram: IPC 0.20
+dram-Q4_K_M-decode: 1183.11 MiB read and 302.05 MiB written per token
+dram-Q8_0-decode: 2030.26 MiB read and 397.62 MiB written per token
+dram-kernel-ggml: 243.15 MiB read and 126.99 MiB written per step
+dram-kernel-ggml_plus_copy: 175.16 MiB read and 146.38 MiB written per step
+dram-kernel-avx2: 113.19 MiB read and 11.93 MiB written per step
+dram-kernel-pair: 125.35 MiB read and 20.84 MiB written per step
+dram-kernel-fused: 119.41 MiB read and 114.49 MiB written per step
+done profile
+perfrun exit 0

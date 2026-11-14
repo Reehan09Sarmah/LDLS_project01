@@ -1,0 +1,31 @@
+shape,variant,n_layer,state_bytes,dram_bytes_per_layer_step,cache_bytes_per_layer_step,dram_passes,cache_passes,rule
+mamba2-130m,fused,24,786432,1572864,0,2,0,"in-place: read the state once, write it back once"
+mamba2-130m,avx2,24,786432,1572864,0,2,0,"out of place into a reused scratch buffer: read the state, write the scratch"
+mamba2-130m,pair,24,786432,1572864,0,2,0,same traffic as avx2; fewer loads of B and C from L1
+mamba2-130m,scalar,24,786432,1572864,0,2,0,same traffic as avx2
+mamba2-130m,ggml,24,786432,2359296,0,3,0,"out of place into a separate output per layer: read, write-allocate, write back"
+mamba2-130m,ggml_plus_copy,24,786432,1572864,1572864,2,2,"as ggml, then a copy pass that reads the output and writes the cache"
+mamba2-370m,fused,48,1048576,2097152,0,2,0,"in-place: read the state once, write it back once"
+mamba2-370m,avx2,48,1048576,2097152,0,2,0,"out of place into a reused scratch buffer: read the state, write the scratch"
+mamba2-370m,pair,48,1048576,2097152,0,2,0,same traffic as avx2; fewer loads of B and C from L1
+mamba2-370m,scalar,48,1048576,2097152,0,2,0,same traffic as avx2
+mamba2-370m,ggml,48,1048576,3145728,0,3,0,"out of place into a separate output per layer: read, write-allocate, write back"
+mamba2-370m,ggml_plus_copy,48,1048576,2097152,2097152,2,2,"as ggml, then a copy pass that reads the output and writes the cache"
+mamba2-780m,fused,48,1572864,3145728,0,2,0,"in-place: read the state once, write it back once"
+mamba2-780m,avx2,48,1572864,3145728,0,2,0,"out of place into a reused scratch buffer: read the state, write the scratch"
+mamba2-780m,pair,48,1572864,3145728,0,2,0,same traffic as avx2; fewer loads of B and C from L1
+mamba2-780m,scalar,48,1572864,3145728,0,2,0,same traffic as avx2
+mamba2-780m,ggml,48,1572864,4718592,0,3,0,"out of place into a separate output per layer: read, write-allocate, write back"
+mamba2-780m,ggml_plus_copy,48,1572864,3145728,3145728,2,2,"as ggml, then a copy pass that reads the output and writes the cache"
+mamba2-1.3b,fused,48,2097152,4194304,0,2,0,"in-place: read the state once, write it back once"
+mamba2-1.3b,avx2,48,2097152,4194304,0,2,0,"out of place into a reused scratch buffer: read the state, write the scratch"
+mamba2-1.3b,pair,48,2097152,4194304,0,2,0,same traffic as avx2; fewer loads of B and C from L1
+mamba2-1.3b,scalar,48,2097152,4194304,0,2,0,same traffic as avx2
+mamba2-1.3b,ggml,48,2097152,6291456,0,3,0,"out of place into a separate output per layer: read, write-allocate, write back"
+mamba2-1.3b,ggml_plus_copy,48,2097152,4194304,4194304,2,2,"as ggml, then a copy pass that reads the output and writes the cache"
+mamba2-2.7b,fused,64,2621440,5242880,0,2,0,"in-place: read the state once, write it back once"
+mamba2-2.7b,avx2,64,2621440,5242880,0,2,0,"out of place into a reused scratch buffer: read the state, write the scratch"
+mamba2-2.7b,pair,64,2621440,5242880,0,2,0,same traffic as avx2; fewer loads of B and C from L1
+mamba2-2.7b,scalar,64,2621440,5242880,0,2,0,same traffic as avx2
+mamba2-2.7b,ggml,64,2621440,7864320,0,3,0,"out of place into a separate output per layer: read, write-allocate, write back"
+mamba2-2.7b,ggml_plus_copy,64,2621440,5242880,5242880,2,2,"as ggml, then a copy pass that reads the output and writes the cache"

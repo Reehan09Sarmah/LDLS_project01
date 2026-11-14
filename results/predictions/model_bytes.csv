@@ -1,0 +1,3 @@
+model,quant,weight_bytes,n_layer,ssm_state_bytes_per_layer,conv_state_bytes_per_layer,bytes_per_token_low,bytes_per_token_high,rule
+mamba2-1.3b,Q4_K_M,844990208,48,2097152,52224,1051330304,1252656896,every weight read once per token (tied output reads the whole embedding); state read and written once (low) or plus the copy-back pass (high)
+mamba2-1.3b,Q8_0,1541136384,48,2097152,52224,1747476480,1948803072,every weight read once per token (tied output reads the whole embedding); state read and written once (low) or plus the copy-back pass (high)
