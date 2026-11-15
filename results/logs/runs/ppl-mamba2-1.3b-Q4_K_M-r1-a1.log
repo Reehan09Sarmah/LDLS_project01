@@ -1,0 +1,16 @@
+<project>/third_party/llama.cpp/build/bin/llama-perplexity -m <project>/models/mamba2-1.3b-Q4_K_M.gguf -f <project>/data/wikitext-2-raw/wiki.test.raw -c 512 -b 512 --chunks 40 -t 4 -ngl 0
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.01.218.864 I cmn          init: llama threadpool init, n_threads = 4
+0.01.297.210 I 
+0.01.297.338 I system_info: n_threads = 4 (n_threads_batch = 4) / 8 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.01.297.348 I perplexity: tokenizing the input ..
+0.02.126.416 I perplexity: tokenization took 829.05 ms
+0.02.127.798 I perplexity: calculating perplexity over 40 chunks, n_ctx=512, batch_size=512, n_seq=1
+0.09.179.320 I perplexity: 7.05 seconds per pass - ETA 4.52.538.773 I Final estimate: PPL = 11.5456 +/- 0.30560
+
+=== stdout ===
+4.70 minutes
+[1]8.0691,[2]9.8812,[3]10.5416,[4]10.8672,[5]10.6632,[6]10.9779,[7]11.4876,[8]11.9594,[9]12.7392,[10]12.9770,[11]12.9362,[12]13.0681,[13]13.7926,[14]13.2463,[15]12.9320,[16]12.7667,[17]12.5257,[18]12.8650,[19]12.6271,[20]12.5245,[21]12.5491,[22]12.2430,[23]11.7878,[24]11.7986,[25]11.4691,[26]11.3743,[27]11.4628,[28]11.4948,[29]11.5157,[30]11.5460,[31]11.5741,[32]11.5676,[33]11.6024,[34]11.6666,[35]11.7257,[36]11.5848,[37]11.6513,[38]11.5529,[39]11.4549,[40]11.5456,
+
