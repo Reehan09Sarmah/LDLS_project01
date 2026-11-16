@@ -1,0 +1,20 @@
+perf record -F 2999 -o <project>/results/raw/perf/ops-kernel-ggml_plus_copy-cache.data -- <project>/build/ssm-bench --kind ggml_copy --d_state 128 --head_dim 64 --n_head 64 --n_group 1 --n_layer 1 --threads 4 --steps 20000 --warmup 50
+WARNING: Kernel address maps (/proc/{kallsyms,modules}) are restricted,
+check /proc/sys/kernel/kptr_restrict and /proc/sys/kernel/perf_event_paranoid.
+
+Samples in kernel functions may not be resolved if a suitable vmlinux
+file is not found in the buildid cache or in the vmlinux path.
+
+Samples in kernel modules won't be resolved at all.
+
+If some relocation was applied (e.g. kexec) symbols may be misresolved
+even with a suitable vmlinux or kallsyms file.
+
+Couldn't record kernel reference relocation symbol
+Symbol resolution may be skewed if relocation was used (e.g. kexec).
+Check /proc/kallsyms permission or run as root.
+[ perf record: Woken up 1 times to write data ]
+[ perf record: Captured and wrote 0.593 MB <project>/results/raw/perf/ops-kernel-ggml_plus_copy-cache.data (15479 samples) ]
+
+=== stdout ===
+{"kind": "ggml_copy", "d_state": 128, "head_dim": 64, "n_head": 64, "n_group": 1, "n_layer": 1, "threads": 4, "steps": 20000, "warmup": 50, "ftz": 0, "scale": 1, "seconds": 1.281304616, "us_per_step": 64.065231, "us_per_layer": 64.065231, "check": -4.23988105}

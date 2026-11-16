@@ -1,0 +1,4 @@
+perf stat -x , -o <project>/results/raw/perf/ctr-kernel-fused-dram.stat.csv -e cycles,instructions,cache-references,cache-misses,LLC-loads,LLC-load-misses,L1-dcache-load-misses -- <project>/build/ssm-bench --kind fused --d_state 128 --head_dim 64 --n_head 64 --n_group 1 --n_layer 48 --threads 4 --steps 300 --warmup 50
+
+=== stdout ===
+{"kind": "fused", "d_state": 128, "head_dim": 64, "n_head": 64, "n_group": 1, "n_layer": 48, "threads": 4, "steps": 300, "warmup": 50, "ftz": 0, "scale": 1, "seconds": 2.958806606, "us_per_step": 9862.688687, "us_per_layer": 205.472681, "check": -4.23989175}

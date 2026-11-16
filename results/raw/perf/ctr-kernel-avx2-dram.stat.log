@@ -1,0 +1,4 @@
+perf stat -x , -o <project>/results/raw/perf/ctr-kernel-avx2-dram.stat.csv -e cycles,instructions,cache-references,cache-misses,LLC-loads,LLC-load-misses,L1-dcache-load-misses -- <project>/build/ssm-bench --kind avx2 --d_state 128 --head_dim 64 --n_head 64 --n_group 1 --n_layer 48 --threads 4 --steps 300 --warmup 50
+
+=== stdout ===
+{"kind": "avx2", "d_state": 128, "head_dim": 64, "n_head": 64, "n_group": 1, "n_layer": 48, "threads": 4, "steps": 300, "warmup": 50, "ftz": 0, "scale": 1, "seconds": 1.353715846, "us_per_step": 4512.386153, "us_per_layer": 94.008045, "check": -131.102269}

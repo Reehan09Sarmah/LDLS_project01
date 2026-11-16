@@ -1,0 +1,20 @@
+perf record -F 2999 -o <project>/results/raw/perf/ops-Q8_0-decode.data -- <project>/third_party/llama.cpp/build/bin/llama-bench -m <project>/models/mamba2-1.3b-Q8_0.gguf -t 4 -C 0xF --cpu-strict 1 -b 2048 -ub 512 -ngl 0 -lm mmap -fa off -r 1 -o jsonl -p 0 -n 256 -d 0
+WARNING: Kernel address maps (/proc/{kallsyms,modules}) are restricted,
+check /proc/sys/kernel/kptr_restrict and /proc/sys/kernel/perf_event_paranoid.
+
+Samples in kernel functions may not be resolved if a suitable vmlinux
+file is not found in the buildid cache or in the vmlinux path.
+
+Samples in kernel modules won't be resolved at all.
+
+If some relocation was applied (e.g. kexec) symbols may be misresolved
+even with a suitable vmlinux or kallsyms file.
+
+Couldn't record kernel reference relocation symbol
+Symbol resolution may be skewed if relocation was used (e.g. kexec).
+Check /proc/kallsyms permission or run as root.
+[ perf record: Woken up 33 times to write data ]
+[ perf record: Captured and wrote 8.499 MB <project>/results/raw/perf/ops-Q8_0-decode.data (222675 samples) ]
+
+=== stdout ===
+{"build_commit": "77e2db8", "build_number": 1, "cpu_info": "Intel(R) Core(TM) i7-7700HQ CPU @ 2.80GHz", "gpu_info": "", "backends": "CPU", "model_filename": "<project>/models/mamba2-1.3b-Q8_0.gguf", "model_type": "mamba2 1.5B Q8_0", "model_size": 1541136384, "model_n_params": 1446747136, "n_batch": 2048, "n_ubatch": 512, "n_threads": 4, "cpu_mask": "0xF", "cpu_strict": true, "poll": 50, "type_k": "f16", "type_v": "f16", "n_gpu_layers": 0, "n_cpu_moe": 0, "split_mode": "layer", "main_gpu": 0, "no_kv_offload": false, "flash_attn": 0, "devices": "auto", "tensor_split": "0.00", "tensor_buft_overrides": "none", "load_mode": "mmap", "lazy_mode": "auto", "embeddings": false, "no_op_offload": 0, "no_host": false, "repack": true, "fit_target": 0, "fit_min_ctx": 0, "n_prompt": 0, "n_gen": 256, "n_depth": 0, "test_time": "2026-11-12T17:04:27Z", "avg_ns": 18407450967, "stddev_ns": 0, "avg_ts": 13.907412, "stddev_ts": 0.000000, "samples_ns": [ 18407450967 ],"samples_ts": [ 13.9074 ]}

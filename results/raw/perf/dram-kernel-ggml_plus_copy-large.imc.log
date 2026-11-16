@@ -1,0 +1,4 @@
+perf stat -a -x , -o <project>/results/raw/perf/dram-kernel-ggml_plus_copy-large.imc.csv -e uncore_imc/data_reads/,uncore_imc/data_writes/ -- <project>/build/ssm-bench --kind ggml_copy --d_state 128 --head_dim 64 --n_head 64 --n_group 1 --n_layer 48 --threads 4 --steps 600 --warmup 50
+
+=== stdout ===
+{"kind": "ggml_copy", "d_state": 128, "head_dim": 64, "n_head": 64, "n_group": 1, "n_layer": 48, "threads": 4, "steps": 600, "warmup": 50, "ftz": 0, "scale": 1, "seconds": 8.521052584, "us_per_step": 14201.754307, "us_per_layer": 295.869881, "check": -4.23989175}

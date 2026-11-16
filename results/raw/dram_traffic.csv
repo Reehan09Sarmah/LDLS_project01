@@ -1,0 +1,8 @@
+target,label,unit,small_units,large_units,small_read_mib,large_read_mib,small_write_mib,large_write_mib,throttle,swap
+model-Q4_K_M,dram-Q4_K_M-decode,tokens,128,384,158635.21,461510.8,43120.71,120446.52,390,0
+model-Q8_0,dram-Q8_0-decode,tokens,128,384,249368.83,769114.44,49066.79,150856.42,2562,0
+kernel-ggml-dram,dram-kernel-ggml,steps,200,600,59633.48,156895.1,32083.57,82877.76,130,0
+kernel-ggml_plus_copy-dram,dram-kernel-ggml_plus_copy,steps,200,600,54535.45,124599.17,40871.1,99423.7,130,0
+kernel-avx2-dram,dram-kernel-avx2,steps,200,600,29536.82,74810.92,4074.22,8846.45,120,0
+kernel-pair-dram,dram-kernel-pair,steps,200,600,31617.18,81756.61,4858.77,13195.06,60,0
+kernel-fused-dram,dram-kernel-fused,steps,200,600,33250.56,81014.2,29564.59,75361.15,130,0

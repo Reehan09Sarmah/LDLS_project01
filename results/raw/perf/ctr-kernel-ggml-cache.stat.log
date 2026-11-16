@@ -1,0 +1,4 @@
+perf stat -x , -o <project>/results/raw/perf/ctr-kernel-ggml-cache.stat.csv -e cycles,instructions,cache-references,cache-misses,LLC-loads,LLC-load-misses,L1-dcache-load-misses -- <project>/build/ssm-bench --kind ggml --d_state 128 --head_dim 64 --n_head 64 --n_group 1 --n_layer 1 --threads 4 --steps 20000 --warmup 50
+
+=== stdout ===
+{"kind": "ggml", "d_state": 128, "head_dim": 64, "n_head": 64, "n_group": 1, "n_layer": 1, "threads": 4, "steps": 20000, "warmup": 50, "ftz": 0, "scale": 1, "seconds": 0.738886394, "us_per_step": 36.944320, "us_per_layer": 36.944320, "check": 436.836301}

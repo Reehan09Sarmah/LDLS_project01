@@ -1,0 +1,4 @@
+perf stat -a -x , -o <project>/results/raw/perf/dram-kernel-fused-small.imc.csv -e uncore_imc/data_reads/,uncore_imc/data_writes/ -- <project>/build/ssm-bench --kind fused --d_state 128 --head_dim 64 --n_head 64 --n_group 1 --n_layer 48 --threads 4 --steps 200 --warmup 50
+
+=== stdout ===
+{"kind": "fused", "d_state": 128, "head_dim": 64, "n_head": 64, "n_group": 1, "n_layer": 48, "threads": 4, "steps": 200, "warmup": 50, "ftz": 0, "scale": 1, "seconds": 2.017141275, "us_per_step": 10085.706375, "us_per_layer": 210.118883, "check": -4.23989175}

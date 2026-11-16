@@ -1,0 +1,4 @@
+perf stat -a -x , -o <project>/results/raw/perf/dram-kernel-pair-large.imc.csv -e uncore_imc/data_reads/,uncore_imc/data_writes/ -- <project>/build/ssm-bench --kind pair --d_state 128 --head_dim 64 --n_head 64 --n_group 1 --n_layer 48 --threads 4 --steps 600 --warmup 50
+
+=== stdout ===
+{"kind": "pair", "d_state": 128, "head_dim": 64, "n_head": 64, "n_group": 1, "n_layer": 48, "threads": 4, "steps": 600, "warmup": 50, "ftz": 0, "scale": 1, "seconds": 3.385192695, "us_per_step": 5641.987825, "us_per_layer": 117.541413, "check": -131.102269}

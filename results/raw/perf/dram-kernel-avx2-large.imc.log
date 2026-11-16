@@ -1,0 +1,4 @@
+perf stat -a -x , -o <project>/results/raw/perf/dram-kernel-avx2-large.imc.csv -e uncore_imc/data_reads/,uncore_imc/data_writes/ -- <project>/build/ssm-bench --kind avx2 --d_state 128 --head_dim 64 --n_head 64 --n_group 1 --n_layer 48 --threads 4 --steps 600 --warmup 50
+
+=== stdout ===
+{"kind": "avx2", "d_state": 128, "head_dim": 64, "n_head": 64, "n_group": 1, "n_layer": 48, "threads": 4, "steps": 600, "warmup": 50, "ftz": 0, "scale": 1, "seconds": 2.964860732, "us_per_step": 4941.434553, "us_per_layer": 102.946553, "check": -131.102269}
