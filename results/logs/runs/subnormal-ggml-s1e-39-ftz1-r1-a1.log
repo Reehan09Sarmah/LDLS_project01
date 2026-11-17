@@ -1,0 +1,4 @@
+env LD_LIBRARY_PATH=<project>/build LD_PRELOAD=libftz.so <project>/build/ssm-bench --kind ggml --d_state 128 --head_dim 64 --n_head 64 --n_group 1 --n_layer 1 --threads 4 --steps 1000 --warmup 100 --seed 20261113 --scale 1e-39
+
+=== stdout ===
+{"kind": "ggml", "d_state": 128, "head_dim": 64, "n_head": 64, "n_group": 1, "n_layer": 1, "threads": 4, "steps": 1000, "warmup": 100, "ftz": 0, "scale": 0, "seconds": 0.041186231, "us_per_step": 41.186231, "us_per_layer": 41.186231, "check": 0}

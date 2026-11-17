@@ -1,0 +1,33 @@
+start heat: {'time': 1794509451.0322309, 'charger': '1', 'epp': 'performance', 'governor': 'powersave', 'temp_c': 72.0, 'load1': 2.77, 'mem_avail_gib': 11.304737091064453, 'swap_used_gib': 0.00084686279296875, 'pswpin': 1, 'pswpout': 223, 'throttle': 16647980}
+cycle 1 heavy: 32768.220393 us/step, 36.218 s, load|throttle
+cycle 1 hot 1: 31.908952 us/step, 3.389 GHz, 84.0 C, 0.0 s after heavy
+cycle 1 hot 2: 40.831475 us/step, 3.34 GHz, 60.0 C, 2.1 s after heavy
+cycle 1 hot 3: 47.017265 us/step, 3.324 GHz, 61.0 C, 4.2 s after heavy
+cycle 1 cooled 1: 33.234283 us/step, 3.385 GHz, 60.0 C, 6.3 s after heavy
+cycle 1 cooled 2: 42.474685 us/step, 3.359 GHz, 57.0 C, 8.4 s after heavy
+cycle 1 cooled 3: 38.68951 us/step, 3.336 GHz, 58.0 C, 10.5 s after heavy
+cycle 1 idle 1: 42.598757 us/step, 3.388 GHz, 50.0 C, 72.6 s after heavy
+cycle 1 idle 2: 35.243675 us/step, 3.385 GHz, 51.0 C, 74.7 s after heavy
+cycle 1 idle 3: 40.619087 us/step, 3.38 GHz, 53.0 C, 76.8 s after heavy
+cycle 2 heavy: 32368.250052 us/step, 36.112 s, load
+cycle 2 hot 1: 38.448634 us/step, 3.243 GHz, 75.0 C, 0.0 s after heavy
+cycle 2 hot 2: 31.893165 us/step, 3.386 GHz, 55.0 C, 2.1 s after heavy
+cycle 2 hot 3: 40.908197 us/step, 3.378 GHz, 58.0 C, 4.2 s after heavy
+cycle 2 cooled 1: 44.200109 us/step, 3.385 GHz, 60.0 C, 6.3 s after heavy
+cycle 2 cooled 2: 32.765416 us/step, 3.39 GHz, 53.0 C, 8.4 s after heavy
+cycle 2 cooled 3: 39.34299 us/step, 3.38 GHz, 56.0 C, 10.5 s after heavy
+cycle 2 idle 1: 48.908905 us/step, 3.384 GHz, 50.0 C, 72.6 s after heavy
+cycle 2 idle 2: 56.972592 us/step, 3.388 GHz, 48.0 C, 74.7 s after heavy
+cycle 2 idle 3: 32.890864 us/step, 3.386 GHz, 58.0 C, 76.8 s after heavy
+cycle 3 heavy: 23684.244442 us/step, 26.371 s, load|throttle
+cycle 3 hot 1: 31.897552 us/step, 3.389 GHz, 74.0 C, 0.0 s after heavy
+cycle 3 hot 2: 31.384939 us/step, 3.389 GHz, 53.0 C, 2.1 s after heavy
+cycle 3 hot 3: 32.425124 us/step, 3.394 GHz, 52.0 C, 4.2 s after heavy
+cycle 3 cooled 1: 31.947549 us/step, 3.389 GHz, 55.0 C, 6.3 s after heavy
+cycle 3 cooled 2: 33.272295 us/step, 3.391 GHz, 51.0 C, 8.3 s after heavy
+cycle 3 cooled 3: 32.425681 us/step, 3.391 GHz, 51.0 C, 10.4 s after heavy
+cycle 3 idle 1: 34.898018 us/step, 3.395 GHz, 47.0 C, 72.5 s after heavy
+cycle 3 idle 2: 36.611605 us/step, 3.382 GHz, 47.0 C, 74.6 s after heavy
+cycle 3 idle 3: 33.737275 us/step, 3.389 GHz, 47.0 C, 76.7 s after heavy
+background: 438.3 MiB/s read, 103.2 MiB/s written
+done heat
