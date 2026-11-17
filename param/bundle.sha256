@@ -1,0 +1,5 @@
+2f9d4b432b4831ff352ecaa2f0ea28db344e179e88864ad5fd6043217b24ea84  param/bundle/build.sh
+7a3696ed36c8cbff7497e1a29e982f0c63bcab09c2c9884fb110e6461e35e920  param/bundle/job.sh
+8b55cfa0d0b4ec070bb0422014f2a519482bb570388f8d371f1c70e5e568f957  param/bundle/llama-3.2-1b-Q4_K_M.gguf
+60bf0f3bf61ec3092aeb31eff24e97a0952df68a4ffcbab1f8e8eab784630edc  param/bundle/llama-src.tar.gz
+a52bae5e175bea3f7832112af9c085adab47117f7d2ce219165379849231692b  param/bundle/stream.c
