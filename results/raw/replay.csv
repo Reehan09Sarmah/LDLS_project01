@@ -1,0 +1,16 @@
+layer,kind,ref,steps,threads,atol,rtol,max_ratio_y,max_ratio_final_state,bitwise_y,bitwise_final_state,passed
+0,scalar,llama.cpp in-model SSM_SCAN,64,4,1e-06,1e-05,0,0,1,1,1
+0,avx2,llama.cpp in-model SSM_SCAN,64,4,1e-06,1e-05,0,0,1,1,1
+0,pair,llama.cpp in-model SSM_SCAN,64,4,1e-06,1e-05,0,0,1,1,1
+0,fused,llama.cpp in-model SSM_SCAN,64,4,1e-06,1e-05,0,0,1,1,1
+0,ggml,llama.cpp in-model SSM_SCAN,64,4,1e-06,1e-05,0,0,1,1,1
+24,scalar,llama.cpp in-model SSM_SCAN,64,4,1e-06,1e-05,0,0,1,1,1
+24,avx2,llama.cpp in-model SSM_SCAN,64,4,1e-06,1e-05,0,0,1,1,1
+24,pair,llama.cpp in-model SSM_SCAN,64,4,1e-06,1e-05,0,0,1,1,1
+24,fused,llama.cpp in-model SSM_SCAN,64,4,1e-06,1e-05,0,0,1,1,1
+24,ggml,llama.cpp in-model SSM_SCAN,64,4,1e-06,1e-05,0,0,1,1,1
+47,scalar,llama.cpp in-model SSM_SCAN,64,4,1e-06,1e-05,0,0,1,1,1
+47,avx2,llama.cpp in-model SSM_SCAN,64,4,1e-06,1e-05,0,0,1,1,1
+47,pair,llama.cpp in-model SSM_SCAN,64,4,1e-06,1e-05,0,0,1,1,1
+47,fused,llama.cpp in-model SSM_SCAN,64,4,1e-06,1e-05,0,0,1,1,1
+47,ggml,llama.cpp in-model SSM_SCAN,64,4,1e-06,1e-05,0,0,1,1,1

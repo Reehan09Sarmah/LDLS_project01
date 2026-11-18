@@ -1,0 +1,5 @@
+"backend_name","op_name","op_params","test_mode","supported","error_message","backend_reg_name"
+"CPU","SSM_SCAN","type=f32,d_state=128,head_dim=64,n_head=48,n_group=1,n_seq_tokens=512,n_seqs=1,xbc_overlap=0,K=1,weak_decay=0","perf","1","",""
+"CPU","SSM_SCAN","type=f32,d_state=128,head_dim=64,n_head=48,n_group=1,n_seq_tokens=1,n_seqs=1,xbc_overlap=0,K=1,weak_decay=0","perf","1","",""
+"CPU","SSM_SCAN","type=f32,d_state=128,head_dim=80,n_head=128,n_group=1,n_seq_tokens=512,n_seqs=1,xbc_overlap=0,K=1,weak_decay=0","perf","1","",""
+"CPU","SSM_SCAN","type=f32,d_state=128,head_dim=80,n_head=128,n_group=1,n_seq_tokens=1,n_seqs=1,xbc_overlap=0,K=1,weak_decay=0","perf","1","",""
