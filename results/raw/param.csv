@@ -1,0 +1,9 @@
+source,kind,test,threads,fa,value,stddev,samples,unit,cpu_info,build_commit
+results-param-186668,stream,copy,4,,40712.4,,,MB/s,,
+results-param-186668,stream,scale,4,,46690.1,,,MB/s,,
+results-param-186668,stream,add,4,,49339.6,,,MB/s,,
+results-param-186668,stream,triad,4,,49383.8,,,MB/s,,
+results-param-186668,llama-bench,pp512,4,off,235.096963,0.031196,235.1320 235.0840 235.0740,tokens/s,Intel(R) Xeon(R) Gold 6240R CPU @ 2.40GHz,unknown
+results-param-186668,llama-bench,tg128,4,off,39.392009,0.039809,39.4226 39.4064 39.3470,tokens/s,Intel(R) Xeon(R) Gold 6240R CPU @ 2.40GHz,unknown
+results-param-186668,llama-bench,pp512,4,on,299.003647,0.157838,298.9460 299.1820 298.8830,tokens/s,Intel(R) Xeon(R) Gold 6240R CPU @ 2.40GHz,unknown
+results-param-186668,llama-bench,tg128,4,on,40.347748,0.031235,40.3610 40.3702 40.3121,tokens/s,Intel(R) Xeon(R) Gold 6240R CPU @ 2.40GHz,unknown
