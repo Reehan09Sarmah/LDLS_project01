@@ -1,0 +1,13 @@
+run,mode,quant,phase,tokens,depth,ts,main_run_ts,ratio_to_main_run
+ctr-Q4_K_M-decode,"perf stat, core counters",Q4_K_M,decode,256,0,20.629594,20.826558,0.9905426523192168
+ctr-Q4_K_M-prefill,"perf stat, core counters",Q4_K_M,prefill,512,0,87.876379,84.607571,1.0386349349279866
+ctr-Q8_0-decode,"perf stat, core counters",Q8_0,decode,256,0,13.936523,14.037862,0.9927810232070952
+ctr-Q8_0-prefill,"perf stat, core counters",Q8_0,prefill,512,0,66.589921,64.867825,1.0265477684815238
+dram-Q4_K_M-decode-large,"perf stat -a, memory controller",Q4_K_M,decode,384,0,16.254959,20.826558,0.7804918604408851
+dram-Q4_K_M-decode-small,"perf stat -a, memory controller",Q4_K_M,decode,128,0,16.137926,20.826558,0.7748724489183475
+dram-Q8_0-decode-large,"perf stat -a, memory controller",Q8_0,decode,384,0,10.612131,14.037862,0.7559649040573272
+dram-Q8_0-decode-small,"perf stat -a, memory controller",Q8_0,decode,128,0,11.062553,14.037862,0.788051129153428
+ops-Q4_K_M-decode,perf record -F 2999,Q4_K_M,decode,256,0,15.361498,20.826558,0.7375917806485354
+ops-Q4_K_M-prefill,perf record -F 2999,Q4_K_M,prefill,512,0,80.458436,84.607571,0.9509602397166089
+ops-Q8_0-decode,perf record -F 2999,Q8_0,decode,256,0,13.907412,14.037862,0.9907072743698435
+ops-Q8_0-prefill,perf record -F 2999,Q8_0,prefill,512,0,66.261177,64.867825,1.0214798630908313

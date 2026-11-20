@@ -1,0 +1,801 @@
+shape,residency,threads,speedup,version,comparison
+mamba2-1.3b,cache,1,2.65734504306027,reported,fused_vs_ggml_plus_copy
+mamba2-1.3b,cache,2,2.271402238960266,reported,fused_vs_ggml_plus_copy
+mamba2-1.3b,cache,3,2.630373005018513,reported,fused_vs_ggml_plus_copy
+mamba2-1.3b,cache,4,3.517239436398307,reported,fused_vs_ggml_plus_copy
+mamba2-1.3b,cache,8,3.701526362056676,reported,fused_vs_ggml_plus_copy
+mamba2-1.3b,dram,1,1.7980341925379981,reported,fused_vs_ggml_plus_copy
+mamba2-1.3b,dram,2,1.5799403918830037,reported,fused_vs_ggml_plus_copy
+mamba2-1.3b,dram,3,1.5026942268388042,reported,fused_vs_ggml_plus_copy
+mamba2-1.3b,dram,4,1.4772896727231275,reported,fused_vs_ggml_plus_copy
+mamba2-1.3b,dram,8,1.4806499998712614,reported,fused_vs_ggml_plus_copy
+mamba2-130m,cache,1,2.242380289469368,reported,fused_vs_ggml_plus_copy
+mamba2-130m,cache,2,2.3110759919465953,reported,fused_vs_ggml_plus_copy
+mamba2-130m,cache,3,2.2541740305345273,reported,fused_vs_ggml_plus_copy
+mamba2-130m,cache,4,2.2737767226109518,reported,fused_vs_ggml_plus_copy
+mamba2-130m,cache,8,2.1974637791264997,reported,fused_vs_ggml_plus_copy
+mamba2-130m,dram,1,1.669494769890933,reported,fused_vs_ggml_plus_copy
+mamba2-130m,dram,2,1.1766390404560039,reported,fused_vs_ggml_plus_copy
+mamba2-130m,dram,3,1.1363690579172092,reported,fused_vs_ggml_plus_copy
+mamba2-130m,dram,4,1.391233491858664,reported,fused_vs_ggml_plus_copy
+mamba2-130m,dram,8,1.6837797806039114,reported,fused_vs_ggml_plus_copy
+mamba2-2.7b,cache,1,4.249259059045911,reported,fused_vs_ggml_plus_copy
+mamba2-2.7b,cache,2,3.0864745387061827,reported,fused_vs_ggml_plus_copy
+mamba2-2.7b,cache,3,4.9015685555972945,reported,fused_vs_ggml_plus_copy
+mamba2-2.7b,cache,4,4.776724285544523,reported,fused_vs_ggml_plus_copy
+mamba2-2.7b,cache,8,4.912180031985125,reported,fused_vs_ggml_plus_copy
+mamba2-2.7b,dram,1,1.9529535191279943,reported,fused_vs_ggml_plus_copy
+mamba2-2.7b,dram,2,1.7828532937876285,reported,fused_vs_ggml_plus_copy
+mamba2-2.7b,dram,3,1.82776396037269,reported,fused_vs_ggml_plus_copy
+mamba2-2.7b,dram,4,1.7967750414045611,reported,fused_vs_ggml_plus_copy
+mamba2-2.7b,dram,8,1.7616527373283166,reported,fused_vs_ggml_plus_copy
+mamba2-370m,cache,1,2.326042540150137,reported,fused_vs_ggml_plus_copy
+mamba2-370m,cache,2,2.631142795285382,reported,fused_vs_ggml_plus_copy
+mamba2-370m,cache,3,2.3296014280078534,reported,fused_vs_ggml_plus_copy
+mamba2-370m,cache,4,2.5041330883703354,reported,fused_vs_ggml_plus_copy
+mamba2-370m,cache,8,2.019675894474245,reported,fused_vs_ggml_plus_copy
+mamba2-370m,dram,1,1.5973565205560762,reported,fused_vs_ggml_plus_copy
+mamba2-370m,dram,2,1.2768363059386083,reported,fused_vs_ggml_plus_copy
+mamba2-370m,dram,3,1.1658463574636497,reported,fused_vs_ggml_plus_copy
+mamba2-370m,dram,4,1.1657431928694406,reported,fused_vs_ggml_plus_copy
+mamba2-370m,dram,8,1.174100034379394,reported,fused_vs_ggml_plus_copy
+mamba2-780m,cache,1,2.234992493959122,reported,fused_vs_ggml_plus_copy
+mamba2-780m,cache,2,2.532435041480135,reported,fused_vs_ggml_plus_copy
+mamba2-780m,cache,3,2.7665311926873826,reported,fused_vs_ggml_plus_copy
+mamba2-780m,cache,4,2.5292695728362347,reported,fused_vs_ggml_plus_copy
+mamba2-780m,cache,8,2.108086093570258,reported,fused_vs_ggml_plus_copy
+mamba2-780m,dram,1,1.7167435208252635,reported,fused_vs_ggml_plus_copy
+mamba2-780m,dram,2,1.3705437658258535,reported,fused_vs_ggml_plus_copy
+mamba2-780m,dram,3,1.2829446941128253,reported,fused_vs_ggml_plus_copy
+mamba2-780m,dram,4,1.2503234811646355,reported,fused_vs_ggml_plus_copy
+mamba2-780m,dram,8,1.2417778451953294,reported,fused_vs_ggml_plus_copy
+mamba2-1.3b,cache,1,0.9496606904438989,reported,avx2_vs_ggml
+mamba2-1.3b,cache,2,0.9727906035268109,reported,avx2_vs_ggml
+mamba2-1.3b,cache,3,1.1010706834080524,reported,avx2_vs_ggml
+mamba2-1.3b,cache,4,0.9872457085604471,reported,avx2_vs_ggml
+mamba2-1.3b,cache,8,1.0200115321850274,reported,avx2_vs_ggml
+mamba2-130m,cache,1,0.8653438047877953,reported,avx2_vs_ggml
+mamba2-130m,cache,2,0.9160116364205503,reported,avx2_vs_ggml
+mamba2-130m,cache,3,0.9790726312930497,reported,avx2_vs_ggml
+mamba2-130m,cache,4,1.001133523660799,reported,avx2_vs_ggml
+mamba2-130m,cache,8,1.8642417782683964,reported,avx2_vs_ggml
+mamba2-2.7b,cache,1,1.1602215747648128,reported,avx2_vs_ggml
+mamba2-2.7b,cache,2,1.3227873119503692,reported,avx2_vs_ggml
+mamba2-2.7b,cache,3,1.3466762335793097,reported,avx2_vs_ggml
+mamba2-2.7b,cache,4,0.967729719575316,reported,avx2_vs_ggml
+mamba2-2.7b,cache,8,0.6364523786960072,reported,avx2_vs_ggml
+mamba2-370m,cache,1,0.8965351628236247,reported,avx2_vs_ggml
+mamba2-370m,cache,2,0.8845667929768659,reported,avx2_vs_ggml
+mamba2-370m,cache,3,0.8459944919739707,reported,avx2_vs_ggml
+mamba2-370m,cache,4,0.9284236995229751,reported,avx2_vs_ggml
+mamba2-370m,cache,8,0.8528359952053693,reported,avx2_vs_ggml
+mamba2-780m,cache,1,0.9116032076284512,reported,avx2_vs_ggml
+mamba2-780m,cache,2,1.0145097787588353,reported,avx2_vs_ggml
+mamba2-780m,cache,3,0.99819191525328,reported,avx2_vs_ggml
+mamba2-780m,cache,4,1.0098051145621876,reported,avx2_vs_ggml
+mamba2-780m,cache,8,0.790582308860248,reported,avx2_vs_ggml
+mamba2-1.3b,cache,1,1.8027668596661182,reported,avx2_vs_scalar
+mamba2-1.3b,cache,2,1.6425092640845802,reported,avx2_vs_scalar
+mamba2-1.3b,cache,3,1.7383056533686745,reported,avx2_vs_scalar
+mamba2-1.3b,cache,4,1.3301759957206472,reported,avx2_vs_scalar
+mamba2-1.3b,cache,8,2.298986274846454,reported,avx2_vs_scalar
+mamba2-1.3b,dram,1,1.3889022867245284,reported,avx2_vs_scalar
+mamba2-1.3b,dram,2,1.2591901963131538,reported,avx2_vs_scalar
+mamba2-1.3b,dram,3,1.0858642574809967,reported,avx2_vs_scalar
+mamba2-1.3b,dram,4,1.0499079586245925,reported,avx2_vs_scalar
+mamba2-1.3b,dram,8,1.0334670764895872,reported,avx2_vs_scalar
+mamba2-130m,cache,1,1.7997021548744805,reported,avx2_vs_scalar
+mamba2-130m,cache,2,1.69818238661765,reported,avx2_vs_scalar
+mamba2-130m,cache,3,1.549748941436052,reported,avx2_vs_scalar
+mamba2-130m,cache,4,1.5739296086068013,reported,avx2_vs_scalar
+mamba2-130m,cache,8,1.6850129498417392,reported,avx2_vs_scalar
+mamba2-130m,dram,1,1.2753372571470294,reported,avx2_vs_scalar
+mamba2-130m,dram,2,1.3147642905356918,reported,avx2_vs_scalar
+mamba2-130m,dram,3,1.0700910081042572,reported,avx2_vs_scalar
+mamba2-130m,dram,4,1.0940001577511456,reported,avx2_vs_scalar
+mamba2-130m,dram,8,1.4064539671106586,reported,avx2_vs_scalar
+mamba2-2.7b,cache,1,1.279876200139183,reported,avx2_vs_scalar
+mamba2-2.7b,cache,2,1.482095321795229,reported,avx2_vs_scalar
+mamba2-2.7b,cache,3,1.7213201540481886,reported,avx2_vs_scalar
+mamba2-2.7b,cache,4,1.2538563977093566,reported,avx2_vs_scalar
+mamba2-2.7b,cache,8,0.6528155930761579,reported,avx2_vs_scalar
+mamba2-2.7b,dram,1,1.3401737323586658,reported,avx2_vs_scalar
+mamba2-2.7b,dram,2,1.1542323105942136,reported,avx2_vs_scalar
+mamba2-2.7b,dram,3,0.7549169318340775,reported,avx2_vs_scalar
+mamba2-2.7b,dram,4,1.10953581856568,reported,avx2_vs_scalar
+mamba2-2.7b,dram,8,1.029560191118211,reported,avx2_vs_scalar
+mamba2-370m,cache,1,2.0505460624958576,reported,avx2_vs_scalar
+mamba2-370m,cache,2,1.758043400936489,reported,avx2_vs_scalar
+mamba2-370m,cache,3,1.501933791324011,reported,avx2_vs_scalar
+mamba2-370m,cache,4,1.531456221545688,reported,avx2_vs_scalar
+mamba2-370m,cache,8,2.4836258119689205,reported,avx2_vs_scalar
+mamba2-370m,dram,1,1.428441563375487,reported,avx2_vs_scalar
+mamba2-370m,dram,2,1.2948839758702841,reported,avx2_vs_scalar
+mamba2-370m,dram,3,1.1129573743874592,reported,avx2_vs_scalar
+mamba2-370m,dram,4,1.064823769691386,reported,avx2_vs_scalar
+mamba2-370m,dram,8,0.7947402851935472,reported,avx2_vs_scalar
+mamba2-780m,cache,1,1.6968139282894907,reported,avx2_vs_scalar
+mamba2-780m,cache,2,1.7205709416699915,reported,avx2_vs_scalar
+mamba2-780m,cache,3,1.7597118448304065,reported,avx2_vs_scalar
+mamba2-780m,cache,4,1.7218474054810937,reported,avx2_vs_scalar
+mamba2-780m,cache,8,1.2728082105295162,reported,avx2_vs_scalar
+mamba2-780m,dram,1,1.3953720704629144,reported,avx2_vs_scalar
+mamba2-780m,dram,2,1.256800122063409,reported,avx2_vs_scalar
+mamba2-780m,dram,3,1.0630975844087505,reported,avx2_vs_scalar
+mamba2-780m,dram,4,1.0665614636476195,reported,avx2_vs_scalar
+mamba2-780m,dram,8,1.0670990585213531,reported,avx2_vs_scalar
+mamba2-1.3b,cache,1,0.6825546221053429,reported,pair_vs_avx2
+mamba2-1.3b,cache,2,0.7582235077276028,reported,pair_vs_avx2
+mamba2-1.3b,cache,3,0.7647877630155822,reported,pair_vs_avx2
+mamba2-1.3b,cache,4,0.8588632647627873,reported,pair_vs_avx2
+mamba2-1.3b,cache,8,0.6597195180923762,reported,pair_vs_avx2
+mamba2-1.3b,dram,1,0.8197968499578918,reported,pair_vs_avx2
+mamba2-1.3b,dram,2,0.8833169632567254,reported,pair_vs_avx2
+mamba2-1.3b,dram,3,0.9569557739400363,reported,pair_vs_avx2
+mamba2-1.3b,dram,4,0.983546368491018,reported,pair_vs_avx2
+mamba2-1.3b,dram,8,1.010211500881523,reported,pair_vs_avx2
+mamba2-130m,cache,1,0.687705447963164,reported,pair_vs_avx2
+mamba2-130m,cache,2,0.7316288178613644,reported,pair_vs_avx2
+mamba2-130m,cache,3,0.778018059583275,reported,pair_vs_avx2
+mamba2-130m,cache,4,0.7749936219843818,reported,pair_vs_avx2
+mamba2-130m,cache,8,0.7790676819835344,reported,pair_vs_avx2
+mamba2-130m,dram,1,0.9281984778499416,reported,pair_vs_avx2
+mamba2-130m,dram,2,0.9650133431185166,reported,pair_vs_avx2
+mamba2-130m,dram,3,0.9535842620696608,reported,pair_vs_avx2
+mamba2-130m,dram,4,0.9761061773149986,reported,pair_vs_avx2
+mamba2-130m,dram,8,0.8437598158053218,reported,pair_vs_avx2
+mamba2-2.7b,cache,1,0.8637814182506773,reported,pair_vs_avx2
+mamba2-2.7b,cache,2,0.6128906766236683,reported,pair_vs_avx2
+mamba2-2.7b,cache,3,0.8079166317004803,reported,pair_vs_avx2
+mamba2-2.7b,cache,4,0.9735027535519026,reported,pair_vs_avx2
+mamba2-2.7b,cache,8,1.2943721472289096,reported,pair_vs_avx2
+mamba2-2.7b,dram,1,0.8323134687028427,reported,pair_vs_avx2
+mamba2-2.7b,dram,2,0.9161124162067192,reported,pair_vs_avx2
+mamba2-2.7b,dram,3,0.9688660708337928,reported,pair_vs_avx2
+mamba2-2.7b,dram,4,0.9991849183225958,reported,pair_vs_avx2
+mamba2-2.7b,dram,8,1.0615518598778662,reported,pair_vs_avx2
+mamba2-370m,cache,1,0.7041237377914338,reported,pair_vs_avx2
+mamba2-370m,cache,2,0.7913008992818779,reported,pair_vs_avx2
+mamba2-370m,cache,3,0.7507884799057394,reported,pair_vs_avx2
+mamba2-370m,cache,4,0.8682743291974135,reported,pair_vs_avx2
+mamba2-370m,cache,8,0.8694889824587665,reported,pair_vs_avx2
+mamba2-370m,dram,1,0.806341088014229,reported,pair_vs_avx2
+mamba2-370m,dram,2,0.8581541817591898,reported,pair_vs_avx2
+mamba2-370m,dram,3,0.9631408692236375,reported,pair_vs_avx2
+mamba2-370m,dram,4,1.0031438387409357,reported,pair_vs_avx2
+mamba2-370m,dram,8,1.0040051730205095,reported,pair_vs_avx2
+mamba2-780m,cache,1,0.697246899375212,reported,pair_vs_avx2
+mamba2-780m,cache,2,0.7034327092794505,reported,pair_vs_avx2
+mamba2-780m,cache,3,0.7423485805005265,reported,pair_vs_avx2
+mamba2-780m,cache,4,0.7052545244040153,reported,pair_vs_avx2
+mamba2-780m,cache,8,0.886927061918565,reported,pair_vs_avx2
+mamba2-780m,dram,1,0.8173803603177575,reported,pair_vs_avx2
+mamba2-780m,dram,2,0.8811928294789396,reported,pair_vs_avx2
+mamba2-780m,dram,3,1.0040772169231074,reported,pair_vs_avx2
+mamba2-780m,dram,4,0.9637609979177836,reported,pair_vs_avx2
+mamba2-780m,dram,8,0.9396827121507925,reported,pair_vs_avx2
+mamba2-1.3b,cache,1,2.288988258468643,reported,fused_vs_pair
+mamba2-1.3b,cache,2,2.2747531288711356,reported,fused_vs_pair
+mamba2-1.3b,cache,3,2.450798447492531,reported,fused_vs_pair
+mamba2-1.3b,cache,4,1.877988425945557,reported,fused_vs_pair
+mamba2-1.3b,cache,8,1.740059441100288,reported,fused_vs_pair
+mamba2-130m,cache,1,2.018391358353686,reported,fused_vs_pair
+mamba2-130m,cache,2,1.9917532420720951,reported,fused_vs_pair
+mamba2-130m,cache,3,1.783477747104692,reported,fused_vs_pair
+mamba2-130m,cache,4,1.9317004610107325,reported,fused_vs_pair
+mamba2-130m,cache,8,1.5143589541432412,reported,fused_vs_pair
+mamba2-2.7b,cache,1,2.2324709152687756,reported,fused_vs_pair
+mamba2-2.7b,cache,2,2.290725108051103,reported,fused_vs_pair
+mamba2-2.7b,cache,3,2.2043037554711225,reported,fused_vs_pair
+mamba2-2.7b,cache,4,2.421293570578157,reported,fused_vs_pair
+mamba2-2.7b,cache,8,1.7438962546245176,reported,fused_vs_pair
+mamba2-370m,cache,1,1.7374572304664315,reported,fused_vs_pair
+mamba2-370m,cache,2,1.9494973938850573,reported,fused_vs_pair
+mamba2-370m,cache,3,2.2027849004705105,reported,fused_vs_pair
+mamba2-370m,cache,4,1.866745356946083,reported,fused_vs_pair
+mamba2-370m,cache,8,1.6841635050977508,reported,fused_vs_pair
+mamba2-780m,cache,1,2.148448821377993,reported,fused_vs_pair
+mamba2-780m,cache,2,2.100522446365426,reported,fused_vs_pair
+mamba2-780m,cache,3,2.1830419090693467,reported,fused_vs_pair
+mamba2-780m,cache,4,1.9649237706681832,reported,fused_vs_pair
+mamba2-780m,cache,8,1.3959904579488505,reported,fused_vs_pair
+mamba2-1.3b,cache,1,2.7086095140060915,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-1.3b,cache,2,2.708587848680921,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-1.3b,cache,3,2.975723528072499,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-1.3b,cache,4,3.1448469478056102,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-1.3b,cache,8,2.803010840873102,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-1.3b,dram,1,1.7980341925379981,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-1.3b,dram,2,1.5799403918830037,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-1.3b,dram,3,1.5026942268388042,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-1.3b,dram,4,1.4772896727231275,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-1.3b,dram,8,1.4806499998712614,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-130m,cache,1,2.242380289469368,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-130m,cache,2,2.3645098556626856,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-130m,cache,3,2.480879177440216,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-130m,cache,4,2.1995591665197987,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-130m,cache,8,2.127617953211014,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-130m,dram,1,1.669494769890933,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-130m,dram,2,1.2583534427453353,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-130m,dram,3,1.3185360868860363,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-130m,dram,4,1.391233491858664,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-130m,dram,8,1.1952096026105776,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-2.7b,cache,1,3.3485650540178122,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-2.7b,cache,2,3.2397722191496925,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-2.7b,cache,3,3.8541641034706635,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-2.7b,cache,4,4.243443933700173,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-2.7b,cache,8,4.009536035707821,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-2.7b,dram,1,1.9529535191279943,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-2.7b,dram,2,1.7828532937876285,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-2.7b,dram,3,1.82776396037269,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-2.7b,dram,4,1.6719101756460801,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-2.7b,dram,8,1.580929030390241,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-370m,cache,1,2.326042540150137,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-370m,cache,2,2.3969775817352574,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-370m,cache,3,2.3385082686190013,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-370m,cache,4,2.485475458839881,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-370m,cache,8,2.792998169146876,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-370m,dram,1,1.5973565205560762,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-370m,dram,2,1.2768363059386083,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-370m,dram,3,1.1658463574636497,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-370m,dram,4,1.1657431928694406,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-370m,dram,8,1.174100034379394,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-780m,cache,1,2.54399645735937,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-780m,cache,2,2.3860553458424363,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-780m,cache,3,2.529811475112792,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-780m,cache,4,2.2605423855042766,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-780m,cache,8,2.449586406017614,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-780m,dram,1,1.7167435208252635,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-780m,dram,2,1.3705437658258535,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-780m,dram,3,1.2829446941128253,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-780m,dram,4,1.2503234811646355,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-780m,dram,8,1.2417778451953294,sweep 2 alone,fused_vs_ggml_plus_copy
+mamba2-1.3b,cache,1,0.9078250993371256,sweep 2 alone,avx2_vs_ggml
+mamba2-1.3b,cache,2,1.1228510798509022,sweep 2 alone,avx2_vs_ggml
+mamba2-1.3b,cache,3,1.0948576746268428,sweep 2 alone,avx2_vs_ggml
+mamba2-1.3b,cache,4,0.8635010678145376,sweep 2 alone,avx2_vs_ggml
+mamba2-1.3b,cache,8,0.8561466294878862,sweep 2 alone,avx2_vs_ggml
+mamba2-130m,cache,1,0.8630973735552848,sweep 2 alone,avx2_vs_ggml
+mamba2-130m,cache,2,0.862643745945198,sweep 2 alone,avx2_vs_ggml
+mamba2-130m,cache,3,1.0103854527307978,sweep 2 alone,avx2_vs_ggml
+mamba2-130m,cache,4,1.0607506663059045,sweep 2 alone,avx2_vs_ggml
+mamba2-130m,cache,8,1.6610876778687738,sweep 2 alone,avx2_vs_ggml
+mamba2-2.7b,cache,1,0.935602522968375,sweep 2 alone,avx2_vs_ggml
+mamba2-2.7b,cache,2,1.1024851128773436,sweep 2 alone,avx2_vs_ggml
+mamba2-2.7b,cache,3,1.3409204256099259,sweep 2 alone,avx2_vs_ggml
+mamba2-2.7b,cache,4,0.8570052982047632,sweep 2 alone,avx2_vs_ggml
+mamba2-2.7b,cache,8,1.1354599095376006,sweep 2 alone,avx2_vs_ggml
+mamba2-370m,cache,1,0.8745442549567992,sweep 2 alone,avx2_vs_ggml
+mamba2-370m,cache,2,0.9367549250615206,sweep 2 alone,avx2_vs_ggml
+mamba2-370m,cache,3,1.0688881669093184,sweep 2 alone,avx2_vs_ggml
+mamba2-370m,cache,4,0.9577136527577885,sweep 2 alone,avx2_vs_ggml
+mamba2-370m,cache,8,0.8873879830886698,sweep 2 alone,avx2_vs_ggml
+mamba2-780m,cache,1,0.8768831577280369,sweep 2 alone,avx2_vs_ggml
+mamba2-780m,cache,2,1.0204793105677235,sweep 2 alone,avx2_vs_ggml
+mamba2-780m,cache,3,0.9373168671126437,sweep 2 alone,avx2_vs_ggml
+mamba2-780m,cache,4,1.0001301763668442,sweep 2 alone,avx2_vs_ggml
+mamba2-780m,cache,8,1.0951712465968877,sweep 2 alone,avx2_vs_ggml
+mamba2-1.3b,cache,1,1.6065709226580214,sweep 2 alone,avx2_vs_scalar
+mamba2-1.3b,cache,2,1.6728273610289417,sweep 2 alone,avx2_vs_scalar
+mamba2-1.3b,cache,3,1.904105069660828,sweep 2 alone,avx2_vs_scalar
+mamba2-1.3b,cache,4,1.3980797586865814,sweep 2 alone,avx2_vs_scalar
+mamba2-1.3b,cache,8,1.3825897988283808,sweep 2 alone,avx2_vs_scalar
+mamba2-1.3b,dram,1,1.3889022867245284,sweep 2 alone,avx2_vs_scalar
+mamba2-1.3b,dram,2,1.2591901963131538,sweep 2 alone,avx2_vs_scalar
+mamba2-1.3b,dram,3,1.0858642574809967,sweep 2 alone,avx2_vs_scalar
+mamba2-1.3b,dram,4,1.0499079586245925,sweep 2 alone,avx2_vs_scalar
+mamba2-1.3b,dram,8,1.0334670764895872,sweep 2 alone,avx2_vs_scalar
+mamba2-130m,cache,1,1.66350559052088,sweep 2 alone,avx2_vs_scalar
+mamba2-130m,cache,2,1.5992443294873642,sweep 2 alone,avx2_vs_scalar
+mamba2-130m,cache,3,1.6010385810580332,sweep 2 alone,avx2_vs_scalar
+mamba2-130m,cache,4,1.7210831258975319,sweep 2 alone,avx2_vs_scalar
+mamba2-130m,cache,8,1.1143209802879726,sweep 2 alone,avx2_vs_scalar
+mamba2-130m,dram,1,1.463838286825549,sweep 2 alone,avx2_vs_scalar
+mamba2-130m,dram,2,1.2725417316547085,sweep 2 alone,avx2_vs_scalar
+mamba2-130m,dram,3,1.1194816612551703,sweep 2 alone,avx2_vs_scalar
+mamba2-130m,dram,4,1.2773281597476935,sweep 2 alone,avx2_vs_scalar
+mamba2-130m,dram,8,1.05510311249302,sweep 2 alone,avx2_vs_scalar
+mamba2-2.7b,cache,1,1.5055638751234675,sweep 2 alone,avx2_vs_scalar
+mamba2-2.7b,cache,2,1.6461205474722196,sweep 2 alone,avx2_vs_scalar
+mamba2-2.7b,cache,3,1.236983875669887,sweep 2 alone,avx2_vs_scalar
+mamba2-2.7b,cache,4,1.1403072238148944,sweep 2 alone,avx2_vs_scalar
+mamba2-2.7b,cache,8,1.8782102675126984,sweep 2 alone,avx2_vs_scalar
+mamba2-2.7b,dram,1,1.3401737323586658,sweep 2 alone,avx2_vs_scalar
+mamba2-2.7b,dram,2,1.1542323105942136,sweep 2 alone,avx2_vs_scalar
+mamba2-2.7b,dram,3,1.0877788970385693,sweep 2 alone,avx2_vs_scalar
+mamba2-2.7b,dram,4,1.05589989069692,sweep 2 alone,avx2_vs_scalar
+mamba2-2.7b,dram,8,1.1300341384124863,sweep 2 alone,avx2_vs_scalar
+mamba2-370m,cache,1,1.7442831645969812,sweep 2 alone,avx2_vs_scalar
+mamba2-370m,cache,2,1.758043400936489,sweep 2 alone,avx2_vs_scalar
+mamba2-370m,cache,3,1.6246743237632564,sweep 2 alone,avx2_vs_scalar
+mamba2-370m,cache,4,1.5827121947134435,sweep 2 alone,avx2_vs_scalar
+mamba2-370m,cache,8,1.1216303291909493,sweep 2 alone,avx2_vs_scalar
+mamba2-370m,dram,1,1.428441563375487,sweep 2 alone,avx2_vs_scalar
+mamba2-370m,dram,2,1.2948839758702841,sweep 2 alone,avx2_vs_scalar
+mamba2-370m,dram,3,1.1129573743874592,sweep 2 alone,avx2_vs_scalar
+mamba2-370m,dram,4,1.064823769691386,sweep 2 alone,avx2_vs_scalar
+mamba2-370m,dram,8,1.0574543350658718,sweep 2 alone,avx2_vs_scalar
+mamba2-780m,cache,1,1.6968139282894907,sweep 2 alone,avx2_vs_scalar
+mamba2-780m,cache,2,1.7306950461200379,sweep 2 alone,avx2_vs_scalar
+mamba2-780m,cache,3,1.8474920990277346,sweep 2 alone,avx2_vs_scalar
+mamba2-780m,cache,4,1.666761990850189,sweep 2 alone,avx2_vs_scalar
+mamba2-780m,cache,8,1.3946154620081717,sweep 2 alone,avx2_vs_scalar
+mamba2-780m,dram,1,1.3953720704629144,sweep 2 alone,avx2_vs_scalar
+mamba2-780m,dram,2,1.256800122063409,sweep 2 alone,avx2_vs_scalar
+mamba2-780m,dram,3,1.0630975844087505,sweep 2 alone,avx2_vs_scalar
+mamba2-780m,dram,4,1.0665614636476195,sweep 2 alone,avx2_vs_scalar
+mamba2-780m,dram,8,1.0670990585213531,sweep 2 alone,avx2_vs_scalar
+mamba2-1.3b,cache,1,0.7214381294801767,sweep 2 alone,pair_vs_avx2
+mamba2-1.3b,cache,2,0.7465040171077717,sweep 2 alone,pair_vs_avx2
+mamba2-1.3b,cache,3,0.723128517688409,sweep 2 alone,pair_vs_avx2
+mamba2-1.3b,cache,4,0.759870040586935,sweep 2 alone,pair_vs_avx2
+mamba2-1.3b,cache,8,1.0687701396774207,sweep 2 alone,pair_vs_avx2
+mamba2-1.3b,dram,1,0.8197968499578918,sweep 2 alone,pair_vs_avx2
+mamba2-1.3b,dram,2,0.8833169632567254,sweep 2 alone,pair_vs_avx2
+mamba2-1.3b,dram,3,0.9569557739400363,sweep 2 alone,pair_vs_avx2
+mamba2-1.3b,dram,4,0.983546368491018,sweep 2 alone,pair_vs_avx2
+mamba2-1.3b,dram,8,1.010211500881523,sweep 2 alone,pair_vs_avx2
+mamba2-130m,cache,1,0.7440101095366239,sweep 2 alone,pair_vs_avx2
+mamba2-130m,cache,2,0.7768914037246105,sweep 2 alone,pair_vs_avx2
+mamba2-130m,cache,3,0.720566860312242,sweep 2 alone,pair_vs_avx2
+mamba2-130m,cache,4,0.7314368213350899,sweep 2 alone,pair_vs_avx2
+mamba2-130m,cache,8,1.1780619374196757,sweep 2 alone,pair_vs_avx2
+mamba2-130m,dram,1,0.8086727280485907,sweep 2 alone,pair_vs_avx2
+mamba2-130m,dram,2,0.9234886525441272,sweep 2 alone,pair_vs_avx2
+mamba2-130m,dram,3,1.0162800178522862,sweep 2 alone,pair_vs_avx2
+mamba2-130m,dram,4,0.8360109372171103,sweep 2 alone,pair_vs_avx2
+mamba2-130m,dram,8,1.137697361298987,sweep 2 alone,pair_vs_avx2
+mamba2-2.7b,cache,1,0.7341764954580557,sweep 2 alone,pair_vs_avx2
+mamba2-2.7b,cache,2,0.6945938920735356,sweep 2 alone,pair_vs_avx2
+mamba2-2.7b,cache,3,0.8058117791632847,sweep 2 alone,pair_vs_avx2
+mamba2-2.7b,cache,4,1.0226434895557257,sweep 2 alone,pair_vs_avx2
+mamba2-2.7b,cache,8,0.8837901987852892,sweep 2 alone,pair_vs_avx2
+mamba2-2.7b,dram,1,0.8323134687028427,sweep 2 alone,pair_vs_avx2
+mamba2-2.7b,dram,2,0.9161124162067192,sweep 2 alone,pair_vs_avx2
+mamba2-2.7b,dram,3,0.9688660708337928,sweep 2 alone,pair_vs_avx2
+mamba2-2.7b,dram,4,0.9744087389770207,sweep 2 alone,pair_vs_avx2
+mamba2-2.7b,dram,8,0.8971088318537028,sweep 2 alone,pair_vs_avx2
+mamba2-370m,cache,1,0.7543560023546083,sweep 2 alone,pair_vs_avx2
+mamba2-370m,cache,2,0.7913008992818779,sweep 2 alone,pair_vs_avx2
+mamba2-370m,cache,3,0.6940680797461377,sweep 2 alone,pair_vs_avx2
+mamba2-370m,cache,4,0.7954123521823517,sweep 2 alone,pair_vs_avx2
+mamba2-370m,cache,8,0.66050503847045,sweep 2 alone,pair_vs_avx2
+mamba2-370m,dram,1,0.806341088014229,sweep 2 alone,pair_vs_avx2
+mamba2-370m,dram,2,0.8581541817591898,sweep 2 alone,pair_vs_avx2
+mamba2-370m,dram,3,0.9631408692236375,sweep 2 alone,pair_vs_avx2
+mamba2-370m,dram,4,1.0031438387409357,sweep 2 alone,pair_vs_avx2
+mamba2-370m,dram,8,1.0040051730205095,sweep 2 alone,pair_vs_avx2
+mamba2-780m,cache,1,0.70703355993058,sweep 2 alone,pair_vs_avx2
+mamba2-780m,cache,2,0.6993178155329814,sweep 2 alone,pair_vs_avx2
+mamba2-780m,cache,3,0.6798318772203815,sweep 2 alone,pair_vs_avx2
+mamba2-780m,cache,4,0.7331364062178716,sweep 2 alone,pair_vs_avx2
+mamba2-780m,cache,8,0.4364239290982163,sweep 2 alone,pair_vs_avx2
+mamba2-780m,dram,1,0.8173803603177575,sweep 2 alone,pair_vs_avx2
+mamba2-780m,dram,2,0.8811928294789396,sweep 2 alone,pair_vs_avx2
+mamba2-780m,dram,3,1.0040772169231074,sweep 2 alone,pair_vs_avx2
+mamba2-780m,dram,4,0.9637609979177836,sweep 2 alone,pair_vs_avx2
+mamba2-780m,dram,8,0.9438566072124545,sweep 2 alone,pair_vs_avx2
+mamba2-1.3b,cache,1,2.3170540341702988,sweep 2 alone,fused_vs_pair
+mamba2-1.3b,cache,2,2.153716959567226,sweep 2 alone,fused_vs_pair
+mamba2-1.3b,cache,3,2.1234186456501023,sweep 2 alone,fused_vs_pair
+mamba2-1.3b,cache,4,2.510005049074898,sweep 2 alone,fused_vs_pair
+mamba2-1.3b,cache,8,1.7373179409698598,sweep 2 alone,fused_vs_pair
+mamba2-130m,cache,1,2.018391358353686,sweep 2 alone,fused_vs_pair
+mamba2-130m,cache,2,2.0378041169303116,sweep 2 alone,fused_vs_pair
+mamba2-130m,cache,3,1.9761405409046962,sweep 2 alone,fused_vs_pair
+mamba2-130m,cache,4,1.7244267295715032,sweep 2 alone,fused_vs_pair
+mamba2-130m,cache,8,1.6505602953001912,sweep 2 alone,fused_vs_pair
+mamba2-2.7b,cache,1,2.3113789379914405,sweep 2 alone,fused_vs_pair
+mamba2-2.7b,cache,2,2.3892313227213684,sweep 2 alone,fused_vs_pair
+mamba2-2.7b,cache,3,2.6837606881086993,sweep 2 alone,fused_vs_pair
+mamba2-2.7b,cache,4,2.5117555504769515,sweep 2 alone,fused_vs_pair
+mamba2-2.7b,cache,8,1.8264334509139166,sweep 2 alone,fused_vs_pair
+mamba2-370m,cache,1,1.9065109261034112,sweep 2 alone,fused_vs_pair
+mamba2-370m,cache,2,1.7759969383520111,sweep 2 alone,fused_vs_pair
+mamba2-370m,cache,3,2.0751042714202654,sweep 2 alone,fused_vs_pair
+mamba2-370m,cache,4,1.957061261195039,sweep 2 alone,fused_vs_pair
+mamba2-370m,cache,8,2.9723834695386895,sweep 2 alone,fused_vs_pair
+mamba2-780m,cache,1,2.1994261863278166,sweep 2 alone,fused_vs_pair
+mamba2-780m,cache,2,2.100522446365426,sweep 2 alone,fused_vs_pair
+mamba2-780m,cache,3,2.2734661807730756,sweep 2 alone,fused_vs_pair
+mamba2-780m,cache,4,1.908480979629584,sweep 2 alone,fused_vs_pair
+mamba2-780m,cache,8,2.921204685953439,sweep 2 alone,fused_vs_pair
+mamba2-1.3b,cache,1,2.4760401176156175,fastest run,fused_vs_ggml_plus_copy
+mamba2-1.3b,cache,2,2.2596775281302364,fastest run,fused_vs_ggml_plus_copy
+mamba2-1.3b,cache,3,2.568031234411516,fastest run,fused_vs_ggml_plus_copy
+mamba2-1.3b,cache,4,2.4071134955970335,fastest run,fused_vs_ggml_plus_copy
+mamba2-1.3b,cache,8,2.7998453584337346,fastest run,fused_vs_ggml_plus_copy
+mamba2-1.3b,dram,1,1.8047827986772997,fastest run,fused_vs_ggml_plus_copy
+mamba2-1.3b,dram,2,1.5485782701110304,fastest run,fused_vs_ggml_plus_copy
+mamba2-1.3b,dram,3,1.4738803757189392,fastest run,fused_vs_ggml_plus_copy
+mamba2-1.3b,dram,4,1.460564253748172,fastest run,fused_vs_ggml_plus_copy
+mamba2-1.3b,dram,8,1.4687897569036348,fastest run,fused_vs_ggml_plus_copy
+mamba2-130m,cache,1,2.2626412341879294,fastest run,fused_vs_ggml_plus_copy
+mamba2-130m,cache,2,2.5270857734055308,fastest run,fused_vs_ggml_plus_copy
+mamba2-130m,cache,3,2.561276205426898,fastest run,fused_vs_ggml_plus_copy
+mamba2-130m,cache,4,2.289793627899355,fastest run,fused_vs_ggml_plus_copy
+mamba2-130m,cache,8,2.061324229135633,fastest run,fused_vs_ggml_plus_copy
+mamba2-130m,dram,1,1.6980877002505792,fastest run,fused_vs_ggml_plus_copy
+mamba2-130m,dram,2,1.3631909121957033,fastest run,fused_vs_ggml_plus_copy
+mamba2-130m,dram,3,1.4031971209511331,fastest run,fused_vs_ggml_plus_copy
+mamba2-130m,dram,4,1.3621900677819248,fastest run,fused_vs_ggml_plus_copy
+mamba2-130m,dram,8,1.6794346459884808,fastest run,fused_vs_ggml_plus_copy
+mamba2-2.7b,cache,1,4.192291895886002,fastest run,fused_vs_ggml_plus_copy
+mamba2-2.7b,cache,2,2.35333887450123,fastest run,fused_vs_ggml_plus_copy
+mamba2-2.7b,cache,3,2.9714364094202685,fastest run,fused_vs_ggml_plus_copy
+mamba2-2.7b,cache,4,3.1682806039633187,fastest run,fused_vs_ggml_plus_copy
+mamba2-2.7b,cache,8,3.43979464438642,fastest run,fused_vs_ggml_plus_copy
+mamba2-2.7b,dram,1,1.9514860833819436,fastest run,fused_vs_ggml_plus_copy
+mamba2-2.7b,dram,2,1.79918711778463,fastest run,fused_vs_ggml_plus_copy
+mamba2-2.7b,dram,3,1.7952335568611428,fastest run,fused_vs_ggml_plus_copy
+mamba2-2.7b,dram,4,1.613519907180373,fastest run,fused_vs_ggml_plus_copy
+mamba2-2.7b,dram,8,1.2207473394669488,fastest run,fused_vs_ggml_plus_copy
+mamba2-370m,cache,1,2.338693941973086,fastest run,fused_vs_ggml_plus_copy
+mamba2-370m,cache,2,2.5859639317616954,fastest run,fused_vs_ggml_plus_copy
+mamba2-370m,cache,3,2.3327488931603613,fastest run,fused_vs_ggml_plus_copy
+mamba2-370m,cache,4,2.587917380060575,fastest run,fused_vs_ggml_plus_copy
+mamba2-370m,cache,8,2.4466828579386735,fastest run,fused_vs_ggml_plus_copy
+mamba2-370m,dram,1,1.6151453463042547,fastest run,fused_vs_ggml_plus_copy
+mamba2-370m,dram,2,1.286727289980293,fastest run,fused_vs_ggml_plus_copy
+mamba2-370m,dram,3,1.171192713236826,fastest run,fused_vs_ggml_plus_copy
+mamba2-370m,dram,4,1.1797685736076586,fastest run,fused_vs_ggml_plus_copy
+mamba2-370m,dram,8,1.1711446122026128,fastest run,fused_vs_ggml_plus_copy
+mamba2-780m,cache,1,2.2985029721844144,fastest run,fused_vs_ggml_plus_copy
+mamba2-780m,cache,2,2.191351692120681,fastest run,fused_vs_ggml_plus_copy
+mamba2-780m,cache,3,2.3805289455190977,fastest run,fused_vs_ggml_plus_copy
+mamba2-780m,cache,4,2.1245961706457726,fastest run,fused_vs_ggml_plus_copy
+mamba2-780m,cache,8,2.6122259010716777,fastest run,fused_vs_ggml_plus_copy
+mamba2-780m,dram,1,1.7022813084685704,fastest run,fused_vs_ggml_plus_copy
+mamba2-780m,dram,2,1.374731887486966,fastest run,fused_vs_ggml_plus_copy
+mamba2-780m,dram,3,1.2714044034866727,fastest run,fused_vs_ggml_plus_copy
+mamba2-780m,dram,4,1.2466756539459516,fastest run,fused_vs_ggml_plus_copy
+mamba2-780m,dram,8,1.271266509914704,fastest run,fused_vs_ggml_plus_copy
+mamba2-1.3b,cache,1,0.8967222207603387,fastest run,avx2_vs_ggml
+mamba2-1.3b,cache,2,0.9629182694178884,fastest run,avx2_vs_ggml
+mamba2-1.3b,cache,3,0.9874265469701392,fastest run,avx2_vs_ggml
+mamba2-1.3b,cache,4,0.9818339359612818,fastest run,avx2_vs_ggml
+mamba2-1.3b,cache,8,1.031941293269435,fastest run,avx2_vs_ggml
+mamba2-130m,cache,1,0.8518231244185048,fastest run,avx2_vs_ggml
+mamba2-130m,cache,2,0.900689650111126,fastest run,avx2_vs_ggml
+mamba2-130m,cache,3,1.0014295148342027,fastest run,avx2_vs_ggml
+mamba2-130m,cache,4,1.069714890840527,fastest run,avx2_vs_ggml
+mamba2-130m,cache,8,1.1679029119247755,fastest run,avx2_vs_ggml
+mamba2-2.7b,cache,1,0.954010098038018,fastest run,avx2_vs_ggml
+mamba2-2.7b,cache,2,1.0048369761655578,fastest run,avx2_vs_ggml
+mamba2-2.7b,cache,3,0.9323011068364284,fastest run,avx2_vs_ggml
+mamba2-2.7b,cache,4,0.5961254459015817,fastest run,avx2_vs_ggml
+mamba2-2.7b,cache,8,1.1125558059962577,fastest run,avx2_vs_ggml
+mamba2-370m,cache,1,0.9104347991311647,fastest run,avx2_vs_ggml
+mamba2-370m,cache,2,0.8715345997368565,fastest run,avx2_vs_ggml
+mamba2-370m,cache,3,0.9822359471010884,fastest run,avx2_vs_ggml
+mamba2-370m,cache,4,0.9870820685043417,fastest run,avx2_vs_ggml
+mamba2-370m,cache,8,1.0850837358913097,fastest run,avx2_vs_ggml
+mamba2-780m,cache,1,0.751629501775757,fastest run,avx2_vs_ggml
+mamba2-780m,cache,2,1.1895452104583437,fastest run,avx2_vs_ggml
+mamba2-780m,cache,3,0.8473986721204102,fastest run,avx2_vs_ggml
+mamba2-780m,cache,4,1.082915112207235,fastest run,avx2_vs_ggml
+mamba2-780m,cache,8,1.0103867322705844,fastest run,avx2_vs_ggml
+mamba2-1.3b,cache,1,1.6385721530259414,fastest run,avx2_vs_scalar
+mamba2-1.3b,cache,2,1.6369893847041221,fastest run,avx2_vs_scalar
+mamba2-1.3b,cache,3,2.082932778664794,fastest run,avx2_vs_scalar
+mamba2-1.3b,cache,4,1.5733757487171534,fastest run,avx2_vs_scalar
+mamba2-1.3b,cache,8,1.37484690459527,fastest run,avx2_vs_scalar
+mamba2-1.3b,dram,1,1.3835956357909076,fastest run,avx2_vs_scalar
+mamba2-1.3b,dram,2,1.2428284092458561,fastest run,avx2_vs_scalar
+mamba2-1.3b,dram,3,1.0787275139668506,fastest run,avx2_vs_scalar
+mamba2-1.3b,dram,4,1.049900964959773,fastest run,avx2_vs_scalar
+mamba2-1.3b,dram,8,1.0132274477691066,fastest run,avx2_vs_scalar
+mamba2-130m,cache,1,1.7974603902199195,fastest run,avx2_vs_scalar
+mamba2-130m,cache,2,1.7024530443117218,fastest run,avx2_vs_scalar
+mamba2-130m,cache,3,1.6791866481843454,fastest run,avx2_vs_scalar
+mamba2-130m,cache,4,1.563414966808885,fastest run,avx2_vs_scalar
+mamba2-130m,cache,8,1.797884048348479,fastest run,avx2_vs_scalar
+mamba2-130m,dram,1,1.4673330957621933,fastest run,avx2_vs_scalar
+mamba2-130m,dram,2,1.2656916872879962,fastest run,avx2_vs_scalar
+mamba2-130m,dram,3,1.2086030832159071,fastest run,avx2_vs_scalar
+mamba2-130m,dram,4,1.3953489960199685,fastest run,avx2_vs_scalar
+mamba2-130m,dram,8,1.1450505601652545,fastest run,avx2_vs_scalar
+mamba2-2.7b,cache,1,1.510769099785187,fastest run,avx2_vs_scalar
+mamba2-2.7b,cache,2,1.4736097137135715,fastest run,avx2_vs_scalar
+mamba2-2.7b,cache,3,1.4152423665538927,fastest run,avx2_vs_scalar
+mamba2-2.7b,cache,4,0.8713051455935119,fastest run,avx2_vs_scalar
+mamba2-2.7b,cache,8,1.1925682954012073,fastest run,avx2_vs_scalar
+mamba2-2.7b,dram,1,1.3316054612369403,fastest run,avx2_vs_scalar
+mamba2-2.7b,dram,2,1.1795486853168464,fastest run,avx2_vs_scalar
+mamba2-2.7b,dram,3,0.7665386595596042,fastest run,avx2_vs_scalar
+mamba2-2.7b,dram,4,1.0963169348905442,fastest run,avx2_vs_scalar
+mamba2-2.7b,dram,8,0.9135395370759504,fastest run,avx2_vs_scalar
+mamba2-370m,cache,1,1.9947816268133398,fastest run,avx2_vs_scalar
+mamba2-370m,cache,2,1.6951459112709106,fastest run,avx2_vs_scalar
+mamba2-370m,cache,3,1.6983326496173634,fastest run,avx2_vs_scalar
+mamba2-370m,cache,4,1.7154415686660789,fastest run,avx2_vs_scalar
+mamba2-370m,cache,8,1.4141290689113286,fastest run,avx2_vs_scalar
+mamba2-370m,dram,1,1.438529786358375,fastest run,avx2_vs_scalar
+mamba2-370m,dram,2,1.2725887118520034,fastest run,avx2_vs_scalar
+mamba2-370m,dram,3,1.1202027420760454,fastest run,avx2_vs_scalar
+mamba2-370m,dram,4,1.064218538581034,fastest run,avx2_vs_scalar
+mamba2-370m,dram,8,0.818285551212565,fastest run,avx2_vs_scalar
+mamba2-780m,cache,1,1.781096612237506,fastest run,avx2_vs_scalar
+mamba2-780m,cache,2,2.0372661407904356,fastest run,avx2_vs_scalar
+mamba2-780m,cache,3,1.464656815908787,fastest run,avx2_vs_scalar
+mamba2-780m,cache,4,1.6884660152995683,fastest run,avx2_vs_scalar
+mamba2-780m,cache,8,1.378119215232069,fastest run,avx2_vs_scalar
+mamba2-780m,dram,1,1.4030149165381756,fastest run,avx2_vs_scalar
+mamba2-780m,dram,2,1.240588521428503,fastest run,avx2_vs_scalar
+mamba2-780m,dram,3,1.0457202911065673,fastest run,avx2_vs_scalar
+mamba2-780m,dram,4,1.0460762472238723,fastest run,avx2_vs_scalar
+mamba2-780m,dram,8,1.0671548470634178,fastest run,avx2_vs_scalar
+mamba2-1.3b,cache,1,0.7526060455731428,fastest run,pair_vs_avx2
+mamba2-1.3b,cache,2,0.7517950107738662,fastest run,pair_vs_avx2
+mamba2-1.3b,cache,3,0.7415980264991648,fastest run,pair_vs_avx2
+mamba2-1.3b,cache,4,0.7318396047114899,fastest run,pair_vs_avx2
+mamba2-1.3b,cache,8,0.8646555286561125,fastest run,pair_vs_avx2
+mamba2-1.3b,dram,1,0.8243391634981714,fastest run,pair_vs_avx2
+mamba2-1.3b,dram,2,0.884418355354578,fastest run,pair_vs_avx2
+mamba2-1.3b,dram,3,0.9751016960809128,fastest run,pair_vs_avx2
+mamba2-1.3b,dram,4,0.9989521105003774,fastest run,pair_vs_avx2
+mamba2-1.3b,dram,8,1.0288636181863282,fastest run,pair_vs_avx2
+mamba2-130m,cache,1,0.6840239806237369,fastest run,pair_vs_avx2
+mamba2-130m,cache,2,0.7173896653094761,fastest run,pair_vs_avx2
+mamba2-130m,cache,3,0.7185965666351508,fastest run,pair_vs_avx2
+mamba2-130m,cache,4,0.731239378664388,fastest run,pair_vs_avx2
+mamba2-130m,cache,8,0.7293861682594333,fastest run,pair_vs_avx2
+mamba2-130m,dram,1,0.7880655260114585,fastest run,pair_vs_avx2
+mamba2-130m,dram,2,0.8911306916810542,fastest run,pair_vs_avx2
+mamba2-130m,dram,3,1.0052721036908565,fastest run,pair_vs_avx2
+mamba2-130m,dram,4,0.7385919039409442,fastest run,pair_vs_avx2
+mamba2-130m,dram,8,0.9060989926229936,fastest run,pair_vs_avx2
+mamba2-2.7b,cache,1,0.7298274478020705,fastest run,pair_vs_avx2
+mamba2-2.7b,cache,2,0.7851958101091557,fastest run,pair_vs_avx2
+mamba2-2.7b,cache,3,0.7786268522818659,fastest run,pair_vs_avx2
+mamba2-2.7b,cache,4,1.3322794153400705,fastest run,pair_vs_avx2
+mamba2-2.7b,cache,8,0.9806327987719398,fastest run,pair_vs_avx2
+mamba2-2.7b,dram,1,0.8318889668793507,fastest run,pair_vs_avx2
+mamba2-2.7b,dram,2,0.9121615454151629,fastest run,pair_vs_avx2
+mamba2-2.7b,dram,3,0.9879662951611956,fastest run,pair_vs_avx2
+mamba2-2.7b,dram,4,1.0026868782768348,fastest run,pair_vs_avx2
+mamba2-2.7b,dram,8,1.0001002778032066,fastest run,pair_vs_avx2
+mamba2-370m,cache,1,0.6966905531724873,fastest run,pair_vs_avx2
+mamba2-370m,cache,2,0.8089423173250347,fastest run,pair_vs_avx2
+mamba2-370m,cache,3,0.6492927647811704,fastest run,pair_vs_avx2
+mamba2-370m,cache,4,0.7514558547332391,fastest run,pair_vs_avx2
+mamba2-370m,cache,8,0.8440597356903411,fastest run,pair_vs_avx2
+mamba2-370m,dram,1,0.7974204455405611,fastest run,pair_vs_avx2
+mamba2-370m,dram,2,0.8581429484316498,fastest run,pair_vs_avx2
+mamba2-370m,dram,3,0.9601604989672612,fastest run,pair_vs_avx2
+mamba2-370m,dram,4,1.0050346158733892,fastest run,pair_vs_avx2
+mamba2-370m,dram,8,0.9772780007423212,fastest run,pair_vs_avx2
+mamba2-780m,cache,1,0.8097332786636136,fastest run,pair_vs_avx2
+mamba2-780m,cache,2,0.599951103924702,fastest run,pair_vs_avx2
+mamba2-780m,cache,3,0.820548277706237,fastest run,pair_vs_avx2
+mamba2-780m,cache,4,0.7179946507775756,fastest run,pair_vs_avx2
+mamba2-780m,cache,8,0.8626014158215899,fastest run,pair_vs_avx2
+mamba2-780m,dram,1,0.8123609578297786,fastest run,pair_vs_avx2
+mamba2-780m,dram,2,0.8890620353429686,fastest run,pair_vs_avx2
+mamba2-780m,dram,3,1.00007749093467,fastest run,pair_vs_avx2
+mamba2-780m,dram,4,0.9640126712077616,fastest run,pair_vs_avx2
+mamba2-780m,dram,8,0.9691713899108491,fastest run,pair_vs_avx2
+mamba2-1.3b,cache,1,2.108326238761187,fastest run,fused_vs_pair
+mamba2-1.3b,cache,2,1.7682931710551324,fastest run,fused_vs_pair
+mamba2-1.3b,cache,3,2.0300593092150945,fastest run,fused_vs_pair
+mamba2-1.3b,cache,4,1.8561042920284918,fastest run,fused_vs_pair
+mamba2-1.3b,cache,8,1.683242756120824,fastest run,fused_vs_pair
+mamba2-130m,cache,1,2.0252817319780916,fastest run,fused_vs_pair
+mamba2-130m,cache,2,2.156885764938179,fastest run,fused_vs_pair
+mamba2-130m,cache,3,2.041492531563687,fastest run,fused_vs_pair
+mamba2-130m,cache,4,2.0517234311599855,fastest run,fused_vs_pair
+mamba2-130m,cache,8,1.7012734591418948,fastest run,fused_vs_pair
+mamba2-2.7b,cache,1,2.2594091164112116,fastest run,fused_vs_pair
+mamba2-2.7b,cache,2,1.7931109655050352,fastest run,fused_vs_pair
+mamba2-2.7b,cache,3,2.2248888987642994,fastest run,fused_vs_pair
+mamba2-2.7b,cache,4,2.16573644470723,fastest run,fused_vs_pair
+mamba2-2.7b,cache,8,1.8595464765582255,fastest run,fused_vs_pair
+mamba2-370m,cache,1,1.774604725523118,fastest run,fused_vs_pair
+mamba2-370m,cache,2,1.9163968062665515,fastest run,fused_vs_pair
+mamba2-370m,cache,3,2.183203856883036,fastest run,fused_vs_pair
+mamba2-370m,cache,4,1.9870832268299892,fastest run,fused_vs_pair
+mamba2-370m,cache,8,1.6464452160203087,fastest run,fused_vs_pair
+mamba2-780m,cache,1,2.0764004048504927,fastest run,fused_vs_pair
+mamba2-780m,cache,2,2.1038997251205434,fastest run,fused_vs_pair
+mamba2-780m,cache,3,1.9586563728168356,fastest run,fused_vs_pair
+mamba2-780m,cache,4,1.7938360484520008,fastest run,fused_vs_pair
+mamba2-780m,cache,8,1.6195152882667851,fastest run,fused_vs_pair
+mamba2-1.3b,cache,1,2.4533960754739312,sweep 1,fused_vs_ggml_plus_copy
+mamba2-1.3b,cache,2,3.2718422308270636,sweep 1,fused_vs_ggml_plus_copy
+mamba2-1.3b,cache,3,2.6949306654298972,sweep 1,fused_vs_ggml_plus_copy
+mamba2-1.3b,cache,4,2.546579231491933,sweep 1,fused_vs_ggml_plus_copy
+mamba2-1.3b,cache,8,4.206863365836776,sweep 1,fused_vs_ggml_plus_copy
+mamba2-1.3b,dram,1,1.8291318595511097,sweep 1,fused_vs_ggml_plus_copy
+mamba2-1.3b,dram,2,1.6019188429903104,sweep 1,fused_vs_ggml_plus_copy
+mamba2-1.3b,dram,3,1.5336185512985065,sweep 1,fused_vs_ggml_plus_copy
+mamba2-1.3b,dram,4,1.5281767855112256,sweep 1,fused_vs_ggml_plus_copy
+mamba2-1.3b,dram,8,1.5163938108176158,sweep 1,fused_vs_ggml_plus_copy
+mamba2-130m,cache,1,2.337906748042181,sweep 1,fused_vs_ggml_plus_copy
+mamba2-130m,cache,2,2.6853193964527065,sweep 1,fused_vs_ggml_plus_copy
+mamba2-130m,cache,3,2.2637134975846505,sweep 1,fused_vs_ggml_plus_copy
+mamba2-130m,cache,4,2.5465889754543514,sweep 1,fused_vs_ggml_plus_copy
+mamba2-130m,cache,8,3.3490431456686074,sweep 1,fused_vs_ggml_plus_copy
+mamba2-130m,dram,1,1.6532918149105509,sweep 1,fused_vs_ggml_plus_copy
+mamba2-130m,dram,2,1.4819704661544013,sweep 1,fused_vs_ggml_plus_copy
+mamba2-130m,dram,3,1.2444845100964146,sweep 1,fused_vs_ggml_plus_copy
+mamba2-130m,dram,4,1.803063448537711,sweep 1,fused_vs_ggml_plus_copy
+mamba2-130m,dram,8,1.357779177768197,sweep 1,fused_vs_ggml_plus_copy
+mamba2-2.7b,cache,1,2.1035184919656076,sweep 1,fused_vs_ggml_plus_copy
+mamba2-2.7b,cache,2,3.4484732564615665,sweep 1,fused_vs_ggml_plus_copy
+mamba2-2.7b,cache,3,3.157880067219898,sweep 1,fused_vs_ggml_plus_copy
+mamba2-2.7b,cache,4,3.149113190328933,sweep 1,fused_vs_ggml_plus_copy
+mamba2-2.7b,cache,8,6.303061842568935,sweep 1,fused_vs_ggml_plus_copy
+mamba2-2.7b,dram,1,2.069715985374135,sweep 1,fused_vs_ggml_plus_copy
+mamba2-2.7b,dram,2,1.9049715290036782,sweep 1,fused_vs_ggml_plus_copy
+mamba2-2.7b,dram,3,1.88572550159129,sweep 1,fused_vs_ggml_plus_copy
+mamba2-2.7b,dram,4,1.8560913111156583,sweep 1,fused_vs_ggml_plus_copy
+mamba2-2.7b,dram,8,1.8157331542834878,sweep 1,fused_vs_ggml_plus_copy
+mamba2-370m,cache,1,2.2765433738479697,sweep 1,fused_vs_ggml_plus_copy
+mamba2-370m,cache,2,2.3050203881558495,sweep 1,fused_vs_ggml_plus_copy
+mamba2-370m,cache,3,2.336420267437405,sweep 1,fused_vs_ggml_plus_copy
+mamba2-370m,cache,4,2.4195324067532002,sweep 1,fused_vs_ggml_plus_copy
+mamba2-370m,cache,8,2.4612111005326613,sweep 1,fused_vs_ggml_plus_copy
+mamba2-370m,dram,1,2.0859895120224894,sweep 1,fused_vs_ggml_plus_copy
+mamba2-370m,dram,2,1.6524040740283594,sweep 1,fused_vs_ggml_plus_copy
+mamba2-370m,dram,3,0.9670288766575089,sweep 1,fused_vs_ggml_plus_copy
+mamba2-370m,dram,4,1.1719471646592463,sweep 1,fused_vs_ggml_plus_copy
+mamba2-370m,dram,8,0.730945058011851,sweep 1,fused_vs_ggml_plus_copy
+mamba2-780m,cache,1,1.8288711937594937,sweep 1,fused_vs_ggml_plus_copy
+mamba2-780m,cache,2,2.5646238722069348,sweep 1,fused_vs_ggml_plus_copy
+mamba2-780m,cache,3,2.3085667091497672,sweep 1,fused_vs_ggml_plus_copy
+mamba2-780m,cache,4,2.512913149374004,sweep 1,fused_vs_ggml_plus_copy
+mamba2-780m,cache,8,2.433884426336243,sweep 1,fused_vs_ggml_plus_copy
+mamba2-780m,dram,1,1.657518486489884,sweep 1,fused_vs_ggml_plus_copy
+mamba2-780m,dram,2,1.3572111709220895,sweep 1,fused_vs_ggml_plus_copy
+mamba2-780m,dram,3,1.2730840055233381,sweep 1,fused_vs_ggml_plus_copy
+mamba2-780m,dram,4,0.9467038385791117,sweep 1,fused_vs_ggml_plus_copy
+mamba2-780m,dram,8,1.2887633270486287,sweep 1,fused_vs_ggml_plus_copy
+mamba2-1.3b,cache,1,0.9095264793763845,sweep 1,avx2_vs_ggml
+mamba2-1.3b,cache,2,0.7855472658597721,sweep 1,avx2_vs_ggml
+mamba2-1.3b,cache,3,1.277724791945347,sweep 1,avx2_vs_ggml
+mamba2-1.3b,cache,4,0.7442615878045213,sweep 1,avx2_vs_ggml
+mamba2-1.3b,cache,8,1.0400860842573108,sweep 1,avx2_vs_ggml
+mamba2-130m,cache,1,0.9110949937033086,sweep 1,avx2_vs_ggml
+mamba2-130m,cache,2,0.9993504438187133,sweep 1,avx2_vs_ggml
+mamba2-130m,cache,3,1.0181331933807343,sweep 1,avx2_vs_ggml
+mamba2-130m,cache,4,1.0701755659536114,sweep 1,avx2_vs_ggml
+mamba2-130m,cache,8,1.4354484049480296,sweep 1,avx2_vs_ggml
+mamba2-2.7b,cache,1,0.9428489101108087,sweep 1,avx2_vs_ggml
+mamba2-2.7b,cache,2,0.6082363082008241,sweep 1,avx2_vs_ggml
+mamba2-2.7b,cache,3,0.9774852781808819,sweep 1,avx2_vs_ggml
+mamba2-2.7b,cache,4,1.524207772909461,sweep 1,avx2_vs_ggml
+mamba2-2.7b,cache,8,1.0286170684624831,sweep 1,avx2_vs_ggml
+mamba2-370m,cache,1,0.8906487997280872,sweep 1,avx2_vs_ggml
+mamba2-370m,cache,2,0.8986207142930169,sweep 1,avx2_vs_ggml
+mamba2-370m,cache,3,0.9618815028752322,sweep 1,avx2_vs_ggml
+mamba2-370m,cache,4,0.9081029510122443,sweep 1,avx2_vs_ggml
+mamba2-370m,cache,8,1.1034104170796704,sweep 1,avx2_vs_ggml
+mamba2-780m,cache,1,0.7275009600669016,sweep 1,avx2_vs_ggml
+mamba2-780m,cache,2,1.1867398342320759,sweep 1,avx2_vs_ggml
+mamba2-780m,cache,3,0.8181559819446207,sweep 1,avx2_vs_ggml
+mamba2-780m,cache,4,0.9995148655184766,sweep 1,avx2_vs_ggml
+mamba2-780m,cache,8,1.0761731213744392,sweep 1,avx2_vs_ggml
+mamba2-1.3b,cache,1,2.2548400310308616,sweep 1,avx2_vs_scalar
+mamba2-1.3b,cache,2,1.1811631574853891,sweep 1,avx2_vs_scalar
+mamba2-1.3b,cache,3,1.598195696230421,sweep 1,avx2_vs_scalar
+mamba2-1.3b,cache,4,1.4969055994418108,sweep 1,avx2_vs_scalar
+mamba2-1.3b,cache,8,1.988940969357577,sweep 1,avx2_vs_scalar
+mamba2-1.3b,dram,1,1.3840418462398565,sweep 1,avx2_vs_scalar
+mamba2-1.3b,dram,2,1.2584221604219663,sweep 1,avx2_vs_scalar
+mamba2-1.3b,dram,3,1.0722454209692496,sweep 1,avx2_vs_scalar
+mamba2-1.3b,dram,4,1.063552504389948,sweep 1,avx2_vs_scalar
+mamba2-1.3b,dram,8,1.0235158132438291,sweep 1,avx2_vs_scalar
+mamba2-130m,cache,1,1.7126891505892092,sweep 1,avx2_vs_scalar
+mamba2-130m,cache,2,1.6439575344508839,sweep 1,avx2_vs_scalar
+mamba2-130m,cache,3,1.6646608235725593,sweep 1,avx2_vs_scalar
+mamba2-130m,cache,4,1.6999273871475251,sweep 1,avx2_vs_scalar
+mamba2-130m,cache,8,1.4786245754235785,sweep 1,avx2_vs_scalar
+mamba2-130m,dram,1,1.48702244719608,sweep 1,avx2_vs_scalar
+mamba2-130m,dram,2,1.0271885710456254,sweep 1,avx2_vs_scalar
+mamba2-130m,dram,3,1.1240945616551223,sweep 1,avx2_vs_scalar
+mamba2-130m,dram,4,1.090681135301298,sweep 1,avx2_vs_scalar
+mamba2-130m,dram,8,1.0392804289437811,sweep 1,avx2_vs_scalar
+mamba2-2.7b,cache,1,2.099198078555574,sweep 1,avx2_vs_scalar
+mamba2-2.7b,cache,2,1.2785519557796425,sweep 1,avx2_vs_scalar
+mamba2-2.7b,cache,3,1.426236807187093,sweep 1,avx2_vs_scalar
+mamba2-2.7b,cache,4,1.3426633456991355,sweep 1,avx2_vs_scalar
+mamba2-2.7b,cache,8,1.2078467486805633,sweep 1,avx2_vs_scalar
+mamba2-2.7b,dram,1,1.3451656674502592,sweep 1,avx2_vs_scalar
+mamba2-2.7b,dram,2,1.186332368165299,sweep 1,avx2_vs_scalar
+mamba2-2.7b,dram,3,1.072401786734358,sweep 1,avx2_vs_scalar
+mamba2-2.7b,dram,4,1.0984135862927689,sweep 1,avx2_vs_scalar
+mamba2-2.7b,dram,8,1.017178935233844,sweep 1,avx2_vs_scalar
+mamba2-370m,cache,1,1.7740245394246859,sweep 1,avx2_vs_scalar
+mamba2-370m,cache,2,1.5867117401315742,sweep 1,avx2_vs_scalar
+mamba2-370m,cache,3,1.7795570305381387,sweep 1,avx2_vs_scalar
+mamba2-370m,cache,4,1.391148756087061,sweep 1,avx2_vs_scalar
+mamba2-370m,cache,8,1.4481501779384827,sweep 1,avx2_vs_scalar
+mamba2-370m,dram,1,1.4444577296090442,sweep 1,avx2_vs_scalar
+mamba2-370m,dram,2,1.3146430649960217,sweep 1,avx2_vs_scalar
+mamba2-370m,dram,3,1.1308153063313127,sweep 1,avx2_vs_scalar
+mamba2-370m,dram,4,1.0597958080496,sweep 1,avx2_vs_scalar
+mamba2-370m,dram,8,1.0145191277591954,sweep 1,avx2_vs_scalar
+mamba2-780m,cache,1,1.758311818658156,sweep 1,avx2_vs_scalar
+mamba2-780m,cache,2,2.0707135932048346,sweep 1,avx2_vs_scalar
+mamba2-780m,cache,3,1.3965865262301589,sweep 1,avx2_vs_scalar
+mamba2-780m,cache,4,1.8237981522797642,sweep 1,avx2_vs_scalar
+mamba2-780m,cache,8,1.4301101154061753,sweep 1,avx2_vs_scalar
+mamba2-780m,dram,1,1.3880708625578282,sweep 1,avx2_vs_scalar
+mamba2-780m,dram,2,1.2882104253835256,sweep 1,avx2_vs_scalar
+mamba2-780m,dram,3,1.0750839291756773,sweep 1,avx2_vs_scalar
+mamba2-780m,dram,4,1.0731824608924057,sweep 1,avx2_vs_scalar
+mamba2-780m,dram,8,1.0143384308250525,sweep 1,avx2_vs_scalar
+mamba2-1.3b,cache,1,0.7042391646813253,sweep 1,pair_vs_avx2
+mamba2-1.3b,cache,2,1.003171036710035,sweep 1,pair_vs_avx2
+mamba2-1.3b,cache,3,0.5705740762873375,sweep 1,pair_vs_avx2
+mamba2-1.3b,cache,4,1.004106363228973,sweep 1,pair_vs_avx2
+mamba2-1.3b,cache,8,0.8672514719462512,sweep 1,pair_vs_avx2
+mamba2-1.3b,dram,1,0.819849086492812,sweep 1,pair_vs_avx2
+mamba2-1.3b,dram,2,0.8901854252561884,sweep 1,pair_vs_avx2
+mamba2-1.3b,dram,3,0.9878202704041861,sweep 1,pair_vs_avx2
+mamba2-1.3b,dram,4,0.9913970466310968,sweep 1,pair_vs_avx2
+mamba2-1.3b,dram,8,1.0015142612531234,sweep 1,pair_vs_avx2
+mamba2-130m,cache,1,0.7207933813097256,sweep 1,pair_vs_avx2
+mamba2-130m,cache,2,0.8289836783229032,sweep 1,pair_vs_avx2
+mamba2-130m,cache,3,0.7479157168796958,sweep 1,pair_vs_avx2
+mamba2-130m,cache,4,0.8286977737578208,sweep 1,pair_vs_avx2
+mamba2-130m,cache,8,0.8422327369987607,sweep 1,pair_vs_avx2
+mamba2-130m,dram,1,0.6959231671368032,sweep 1,pair_vs_avx2
+mamba2-130m,dram,2,1.1027906028311782,sweep 1,pair_vs_avx2
+mamba2-130m,dram,3,0.9730334986054917,sweep 1,pair_vs_avx2
+mamba2-130m,dram,4,0.9734121361137453,sweep 1,pair_vs_avx2
+mamba2-130m,dram,8,0.9875274204049613,sweep 1,pair_vs_avx2
+mamba2-2.7b,cache,1,0.7628018204702411,sweep 1,pair_vs_avx2
+mamba2-2.7b,cache,2,1.2625063077769825,sweep 1,pair_vs_avx2
+mamba2-2.7b,cache,3,0.7960397998027041,sweep 1,pair_vs_avx2
+mamba2-2.7b,cache,4,0.8475220665960624,sweep 1,pair_vs_avx2
+mamba2-2.7b,cache,8,0.5581710588862057,sweep 1,pair_vs_avx2
+mamba2-2.7b,dram,1,0.8382146253938059,sweep 1,pair_vs_avx2
+mamba2-2.7b,dram,2,0.9176635921575838,sweep 1,pair_vs_avx2
+mamba2-2.7b,dram,3,0.9710367823400567,sweep 1,pair_vs_avx2
+mamba2-2.7b,dram,4,0.9938419854305308,sweep 1,pair_vs_avx2
+mamba2-2.7b,dram,8,1.0208527069767261,sweep 1,pair_vs_avx2
+mamba2-370m,cache,1,0.6113277924549524,sweep 1,pair_vs_avx2
+mamba2-370m,cache,2,0.7526447117553816,sweep 1,pair_vs_avx2
+mamba2-370m,cache,3,0.6889623602379364,sweep 1,pair_vs_avx2
+mamba2-370m,cache,4,0.9280060149918122,sweep 1,pair_vs_avx2
+mamba2-370m,cache,8,0.8243661774959257,sweep 1,pair_vs_avx2
+mamba2-370m,dram,1,0.797233182345093,sweep 1,pair_vs_avx2
+mamba2-370m,dram,2,0.857862810756327,sweep 1,pair_vs_avx2
+mamba2-370m,dram,3,0.9576672851459246,sweep 1,pair_vs_avx2
+mamba2-370m,dram,4,0.9901950351428531,sweep 1,pair_vs_avx2
+mamba2-370m,dram,8,1.0095013490788693,sweep 1,pair_vs_avx2
+mamba2-780m,cache,1,0.9436402693902479,sweep 1,pair_vs_avx2
+mamba2-780m,cache,2,0.7130671762219404,sweep 1,pair_vs_avx2
+mamba2-780m,cache,3,0.7384027224373919,sweep 1,pair_vs_avx2
+mamba2-780m,cache,4,0.7074954853427541,sweep 1,pair_vs_avx2
+mamba2-780m,cache,8,0.8301977942071426,sweep 1,pair_vs_avx2
+mamba2-780m,dram,1,0.809700796338913,sweep 1,pair_vs_avx2
+mamba2-780m,dram,2,0.8651500758946198,sweep 1,pair_vs_avx2
+mamba2-780m,dram,3,0.9693299522442186,sweep 1,pair_vs_avx2
+mamba2-780m,dram,4,0.9870087398641955,sweep 1,pair_vs_avx2
+mamba2-780m,dram,8,1.0055804715819194,sweep 1,pair_vs_avx2
+mamba2-1.3b,cache,1,2.165384164119778,sweep 1,fused_vs_pair
+mamba2-1.3b,cache,2,1.7359679349216648,sweep 1,fused_vs_pair
+mamba2-1.3b,cache,3,2.641155511483446,sweep 1,fused_vs_pair
+mamba2-1.3b,cache,4,1.7884773144687283,sweep 1,fused_vs_pair
+mamba2-1.3b,cache,8,1.6876985764883876,sweep 1,fused_vs_pair
+mamba2-130m,cache,1,1.9784302832288254,sweep 1,fused_vs_pair
+mamba2-130m,cache,2,1.954338208147728,sweep 1,fused_vs_pair
+mamba2-130m,cache,3,1.8280854837075584,sweep 1,fused_vs_pair
+mamba2-130m,cache,4,1.827649790054157,sweep 1,fused_vs_pair
+mamba2-130m,cache,8,1.4729039553912564,sweep 1,fused_vs_pair
+mamba2-2.7b,cache,1,1.6954554132058681,sweep 1,fused_vs_pair
+mamba2-2.7b,cache,2,1.7450233535474644,sweep 1,fused_vs_pair
+mamba2-2.7b,cache,3,2.204182352691874,sweep 1,fused_vs_pair
+mamba2-2.7b,cache,4,2.1685441432548047,sweep 1,fused_vs_pair
+mamba2-2.7b,cache,8,3.2082756192665016,sweep 1,fused_vs_pair
+mamba2-370m,cache,1,2.324049955532494,sweep 1,fused_vs_pair
+mamba2-370m,cache,2,1.994577956158799,sweep 1,fused_vs_pair
+mamba2-370m,cache,3,2.1298852079596418,sweep 1,fused_vs_pair
+mamba2-370m,cache,4,1.9806109375318053,sweep 1,fused_vs_pair
+mamba2-370m,cache,8,1.637190079415311,sweep 1,fused_vs_pair
+mamba2-780m,cache,1,1.6182877182386914,sweep 1,fused_vs_pair
+mamba2-780m,cache,2,1.7568052765783353,sweep 1,fused_vs_pair
+mamba2-780m,cache,3,2.25858237392435,sweep 1,fused_vs_pair
+mamba2-780m,cache,4,1.8002572652362492,sweep 1,fused_vs_pair
+mamba2-780m,cache,8,1.5752795938811752,sweep 1,fused_vs_pair

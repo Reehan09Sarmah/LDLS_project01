@@ -1,0 +1,11 @@
+file,attempts,healthy,flag_load,flag_temp,flag_swap,flag_throttle,flag_hot,max_rss_gib,max_temp_c
+roof.csv,195,195,195,3,0,0,0,1.0036,78.0
+stream.csv,20,16,20,2,4,1,0,1.1193,82.0
+kernel.csv,979,976,979,224,3,384,0,0.4781,87.0
+kernel-rerun.csv,537,537,537,6,0,21,0,0.1492,84.0
+kernel2.csv,900,900,900,111,0,255,0,0.4781,86.0
+kernel2-rerun.csv,636,636,636,32,0,41,0,0.4782,86.0
+model.csv,29,28,29,6,1,29,0,1.7182,88.0
+reference.csv,12,12,12,2,0,12,0,1.3186,87.0
+perplexity.csv,4,4,4,2,0,4,0,1.686,87.0
+canary.csv,179,179,179,26,0,0,0,0.0218,65.0

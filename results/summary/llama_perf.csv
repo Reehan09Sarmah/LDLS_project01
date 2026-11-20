@@ -1,0 +1,5 @@
+quant,phase,ms,count,ms_per_token,ts
+Q4_K_M,prompt,116.32,5,23.26,42.98
+Q4_K_M,decode,3907.76,63,62.03,16.12
+Q8_0,prompt,182.49,5,36.5,27.4
+Q8_0,decode,5853.16,63,92.91,10.76

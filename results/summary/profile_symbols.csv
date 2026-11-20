@@ -1,0 +1,113 @@
+label,symbol,op,percent
+ops-Q4_K_M-decode,ggml_gemv_q4_K_8x8_q8_K,MUL_MAT,56.71
+ops-Q4_K_M-decode,ggml_compute_forward_ssm_scan,SSM_SCAN,13.79
+ops-Q4_K_M-decode,__memmove_avx_unaligned_erms,CPY,8.04
+ops-Q4_K_M-decode,0x00000000000258a0,THREAD_SYNC,7.95
+ops-Q4_K_M-decode,ggml_vec_dot_q6_K_q8_K,MUL_MAT,6.01
+ops-Q4_K_M-decode,"repack_q4_K_to_q4_K_8_bl(ggml_tensor*, int, void const*, unsigned long)",LOAD_REPACK,0.66
+ops-Q4_K_M-decode,ggml_compute_forward_ssm_conv,SSM_CONV,0.44
+ops-Q4_K_M-decode,0x00000000000258a2,THREAD_SYNC,0.38
+ops-Q4_K_M-prefill,ggml_gemm_q4_K_8x8_q8_K,MUL_MAT,71.08
+ops-Q4_K_M-prefill,ggml_compute_forward_ssm_scan,SSM_SCAN,8.99
+ops-Q4_K_M-prefill,0x00000000000258a0,THREAD_SYNC,5.2
+ops-Q4_K_M-prefill,ggml_compute_forward_ssm_conv,SSM_CONV,2.54
+ops-Q4_K_M-prefill,ggml_compute_forward_add_non_quantized,ELEMENTWISE,1.66
+ops-Q4_K_M-prefill,ggml_compute_forward_mul,ELEMENTWISE,1.19
+ops-Q4_K_M-prefill,__memmove_avx_unaligned_erms,CPY,1.17
+ops-Q4_K_M-prefill,ggml_compute_forward_rms_norm_mul_fused,NORM,1.05
+ops-Q8_0-decode,ggml_vec_dot_q8_0_q8_0,MUL_MAT,75.93
+ops-Q8_0-decode,ggml_compute_forward_ssm_scan,SSM_SCAN,8.05
+ops-Q8_0-decode,__memmove_avx_unaligned_erms,CPY,7.37
+ops-Q8_0-decode,0x00000000000258a0,THREAD_SYNC,3.48
+ops-Q8_0-decode,ggml_compute_forward_mul_mat,MUL_MAT,1.18
+ops-Q8_0-decode,ggml_compute_forward_ssm_conv,SSM_CONV,0.27
+ops-Q8_0-decode,0x00000000000256c0,THREAD_SYNC,0.19
+ops-Q8_0-decode,ggml_compute_forward_mul,ELEMENTWISE,0.18
+ops-Q8_0-prefill,"void (anonymous namespace)::tinyBLAS_Q0_AVX<block_q8_0, block_q8_0, float>::gemm4xN<2>(lon",MUL_MAT,78.83
+ops-Q8_0-prefill,ggml_compute_forward_ssm_scan,SSM_SCAN,7.46
+ops-Q8_0-prefill,0x00000000000258a0,THREAD_SYNC,3.88
+ops-Q8_0-prefill,ggml_compute_forward_ssm_conv,SSM_CONV,2.05
+ops-Q8_0-prefill,ggml_compute_forward_add_non_quantized,ELEMENTWISE,1.17
+ops-Q8_0-prefill,ggml_compute_forward_mul,ELEMENTWISE,0.98
+ops-Q8_0-prefill,ggml_compute_forward_rms_norm_mul_fused,NORM,0.82
+ops-Q8_0-prefill,ggml_vec_swiglu_f32,ACTIVATION,0.76
+ops-kernel-avx2-cache,"rows_avx2(float const*, float*, float const*, float, float, float const*, float const*, fl",SSM_SCAN,86.54
+ops-kernel-avx2-cache,0x00000000000258a0,THREAD_SYNC,6.36
+ops-kernel-avx2-cache,0x00000000000256c0,THREAD_SYNC,1.56
+ops-kernel-avx2-cache,__expf_fma,OTHER,0.66
+ops-kernel-avx2-cache,__logf_fma,OTHER,0.47
+ops-kernel-avx2-cache,"run_range(int, job const&, int, int)",OTHER,0.39
+ops-kernel-avx2-cache,0x00000000000258ab,THREAD_SYNC,0.32
+ops-kernel-avx2-cache,0x00000000000258a2,THREAD_SYNC,0.3
+ops-kernel-avx2-dram,"rows_avx2(float const*, float*, float const*, float, float, float const*, float const*, fl",SSM_SCAN,84.65
+ops-kernel-avx2-dram,0x00000000000258a0,THREAD_SYNC,8.68
+ops-kernel-avx2-dram,main,OTHER,1.17
+ops-kernel-avx2-dram,0x00000000000258a2,THREAD_SYNC,0.44
+ops-kernel-avx2-dram,0xffffffffa8a6a26f,OS_KERNEL,0.41
+ops-kernel-avx2-dram,0x00000000000256c0,THREAD_SYNC,0.32
+ops-kernel-avx2-dram,__expf_fma,OTHER,0.27
+ops-kernel-avx2-dram,0xffffffffa8e4ef44,OS_KERNEL,0.25
+ops-kernel-fused-cache,"rows_pair(float const*, float*, float const*, float, float, float const*, float const*, fl",SSM_SCAN,74.1
+ops-kernel-fused-cache,0x00000000000258a0,THREAD_SYNC,15.65
+ops-kernel-fused-cache,0x00000000000256c0,THREAD_SYNC,2.39
+ops-kernel-fused-cache,__expf_fma,OTHER,0.82
+ops-kernel-fused-cache,__logf_fma,OTHER,0.71
+ops-kernel-fused-cache,"run_range(int, job const&, int, int)",OTHER,0.63
+ops-kernel-fused-cache,0x00000000000258a2,THREAD_SYNC,0.58
+ops-kernel-fused-cache,0x00000000000258ab,THREAD_SYNC,0.54
+ops-kernel-fused-dram,"rows_pair(float const*, float*, float const*, float, float, float const*, float const*, fl",SSM_SCAN,89.92
+ops-kernel-fused-dram,0x00000000000258a0,THREAD_SYNC,6.39
+ops-kernel-fused-dram,main,OTHER,0.63
+ops-kernel-fused-dram,0x00000000000258a2,THREAD_SYNC,0.27
+ops-kernel-fused-dram,0x00000000000256c0,THREAD_SYNC,0.17
+ops-kernel-fused-dram,0x00000000000258ab,THREAD_SYNC,0.16
+ops-kernel-fused-dram,__memmove_avx_unaligned_erms,CPY,0.13
+ops-kernel-fused-dram,__expf_fma,OTHER,0.12
+ops-kernel-ggml-cache,ggml_compute_forward_ssm_scan,SSM_SCAN,80.64
+ops-kernel-ggml-cache,0x00000000000258a0,THREAD_SYNC,8.14
+ops-kernel-ggml-cache,0x00000000000256c0,THREAD_SYNC,2.46
+ops-kernel-ggml-cache,__expf_fma,OTHER,1.03
+ops-kernel-ggml-cache,ggml_graph_compute._omp_fn.0,THREAD_SYNC,0.91
+ops-kernel-ggml-cache,0x00000000000258ab,THREAD_SYNC,0.61
+ops-kernel-ggml-cache,ggml_graph_compute_thread.isra.0,THREAD_SYNC,0.47
+ops-kernel-ggml-cache,__logf_fma,OTHER,0.47
+ops-kernel-ggml-dram,ggml_compute_forward_ssm_scan,SSM_SCAN,92.05
+ops-kernel-ggml-dram,0x00000000000258a0,THREAD_SYNC,4.62
+ops-kernel-ggml-dram,main,OTHER,0.49
+ops-kernel-ggml-dram,0x00000000000256c0,THREAD_SYNC,0.29
+ops-kernel-ggml-dram,0x00000000000258a2,THREAD_SYNC,0.21
+ops-kernel-ggml-dram,__memmove_avx_unaligned_erms,CPY,0.17
+ops-kernel-ggml-dram,0xffffffffa78011b2,OS_KERNEL,0.11
+ops-kernel-ggml-dram,0x00000000000258ab,THREAD_SYNC,0.11
+ops-kernel-ggml_plus_copy-cache,ggml_compute_forward_ssm_scan,SSM_SCAN,44.41
+ops-kernel-ggml_plus_copy-cache,__memmove_avx_unaligned_erms,CPY,39.7
+ops-kernel-ggml_plus_copy-cache,0x00000000000258a0,THREAD_SYNC,8.19
+ops-kernel-ggml_plus_copy-cache,0x00000000000256c0,THREAD_SYNC,1.32
+ops-kernel-ggml_plus_copy-cache,__expf_fma,OTHER,0.58
+ops-kernel-ggml_plus_copy-cache,ggml_graph_compute_thread.isra.0,THREAD_SYNC,0.47
+ops-kernel-ggml_plus_copy-cache,ggml_graph_compute._omp_fn.0,THREAD_SYNC,0.44
+ops-kernel-ggml_plus_copy-cache,0x00000000000258a2,THREAD_SYNC,0.43
+ops-kernel-ggml_plus_copy-dram,ggml_compute_forward_ssm_scan,SSM_SCAN,69.51
+ops-kernel-ggml_plus_copy-dram,__memmove_avx_unaligned_erms,CPY,22.25
+ops-kernel-ggml_plus_copy-dram,0x00000000000258a0,THREAD_SYNC,4.23
+ops-kernel-ggml_plus_copy-dram,main,OTHER,0.56
+ops-kernel-ggml_plus_copy-dram,0x00000000000256c0,THREAD_SYNC,0.37
+ops-kernel-ggml_plus_copy-dram,0x00000000000258a2,THREAD_SYNC,0.25
+ops-kernel-ggml_plus_copy-dram,ggml_graph_compute_thread.isra.0,THREAD_SYNC,0.2
+ops-kernel-ggml_plus_copy-dram,0x00000000000258ab,THREAD_SYNC,0.1
+ops-kernel-pair-cache,"rows_pair(float const*, float*, float const*, float, float, float const*, float const*, fl",SSM_SCAN,81.5
+ops-kernel-pair-cache,0x00000000000258a0,THREAD_SYNC,11.52
+ops-kernel-pair-cache,0x00000000000256c0,THREAD_SYNC,1.07
+ops-kernel-pair-cache,0x00000000000258a2,THREAD_SYNC,0.5
+ops-kernel-pair-cache,__expf_fma,OTHER,0.45
+ops-kernel-pair-cache,0xffffffffa8a6a26f,OS_KERNEL,0.44
+ops-kernel-pair-cache,0x00000000000258ab,THREAD_SYNC,0.34
+ops-kernel-pair-cache,0xffffffffa8e4ef44,OS_KERNEL,0.29
+ops-kernel-pair-dram,"rows_pair(float const*, float*, float const*, float, float, float const*, float const*, fl",SSM_SCAN,83.92
+ops-kernel-pair-dram,0x00000000000258a0,THREAD_SYNC,9.45
+ops-kernel-pair-dram,main,OTHER,1.19
+ops-kernel-pair-dram,0xffffffffa8a6a26f,OS_KERNEL,0.45
+ops-kernel-pair-dram,0xffffffffa8e4ef44,OS_KERNEL,0.35
+ops-kernel-pair-dram,0x00000000000256c0,THREAD_SYNC,0.34
+ops-kernel-pair-dram,0x00000000000258a2,THREAD_SYNC,0.34
+ops-kernel-pair-dram,__expf_fma,OTHER,0.32

@@ -1,0 +1,5 @@
+params,runs,us_per_run,kb_per_run,gbs
+"type=f32,d_state=128,head_dim=64,n_head=48,n_group=1,n_seq_tokens=512,n_seqs=1,xbc_overlap=0,K=1,weak_decay=0",526,10019.1,15968,1.52
+"type=f32,d_state=128,head_dim=64,n_head=48,n_group=1,n_seq_tokens=1,n_seqs=1,xbc_overlap=0,K=1,weak_decay=0",37926,27.09,3097,109.06
+"type=f32,d_state=128,head_dim=80,n_head=128,n_group=1,n_seq_tokens=512,n_seqs=1,xbc_overlap=0,K=1,weak_decay=0",162,64466.01,51968,0.77
+"type=f32,d_state=128,head_dim=80,n_head=128,n_group=1,n_seq_tokens=1,n_seqs=1,xbc_overlap=0,K=1,weak_decay=0",2439,528.01,10322,18.64

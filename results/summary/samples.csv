@@ -1,0 +1,11 @@
+quant,prompt_id,prompt,generated,tokens_equal_across_quants,exit,text
+Q4_K_M,0,The history of the city,64,4,0,"The history of the city of St. Louis, Missouri, is a fascinating one. It is a city that has been shaped by the river that runs through it, and it has been shaped by the people who have lived there. The city has been a center of commerce and industry for over 200 years, and it has been a center of culture"
+Q4_K_M,1,Photosynthesis is the process by which,64,2,0,"Photosynthesis is the process by which plants convert light energy into chemical energy. The process is accomplished by the photosynthetic apparatus, which consists of a series of light-harvesting antenna complexes and a series of photosynthetic reaction centers. The photosynthetic apparatus is located in the thylakoid membrane of the chloroplast. The photosynthetic apparatus is composed"
+Q4_K_M,2,"To make a cup of tea, first",64,3,0,"To make a cup of tea, first you need to pour the water into the cup. Then you need to put the lid on the cup and wait for the water to boil. Then you need to wait for the tea to brew. Then you need to wait for the tea to cool. Then you need to drink the tea.
+
+To make a cup"
+Q8_0,0,The history of the city,64,4,0,"The history of the city of St. Louis is one of great growth and change. The city was founded in 1811 by the French, and was named after the city of St. Louis, Missouri. The city was incorporated in 1821, and was the first city in the United States to be incorporated by a female mayor. The city was"
+Q8_0,1,Photosynthesis is the process by which,64,2,0,"Photosynthesis is the process by which plants convert carbon dioxide and water into sugars and oxygen. Photosynthesis is the basis of all life on Earth. It is the most important process in the biosphere, and is responsible for the production of about 90% of the oxygen we breathe.
+
+Photosynthesis is a complex process involving many different enzymes and proteins."
+Q8_0,2,"To make a cup of tea, first",64,3,0,"To make a cup of tea, first you need to get the water boiling. Then you need to put the tea bag in the cup. Then you need to put the lid on the cup. Then you need to wait for the water to boil. Then you need to wait for the tea to brew. Then you need to wait for the tea to cool."

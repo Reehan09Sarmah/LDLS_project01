@@ -1,0 +1,13 @@
+label,rank,operator,percent
+ops-Q4_K_M-decode,1,MUL_MAT,63.18
+ops-Q4_K_M-decode,2,SSM_SCAN,13.79
+ops-Q4_K_M-decode,3,CPY,8.26
+ops-Q4_K_M-prefill,1,MUL_MAT,71.72
+ops-Q4_K_M-prefill,2,SSM_SCAN,8.99
+ops-Q4_K_M-prefill,3,SSM_CONV,2.54
+ops-Q8_0-decode,1,MUL_MAT,77.22
+ops-Q8_0-decode,2,SSM_SCAN,8.05
+ops-Q8_0-decode,3,CPY,7.49
+ops-Q8_0-prefill,1,MUL_MAT,79.32
+ops-Q8_0-prefill,2,SSM_SCAN,7.46
+ops-Q8_0-prefill,3,SSM_CONV,2.05

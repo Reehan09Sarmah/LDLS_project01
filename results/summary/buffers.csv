@@ -1,0 +1,8 @@
+quant,buffer,mib,rss_gib
+Q4_K_M,CPU RS,98.39,1.566
+Q4_K_M,CPU compute,118.23,1.566
+Q4_K_M,CPU_Mapped model,141.10999999999999,1.566
+Q4_K_M,CPU_REPACK model,664.88,1.566
+Q8_0,CPU RS,98.39,1.5689
+Q8_0,CPU compute,118.23,1.5689
+Q8_0,CPU_Mapped model,1469.74,1.5689
