@@ -1,0 +1,68 @@
+{
+  "written": "2026-11-11T23:48+05:30, before any measurement",
+  "llama_cpp": {"tag": "b12286", "commit": "77e2db8cabdb83f8da59d8584a381b2299d8a171"},
+  "masks": {"1": "0x1", "2": "0x3", "3": "0x7", "4": "0xF", "8": "0xFF"},
+  "kernel": {
+    "shapes": [
+      {"name": "mamba2-130m", "d_state": 128, "head_dim": 64, "n_head": 24, "n_group": 1, "n_layer": 24},
+      {"name": "mamba2-370m", "d_state": 128, "head_dim": 64, "n_head": 32, "n_group": 1, "n_layer": 48},
+      {"name": "mamba2-780m", "d_state": 128, "head_dim": 64, "n_head": 48, "n_group": 1, "n_layer": 48},
+      {"name": "mamba2-1.3b", "d_state": 128, "head_dim": 64, "n_head": 64, "n_group": 1, "n_layer": 48},
+      {"name": "mamba2-2.7b", "d_state": 128, "head_dim": 64, "n_head": 80, "n_group": 1, "n_layer": 64}
+    ],
+    "threads": [1, 2, 3, 4, 8],
+    "residency": {"cache": "one layer state reused every step", "dram": "n_layer layer states cycled, as in the real model"},
+    "variants": ["ggml", "ggml_plus_copy", "scalar", "avx2", "pair", "fused"],
+    "warmup_steps": 100,
+    "steps": 1000
+  },
+  "roof": {
+    "read_bytes_per_thread": [16384, 32768, 65536, 131072, 262144, 524288, 1048576, 2097152, 4194304, 8388608, 33554432, 134217728],
+    "read_total_bytes": 2000000000,
+    "fma_iters": 200000000,
+    "threads": [1, 2, 3, 4, 8]
+  },
+  "edge": {
+    "shapes": [
+      {"id": "E01", "d_state": 100, "head_dim": 64, "n_head": 8, "n_group": 1, "n_seqs": 1},
+      {"id": "E01", "d_state": 129, "head_dim": 64, "n_head": 8, "n_group": 1, "n_seqs": 1},
+      {"id": "E02", "d_state": 128, "head_dim": 63, "n_head": 8, "n_group": 1, "n_seqs": 1},
+      {"id": "E03", "d_state": 128, "head_dim": 64, "n_head": 8, "n_group": 2, "n_seqs": 1},
+      {"id": "E03", "d_state": 128, "head_dim": 64, "n_head": 8, "n_group": 8, "n_seqs": 1},
+      {"id": "E04", "d_state": 128, "head_dim": 64, "n_head": 8, "n_group": 1, "n_seqs": 3, "ids": [2, 0, 1]}
+    ],
+    "dt": [19.99, 20.0, 20.01, 30.0, -30.0],
+    "a": [-50.0, -1e-6],
+    "threads": [[64, 3], [2, 4]],
+    "unaligned_offset_bytes": 4
+  },
+  "model": {
+    "name": "mamba2-1.3b",
+    "source": "state-spaces/mamba2-1.3b@c5b59d00ec85d313adea86a08cad2a43c962dd3b",
+    "quants": ["Q4_K_M", "Q8_0"],
+    "prefill": [512, 4096, 32768],
+    "prefill_extra": [1024, 2048, 8192, 16384],
+    "decode_context": [1024, 8192, 32640],
+    "decode_context_extra": [2048, 4096, 16384],
+    "decode_tokens": 128,
+    "threads": [1, 2, 3, 4],
+    "thread_test": {"prefill": 512, "decode_context": 1024},
+    "flags": {"batch": 2048, "ubatch": 512, "ngl": 0, "mmap": true},
+    "perplexity": {"text": "wikitext-2-raw-v1 wiki.test.raw", "ctx": 512, "chunks": 40}
+  },
+  "reference": {
+    "model": "unsloth/Llama-3.2-1B@9535bd9b1d1dea6acafbdc4813b728796aeb28da",
+    "quant": "Q4_K_M",
+    "prompt": 512,
+    "decode": 128,
+    "repeats": 3,
+    "param_threads": [48, 24],
+    "laptop_threads": [4]
+  },
+  "experiment": {
+    "name": "fused scan and cache write",
+    "changed": "the state is written straight into the cache instead of out of place plus a copy",
+    "baseline": "ggml SSM_SCAN followed by the CPY that llama.cpp adds",
+    "prediction": "written to results/predictions.csv by the predict stage before the experiment runs"
+  }
+}
