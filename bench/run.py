@@ -21,7 +21,9 @@ logs = root / "results/logs/runs"
 bench = root / "build/ssm-bench"
 stream = root / "third_party/stream/stream"
 rerun_flags = {"charger", "epp", "swap", "hot", "exit", "parse"}
-kinds = {"ggml": "ggml", "ggml_plus_copy": "ggml_copy", "scalar": "scalar", "avx2": "avx2", "pair": "pair", "fused": "fused"}
+kinds = {"ggml": "ggml", "ggml_plus_copy": "ggml_copy", "scalar": "scalar", "avx2": "avx2", "pair": "pair", "fused": "fused",
+         "m3_siso": "m3avx2", "m3_mimo": "m3avx2"}
+ranks = {"m3_siso": 1, "m3_mimo": 4}
 meta_fields = ["wall_s", "rss_gib", "exit", "charger", "epp", "governor", "load1", "mem_avail_gib", "temp_start_c",
                "temp_max_c", "freq_mean_ghz", "freq_min_ghz", "swap_in", "swap_out", "throttle", "flags", "config", "time"]
 count = 0
@@ -48,11 +50,22 @@ def config_hash():
     return h.hexdigest()[:12]
 
 
+def cores():
+    """The first logical CPU of each physical core: 0-3 on the 4-core Intel laptop, 0,2,4,... on the Ryzen 4800H."""
+    first = lambda n: int(health.read(f"/sys/devices/system/cpu/cpu{n}/topology/thread_siblings_list", str(n)).replace("-", ",").split(",")[0])
+    return sorted({first(n) for n in range(os.cpu_count() or 1)})
+
+
+def cpus(threads):
+    c = cores()
+    return c[:threads] if threads <= len(c) else list(range(threads))  # one thread per physical core while they last
+
+
 def pin_env(threads):
     env = dict(os.environ)
     env["OMP_NUM_THREADS"] = str(threads)
     env["OMP_PROC_BIND"] = "close"
-    env["OMP_PLACES"] = "{0}:%d:1" % threads
+    env["OMP_PLACES"] = ",".join("{%d}" % c for c in cpus(threads))
     return env
 
 
@@ -82,7 +95,7 @@ def gate(s):
 def execute(cmd, threads, log):
     before = wait_cool()
     flags = gate(before)
-    probe = health.sampler(list(range(threads)))
+    probe = health.sampler(cpus(threads))
     probe.start()
     start = time.time()
     log.parent.mkdir(parents=True, exist_ok=True)
@@ -204,8 +217,8 @@ kernel_fields = ["shape", "residency", "variant", "d_state", "head_dim", "n_head
                  "attempt", "steps", "warmup", "us_per_step", "us_per_layer", "check", "seconds"] + meta_fields
 
 
-def kernel_job(shape, residency, variant, threads, rep):
-    k = sweep["kernel"]
+def kernel_job(shape, residency, variant, threads, rep, block="kernel"):
+    k = sweep[block]
     n_layer = 1 if residency == "cache" else shape["n_layer"]
     settings = dict(shape=shape["name"], residency=residency, variant=variant, d_state=shape["d_state"],
                     head_dim=shape["head_dim"], n_head=shape["n_head"], n_group=shape["n_group"], n_layer=n_layer,
@@ -214,11 +227,13 @@ def kernel_job(shape, residency, variant, threads, rep):
            "--n_head", shape["n_head"], "--n_group", shape["n_group"], "--n_layer", n_layer,
            "--threads", threads, "--steps", k["steps"], "--warmup", k["warmup_steps"],
            "--seed", check["seed"] + rep]
+    if variant in ranks:
+        cmd += ["--rank", ranks[variant]]
     return settings, cmd, f"kernel-{shape['name']}-{residency}-{variant}-t{threads}-r{rep}"
 
 
-def run_kernel(only, name="kernel"):
-    k = sweep["kernel"]
+def run_kernel(only, name="kernel", block="kernel"):
+    k = sweep[block]
     keys = ["shape", "residency", "variant", "threads", "rep"]
     canary(f"{name}-start")
     for shape in k["shapes"]:
@@ -228,7 +243,7 @@ def run_kernel(only, name="kernel"):
             for threads in k["threads"]:
                 for rep in range(policy["repeats"]):
                     for variant in k["variants"]:
-                        settings, cmd, label = kernel_job(shape, residency, variant, threads, rep)
+                        settings, cmd, label = kernel_job(shape, residency, variant, threads, rep, block)
                         measure(raw / f"{name}.csv", kernel_fields, keys, settings, cmd, threads, parse_bench,
                                 label.replace("kernel", name, 1))
     canary(f"{name}-end")
@@ -249,8 +264,8 @@ def noisy(path, rnd=None):
     return {c for c, v in cells.items() if len(v) > 1 and statistics.stdev(v) / statistics.mean(v) > policy["cv_max"]}
 
 
-def run_spread(dry, name="kernel"):
-    k = sweep["kernel"]
+def run_spread(dry, name="kernel", block="kernel"):
+    k = sweep[block]
     path = raw / f"{name}-rerun.csv"
     fields = kernel_fields[:9] + ["round"] + kernel_fields[9:]
     keys = ["shape", "residency", "variant", "threads", "round", "rep"]
@@ -273,7 +288,7 @@ def run_spread(dry, name="kernel"):
                     for rep in range(policy["repeats"]):
                         for variant in k["variants"]:
                             if (shape["name"], residency, variant, str(threads)) in cells:
-                                settings, cmd, label = kernel_job(shape, residency, variant, threads, rep)
+                                settings, cmd, label = kernel_job(shape, residency, variant, threads, rep, block)
                                 settings["round"] = rnd
                                 measure(path, fields, keys, settings, cmd, threads, parse_bench,
                                         label.replace("kernel", name, 1) + f"-round{rnd}")
@@ -306,30 +321,30 @@ def parse_roof(out):
     return {}
 
 
-def run_roof():
+def run_roof(name="roof", threads_list=None):
     r = sweep["roof"]
     fields = ["test", "threads", "bytes_per_thread", "rep", "attempt", "gbs", "gflops", "seconds", "passes", "iters"] + meta_fields
     keys = ["test", "threads", "bytes_per_thread", "rep"]
-    for threads in r["threads"]:
+    for threads in threads_list or r["threads"]:
         for rep in range(policy["repeats"]):
             for size in r["read_bytes_per_thread"]:
                 cmd = [roof_bin, "--test", "read", "--bytes", size, "--threads", threads, "--total", r["read_total_bytes"]]
-                measure(raw / "roof.csv", fields, keys, dict(test="read", threads=threads, bytes_per_thread=size, rep=rep),
-                        cmd, threads, parse_roof, f"roof-read-{size}-t{threads}-r{rep}")
+                measure(raw / f"{name}.csv", fields, keys, dict(test="read", threads=threads, bytes_per_thread=size, rep=rep),
+                        cmd, threads, parse_roof, f"{name}-read-{size}-t{threads}-r{rep}")
             cmd = [roof_bin, "--test", "fma", "--threads", threads, "--iters", r["fma_iters"]]
-            measure(raw / "roof.csv", fields, keys, dict(test="fma", threads=threads, bytes_per_thread=0, rep=rep),
-                    cmd, threads, parse_roof, f"roof-fma-t{threads}-r{rep}")
+            measure(raw / f"{name}.csv", fields, keys, dict(test="fma", threads=threads, bytes_per_thread=0, rep=rep),
+                    cmd, threads, parse_roof, f"{name}-fma-t{threads}-r{rep}")
 
 
-def run_stream():
+def run_stream(name="stream", threads_list=None):
     fields = ["threads", "rep", "attempt", "array_size"]
     for name in ("copy", "scale", "add", "triad"):
         fields += [f"{name}_best_mbs", f"{name}_avg_s", f"{name}_min_s", f"{name}_max_s"]
     fields += meta_fields
-    for threads in sweep["kernel"]["threads"]:
+    for threads in threads_list or sweep["kernel"]["threads"]:
         for rep in range(policy["repeats"]):
-            measure(raw / "stream.csv", fields, ["threads", "rep"], dict(threads=threads, rep=rep), [stream], threads,
-                    parse_stream, f"stream-t{threads}-r{rep}")
+            measure(raw / f"{name}.csv", fields, ["threads", "rep"], dict(threads=threads, rep=rep), [stream], threads,
+                    parse_stream, f"{name}-t{threads}-r{rep}")
 
 
 llama_bin = root / "third_party/llama.cpp/build/bin"
@@ -416,7 +431,8 @@ def main():
     global deadline
     ap = argparse.ArgumentParser()
     ap.add_argument("stages", nargs="+", choices=["roof", "stream", "kernel", "spread", "kernel2", "spread2", "canary", "model",
-                                                  "reference", "ppl"])
+                                                  "reference", "ppl", "bonus-roof", "bonus-stream", "mamba3",
+                                                  "spread-mamba3"])
     ap.add_argument("--only", nargs="*", default=[])
     ap.add_argument("--extra", action="store_true")
     ap.add_argument("--dry", action="store_true")
@@ -445,6 +461,14 @@ def main():
                 run_kernel(set(args.only), "kernel2")
             elif stage == "spread2":
                 run_spread(args.dry, "kernel2")
+            elif stage == "bonus-roof":
+                run_roof("bonus-roof", sweep["bonus"]["threads"])
+            elif stage == "bonus-stream":
+                run_stream("bonus-stream", sweep["bonus"]["threads"])
+            elif stage == "mamba3":
+                run_kernel(set(args.only), "mamba3", "bonus")
+            elif stage == "spread-mamba3":
+                run_spread(args.dry, "mamba3", "bonus")
             elif stage == "model":
                 run_model(args.extra)
             elif stage == "reference":

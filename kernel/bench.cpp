@@ -21,6 +21,7 @@ int main(int argc, char ** argv)
     int ftz = 0;
     float scale = 1.0f;
     unsigned int seed = 20261112;
+    int rank = 1;
 
     for (int i = 1; i + 1 < argc; i += 2) {
         const std::string key = argv[i];
@@ -49,6 +50,8 @@ int main(int argc, char ** argv)
             scale = (float) atof(val);
         } else if (key == "--seed") {
             seed = (unsigned int) atol(val);
+        } else if (key == "--rank") {
+            rank = atoi(val);
         } else {
             fprintf(stderr, "unknown option %s\n", key.c_str());
             return 1;
@@ -113,6 +116,58 @@ int main(int argc, char ** argv)
         seconds = std::chrono::duration<double>(now() - t0).count();
         gscan_get(g, n_layer - 1, y.data(), nullptr);
         gscan_free(g);
+    } else if (kind == "m3scalar" || kind == "m3avx2") {
+        // Mamba-3: per layer an ssm state (the same size as Mamba-2's) plus small angle, k and v states
+        const int n_angle = d_state / 4;
+        auto fill = [&](size_t n, float lo, float hi) {
+            std::uniform_real_distribution<float> u(lo, hi);
+            std::vector<float> v(n);
+            for (float & e : v) {
+                e = u(rng);
+            }
+            return v;
+        };
+        const size_t rn = (size_t) rank * d_state;
+        const auto q = fill(rn * n_group, -1, 1), k = fill(rn * n_group, -1, 1);
+        const auto qb = fill(rn * n_head, -0.5f, 0.5f), kb = fill(rn * n_head, -0.5f, 0.5f);
+        const auto mv = fill((size_t) rank * head_dim * n_head, -1, 1), mo = fill((size_t) rank * head_dim * n_head, -1, 1);
+        const auto m3dt = fill(n_head, 0.001f, 0.1f), trap = fill(n_head, -3, 3), d = fill(n_head, -1, 1);
+        const auto angles = fill((size_t) n_head * n_angle, -2, 2);
+        std::vector<float> adt(n_head);
+        for (int h = 0; h < n_head; h++) {
+            adt[h] = a[h] * m3dt[h];
+        }
+        std::vector<std::vector<double>> ang(n_layer);
+        std::vector<std::vector<float>> kst(n_layer), vst(n_layer);
+        std::vector<double *> pa;
+        std::vector<float *> pk, pv;
+        for (int l = 0; l < n_layer; l++) {
+            const auto a0 = fill((size_t) n_head * n_angle, 0, 6.2831853f);
+            ang[l].assign(a0.begin(), a0.end());
+            kst[l] = fill(rn * n_head, -1, 1);
+            vst[l] = fill((size_t) rank * head_dim * n_head, -1, 1);
+            pa.push_back(ang[l].data());
+            pk.push_back(kst[l].data());
+            pv.push_back(vst[l].data());
+        }
+        const int k3 = kind == "m3scalar" ? M3_SCALAR : M3_AVX2;
+        auto step = [&] {
+            return m3_layers(k3, n_layer, ptrs.data(), pa.data(), pk.data(), pv.data(), y.data(), q.data(), k.data(),
+                             qb.data(), kb.data(), x.data(), adt.data(), m3dt.data(), trap.data(), angles.data(),
+                             d.data(), mv.data(), mo.data(), n_head, head_dim, d_state, n_angle, n_group, rank, threads);
+        };
+        if (step() != 0) {
+            fprintf(stderr, "invalid Mamba-3 sizes\n");
+            return 1;
+        }
+        for (int i = 1; i < warmup; i++) {
+            step();
+        }
+        const auto t0 = now();
+        for (int i = 0; i < steps; i++) {
+            step();
+        }
+        seconds = std::chrono::duration<double>(now() - t0).count();
     } else {
         int k = -1;
         if (kind == "scalar") {
@@ -147,8 +202,8 @@ int main(int argc, char ** argv)
     const double per_step = seconds / steps * 1e6;
     printf("{\"kind\": \"%s\", \"d_state\": %d, \"head_dim\": %d, \"n_head\": %d, \"n_group\": %d, \"n_layer\": %d, "
            "\"threads\": %d, \"steps\": %d, \"warmup\": %d, \"ftz\": %d, \"scale\": %g, \"seconds\": %.9f, "
-           "\"us_per_step\": %.6f, \"us_per_layer\": %.6f, \"check\": %.9g}\n",
+           "\"us_per_step\": %.6f, \"us_per_layer\": %.6f, \"check\": %.9g, \"rank\": %d}\n",
            kind.c_str(), d_state, head_dim, n_head, n_group, n_layer, threads, steps, warmup, ftz, scale, seconds,
-           per_step, per_step / n_layer, check);
+           per_step, per_step / n_layer, check, rank);
     return 0;
 }

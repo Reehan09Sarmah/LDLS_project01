@@ -17,7 +17,17 @@ def temp():
     for zone in Path("/sys/class/thermal").glob("thermal_zone*"):
         if read(zone / "type") == "x86_pkg_temp":
             return int(read(zone / "temp", "0")) / 1000.0
+    for hw in Path("/sys/class/hwmon").glob("hwmon*"):  # AMD: k10temp Tctl
+        if read(hw / "name") == "k10temp":
+            return int(read(hw / "temp1_input", "0")) / 1000.0
     return float("nan")
+
+
+def charger():
+    for ps in Path("/sys/class/power_supply").glob("*"):  # AC0 on the Intel laptop, ADP0 here
+        if read(ps / "type") == "Mains":
+            return read(ps / "online", "?")
+    return "?"
 
 
 def numbers(path, keys):
@@ -43,7 +53,7 @@ def snapshot():
     epp = sorted({read(cpu / f"cpu{n}/cpufreq/energy_performance_preference") for n in range(os.cpu_count())})
     return {
         "time": time.time(),
-        "charger": read("/sys/class/power_supply/AC0/online", "?"),
+        "charger": charger(),
         "epp": ",".join(epp),
         "governor": read(cpu / "cpu0/cpufreq/scaling_governor"),
         "temp_c": temp(),

@@ -1,0 +1,3 @@
+compiler: g++ (GCC) 16.2.1 20260810
+flags: -O3 -g -fopenmp -ffp-contract=off -fPIC -march=native (libssm.so, ssm-bench); -O3 -g -fopenmp -ffp-contract=off -fPIC -march=x86-64 (libssm-noavx2.so)
+libftz.so: gcc -O2 -shared -fPIC tools/ftz.c

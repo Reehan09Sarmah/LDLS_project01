@@ -8,7 +8,7 @@ inc="-I$src/ggml/include -Ikernel"
 flags="-O3 -g -fopenmp -ffp-contract=off -fPIC"
 mkdir -p build
 
-g++ $flags -march=native -shared kernel/ssm.cpp kernel/gscan.cpp $inc -L"$lib" -lggml -lggml-base -lggml-cpu \
+g++ $flags -march=native -shared kernel/ssm.cpp kernel/mamba3.cpp kernel/gscan.cpp $inc -L"$lib" -lggml -lggml-base -lggml-cpu \
     -Wl,-rpath,"$lib" -o build/libssm.so
 g++ $flags -march=native kernel/bench.cpp $inc -Lbuild -lssm -Wl,-rpath,"$(realpath build)" -o build/ssm-bench
 
@@ -17,7 +17,7 @@ g++ $flags -march=native kernel/roof.cpp -o build/roof
 g++ -O2 -g tools/capture.cpp -I"$src/include" -I"$src/ggml/include" -L"$lib" -lllama -lggml -lggml-base \
     -Wl,-rpath,"$lib" -o build/capture
 
-g++ $flags -march=x86-64 -mtune=native -shared kernel/ssm.cpp kernel/gscan.cpp $inc -L"$lib" -lggml -lggml-base -lggml-cpu \
+g++ $flags -march=x86-64 -mtune=native -shared kernel/ssm.cpp kernel/mamba3.cpp kernel/gscan.cpp $inc -L"$lib" -lggml -lggml-base -lggml-cpu \
     -Wl,-rpath,"$lib" -o build/libssm-noavx2.so
 
 gcc -O2 -shared -fPIC tools/ftz.c -o build/libftz.so
