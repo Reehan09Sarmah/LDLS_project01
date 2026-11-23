@@ -44,21 +44,23 @@ struct m3_job {
 void row_scalar(float * s, const float * kprev, const float * kcur, const float * qrot, float alpha,
                 const float * bv, const float * gv, float * acc, int n, int rank)
 {
-    for (int r = 0; r < rank; r++) {
-        acc[r] = 0.0f;
-    }
+    // 8 partial sums per rank, like the 8 AVX2 lanes: one long serial sum rounds too much at large dt (mimo-E05-dt3)
+    float part[8][8] = {};
     for (int i = 0; i < n; i++) {
-        float v = alpha * s[i];
+        float v = alpha * s[i];  // fmaf, as in the Mamba-2 row_scalar: one rounding per multiply-add
         for (int r = 0; r < rank; r++) {
-            v = v + bv[r] * kprev[(size_t) r * n + i];
+            v = fmaf(bv[r], kprev[(size_t) r * n + i], v);
         }
         for (int r = 0; r < rank; r++) {
-            v = v + gv[r] * kcur[(size_t) r * n + i];
+            v = fmaf(gv[r], kcur[(size_t) r * n + i], v);
         }
         s[i] = v;
         for (int r = 0; r < rank; r++) {
-            acc[r] = acc[r] + v * qrot[(size_t) r * n + i];
+            part[r][i & 7] = fmaf(v, qrot[(size_t) r * n + i], part[r][i & 7]);
         }
+    }
+    for (int r = 0; r < rank; r++) {
+        acc[r] = ((part[r][0] + part[r][4]) + (part[r][1] + part[r][5])) + ((part[r][2] + part[r][6]) + (part[r][3] + part[r][7]));
     }
 }
 

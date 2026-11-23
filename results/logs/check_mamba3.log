@@ -1,0 +1,41 @@
+siso-mamba2-1.3b: m3scalar=ok, m3avx2=ok, torch_f32=FAIL
+siso-mamba2-130m: m3scalar=ok, m3avx2=ok, torch_f32=FAIL
+siso-mamba2-2.7b: m3scalar=ok, m3avx2=ok, torch_f32=FAIL
+siso-E01-ds100: m3scalar=ok, m3avx2=ok, torch_f32=FAIL
+siso-E02-hd63: m3scalar=ok, m3avx2=ok, torch_f32=FAIL
+siso-E03-g2: m3scalar=ok, m3avx2=ok, torch_f32=FAIL
+siso-E05-dt1: m3scalar=ok, m3avx2=ok, torch_f32=FAIL
+siso-E05-dt3: m3scalar=ok, m3avx2=ok, torch_f32=FAIL
+siso-E06-a-50: m3scalar=ok, m3avx2=ok, torch_f32=FAIL
+siso-E06-a-1e-6: m3scalar=FAIL, m3avx2=FAIL, torch_f32=FAIL
+siso-E07-subnormal: m3scalar=ok, m3avx2=ok, torch_f32=FAIL
+siso-E09-unaligned: m3scalar=ok, m3avx2=ok, torch_f32=FAIL
+siso-E10-h64-t3: m3scalar=ok, m3avx2=ok, torch_f32=FAIL
+siso-E10-h2-t4: m3scalar=ok, m3avx2=ok, torch_f32=FAIL
+siso-E15-zero-init: m3scalar=ok, m3avx2=ok, torch_f32=FAIL
+mimo-mamba2-1.3b: m3scalar=ok, m3avx2=ok, torch_f32=FAIL
+mimo-mamba2-130m: m3scalar=ok, m3avx2=ok, torch_f32=FAIL
+mimo-mamba2-2.7b: m3scalar=ok, m3avx2=ok, torch_f32=FAIL
+mimo-E01-ds100: m3scalar=ok, m3avx2=ok, torch_f32=FAIL
+mimo-E02-hd63: m3scalar=ok, m3avx2=ok, torch_f32=FAIL
+mimo-E03-g2: m3scalar=ok, m3avx2=ok, torch_f32=FAIL
+mimo-E05-dt1: m3scalar=ok, m3avx2=ok, torch_f32=FAIL
+mimo-E05-dt3: m3scalar=ok, m3avx2=ok, torch_f32=FAIL
+mimo-E06-a-50: m3scalar=ok, m3avx2=ok, torch_f32=FAIL
+mimo-E06-a-1e-6: m3scalar=FAIL, m3avx2=FAIL, torch_f32=FAIL
+mimo-E07-subnormal: m3scalar=ok, m3avx2=ok, torch_f32=FAIL
+mimo-E09-unaligned: m3scalar=ok, m3avx2=ok, torch_f32=FAIL
+mimo-E10-h64-t3: m3scalar=ok, m3avx2=ok, torch_f32=FAIL
+mimo-E10-h2-t4: m3scalar=ok, m3avx2=ok, torch_f32=FAIL
+mimo-E15-zero-init: m3scalar=ok, m3avx2=ok, torch_f32=FAIL
+rank 1 m3scalar: E11 ok, E12 ok
+rank 1 m3avx2: E11 ok, E12 ok
+siso-mamba2-1.3b-E17-no-avx2-build: m3scalar=ok, m3avx2=ok
+rank 4 m3scalar: E11 ok, E12 ok
+rank 4 m3avx2: E11 ok, E12 ok
+mimo-mamba2-1.3b-E17-no-avx2-build: m3scalar=ok, m3avx2=ok
+m3scalar: 34 of 36 rows pass; failing: mimo-E06-a-1e-6, siso-E06-a-1e-6
+m3avx2: 34 of 36 rows pass; failing: mimo-E06-a-1e-6, siso-E06-a-1e-6
+torch_f32: 0 of 30 rows pass; failing: mimo-E01-ds100, mimo-E02-hd63, mimo-E03-g2, mimo-E05-dt1, mimo-E05-dt3, mimo-E06-a-1e-6, mimo-E06-a-50, mimo-E07-subnormal, mimo-E09-unaligned, mimo-E10-h2-t4, mimo-E10-h64-t3, mimo-E15-zero-init, mimo-mamba2-1.3b, mimo-mamba2-130m, mimo-mamba2-2.7b, siso-E01-ds100, siso-E02-hd63, siso-E03-g2, siso-E05-dt1, siso-E05-dt3, siso-E06-a-1e-6, siso-E06-a-50, siso-E07-subnormal, siso-E09-unaligned, siso-E10-h2-t4, siso-E10-h64-t3, siso-E15-zero-init, siso-mamba2-1.3b, siso-mamba2-130m, siso-mamba2-2.7b
+102 rows, 34 failed, 1355 s, written to results/raw/check_mamba3.csv
+exit 1

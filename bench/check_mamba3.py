@@ -45,8 +45,24 @@ def f32(rng, lo, hi, shape, scale=1.0):
     return (rng.uniform(lo, hi, shape) * scale).astype(np.float32)
 
 
-def t64(a):
-    return torch.from_numpy(np.ascontiguousarray(a).astype(np.float64))
+def t64(a, dtype=np.float64):
+    return torch.from_numpy(np.ascontiguousarray(a).astype(dtype))
+
+
+def call_ref(R, st, q, k, x, adt, dt, trap, angles, d, qb, kb, mv, mo, dtype):
+    """One step of the official reference with every input and state in dtype; returns out and the 4 states."""
+    c = lambda a: t64(a, dtype)
+    Q, K = c(q.transpose(1, 0, 2))[None, None], c(k.transpose(1, 0, 2))[None, None]  # (1, 1, R, G, N)
+    common = dict(V=c(x)[None, None], ADT=c(adt)[None, :, None], DT=c(dt)[None, :, None], Trap=c(trap)[None, :, None],
+                  Angles=c(angles)[None, None], D=c(d))
+    if R == 1:  # SISO keeps k and v states without the rank axis
+        out, s = mamba3_siso_step_ref(Q=Q[:, :, 0], K=K[:, :, 0], Q_bias=c(qb[:, 0]), K_bias=c(kb[:, 0]),
+                                      Input_States=(st[0], st[1], st[2][:, :, 0], st[3][:, :, 0]), **common)
+        s = (s[0], s[1], s[2][:, :, None], s[3][:, :, None])
+    else:
+        out, s = mamba3_MIMO_step_ref(Q=Q, K=K, Q_bias=c(qb), K_bias=c(kb), MIMO_V=c(mv), MIMO_O=c(mo),
+                                      Input_States=st, **common)
+    return out, s
 
 
 def run_case(case, lib, kind_names, with_ref, steps):
@@ -66,7 +82,8 @@ def run_case(case, lib, kind_names, with_ref, steps):
     ours = {k: {n: place(v.copy(), off) for n, v in start.items()} for k in kind_names}
     ys = {k: place(np.zeros((H, P), np.float32), off) for k in kind_names}
     ref = {n: t64(v)[None] for n, v in start.items()}
-    track = {k: m3_tracker(tol["atol"], tol["rtol"]) for k in kind_names}
+    ref32 = {n: t64(v, np.float32)[None] for n, v in start.items()}  # the official reference itself in fp32
+    track = {k: m3_tracker(tol["atol"], tol["rtol"]) for k in kind_names + ["torch_f32"]}
     digest = {k: hashlib.sha256() for k in kind_names}
     pp = ctypes.POINTER(fp)
 
@@ -87,18 +104,15 @@ def run_case(case, lib, kind_names, with_ref, steps):
                 digest[kn].update(np.ascontiguousarray(v).tobytes())
 
         if with_ref:
-            Q, K = t64(q.transpose(1, 0, 2))[None, None], t64(k.transpose(1, 0, 2))[None, None]  # (1, 1, R, G, N)
-            common = dict(V=t64(x)[None, None], ADT=t64(adt)[None, :, None], DT=t64(dt)[None, :, None],
-                          Trap=t64(trap)[None, :, None], Angles=t64(angles)[None, None], D=t64(d))
-            st = (ref["angle_state"], ref["ssm_state"], ref["k_state"], ref["v_state"])
-            if R == 1:  # SISO keeps k and v states without the rank axis
-                out, states = mamba3_siso_step_ref(Q=Q[:, :, 0], K=K[:, :, 0], Q_bias=t64(qb[:, 0]), K_bias=t64(kb[:, 0]),
-                                                   Input_States=(st[0], st[1], st[2][:, :, 0], st[3][:, :, 0]), **common)
-                states = (states[0], states[1], states[2][:, :, None], states[3][:, :, None])
-            else:
-                out, states = mamba3_MIMO_step_ref(Q=Q, K=K, Q_bias=t64(qb), K_bias=t64(kb), MIMO_V=t64(mv), MIMO_O=t64(mo),
-                                                   Input_States=st, **common)
-            ref = dict(zip(("angle_state", "ssm_state", "k_state", "v_state"), states))
+            order = ("angle_state", "ssm_state", "k_state", "v_state")
+            args = (q, k, x, adt, dt, trap, angles, d, qb, kb, mv, mo)
+            out, states = call_ref(R, tuple(ref[n] for n in order), *args, np.float64)
+            ref = dict(zip(order, states))
+            out32, states32 = call_ref(R, tuple(ref32[n] for n in order), *args, np.float32)
+            ref32 = dict(zip(order, states32))
+            track["torch_f32"].add(step, "out", out32[0, 0].numpy(), out[0, 0].numpy())
+            for n in order:
+                track["torch_f32"].add(step, n, ref32[n][0].numpy(), ref[n][0].numpy())
             for kn in kind_names:
                 track[kn].add(step, "out", ys[kn], out[0, 0].numpy())
                 for n in ("ssm_state", "angle_state", "k_state", "v_state"):
@@ -153,8 +167,9 @@ def main():
     all_cases = cases()
     for case in all_cases:
         track, _ = run_case(case, lib, kn, True, steps)
-        rows += [summary(case, "libssm.so", k, track[k], steps) for k in kn]
-        print(f"{case['name']}: " + ", ".join(f"{k}={'ok' if track[k].passed() else 'FAIL'}" for k in kn), flush=True)
+        rows += [summary(case, "libssm.so", k, track[k], steps) for k in kn + ["torch_f32"]]
+        print(f"{case['name']}: " + ", ".join(f"{k}={'ok' if track[k].passed() else 'FAIL'}" for k in kn + ["torch_f32"]),
+              flush=True)
 
     for rank in (1, 4):  # E11: identical bytes at every thread count; E12: identical on a repeat
         main_case = next(c for c in all_cases if c["edge"] == "main" and c["rank"] == rank)
@@ -183,6 +198,10 @@ def main():
         w.writeheader()
         w.writerows(rows)
     failed = [r for r in rows if r["passed"] != 1]
+    for kind in kn + ["torch_f32"]:
+        bad = sorted(r["case"] for r in rows if r["kind"] == kind and r["passed"] != 1)
+        print(f"{kind}: {sum(r['kind'] == kind for r in rows) - len(bad)} of {sum(r['kind'] == kind for r in rows)} rows pass; "
+              f"failing: {', '.join(bad) or 'none'}")
     print(f"{len(rows)} rows, {len(failed)} failed, {time.time() - started:.0f} s, written to {out.relative_to(root)}")
     sys.exit(1 if failed else 0)
 

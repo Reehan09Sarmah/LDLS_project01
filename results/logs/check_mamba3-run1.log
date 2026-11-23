@@ -1,0 +1,38 @@
+siso-mamba2-1.3b: m3scalar=ok, m3avx2=ok
+siso-mamba2-130m: m3scalar=ok, m3avx2=ok
+siso-mamba2-2.7b: m3scalar=ok, m3avx2=ok
+siso-E01-ds100: m3scalar=ok, m3avx2=ok
+siso-E02-hd63: m3scalar=ok, m3avx2=ok
+siso-E03-g2: m3scalar=ok, m3avx2=ok
+siso-E05-dt1: m3scalar=ok, m3avx2=ok
+siso-E05-dt3: m3scalar=ok, m3avx2=ok
+siso-E06-a-50: m3scalar=ok, m3avx2=ok
+siso-E06-a-1e-6: m3scalar=FAIL, m3avx2=FAIL
+siso-E07-subnormal: m3scalar=ok, m3avx2=ok
+siso-E09-unaligned: m3scalar=ok, m3avx2=ok
+siso-E10-h64-t3: m3scalar=ok, m3avx2=ok
+siso-E10-h2-t4: m3scalar=ok, m3avx2=ok
+siso-E15-zero-init: m3scalar=ok, m3avx2=ok
+mimo-mamba2-1.3b: m3scalar=ok, m3avx2=ok
+mimo-mamba2-130m: m3scalar=ok, m3avx2=ok
+mimo-mamba2-2.7b: m3scalar=ok, m3avx2=ok
+mimo-E01-ds100: m3scalar=ok, m3avx2=ok
+mimo-E02-hd63: m3scalar=ok, m3avx2=ok
+mimo-E03-g2: m3scalar=ok, m3avx2=ok
+mimo-E05-dt1: m3scalar=ok, m3avx2=ok
+mimo-E05-dt3: m3scalar=FAIL, m3avx2=ok
+mimo-E06-a-50: m3scalar=ok, m3avx2=ok
+mimo-E06-a-1e-6: m3scalar=FAIL, m3avx2=FAIL
+mimo-E07-subnormal: m3scalar=ok, m3avx2=ok
+mimo-E09-unaligned: m3scalar=ok, m3avx2=ok
+mimo-E10-h64-t3: m3scalar=ok, m3avx2=ok
+mimo-E10-h2-t4: m3scalar=ok, m3avx2=ok
+mimo-E15-zero-init: m3scalar=ok, m3avx2=ok
+rank 1 m3scalar: E11 ok, E12 ok
+rank 1 m3avx2: E11 ok, E12 ok
+siso-mamba2-1.3b-E17-no-avx2-build: m3scalar=ok, m3avx2=ok
+rank 4 m3scalar: E11 ok, E12 ok
+rank 4 m3avx2: E11 ok, E12 ok
+mimo-mamba2-1.3b-E17-no-avx2-build: m3scalar=ok, m3avx2=ok
+72 rows, 5 failed, 854 s, written to results/raw/check_mamba3.csv
+exit 1
