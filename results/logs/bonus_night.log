@@ -1,0 +1,478 @@
+start: Mon Nov 23 04:38:26 PM IST 2026
+CPU at 54 C, starting
+start bonus-roof: {'time': 1795432107.0635335, 'charger': '1', 'epp': 'performance', 'governor': 'performance', 'temp_c': 54.25, 'load1': 0.71, 'mem_avail_gib': 11.002403259277344, 'swap_used_gib': 0.001148223876953125, 'pswpin': 317, 'pswpout': 605, 'throttle': 0}
+bonus-roof-read-16384-t1-r0 attempt 1: load
+bonus-roof-read-32768-t1-r0 attempt 1: load
+bonus-roof-read-65536-t1-r0 attempt 1: load
+bonus-roof-read-131072-t1-r0 attempt 1: load
+bonus-roof-read-262144-t1-r0 attempt 1: load
+bonus-roof-read-524288-t1-r0 attempt 1: load
+bonus-roof-read-1048576-t1-r0 attempt 1: load
+bonus-roof-read-2097152-t1-r0 attempt 1: load
+bonus-roof-read-4194304-t1-r0 attempt 1: load
+bonus-roof-read-8388608-t1-r0 attempt 1: load
+bonus-roof-read-33554432-t1-r0 attempt 1: load
+bonus-roof-read-134217728-t1-r0 attempt 1: load
+bonus-roof-fma-t1-r0 attempt 1: load
+bonus-roof-read-16384-t1-r1 attempt 1: load
+bonus-roof-read-32768-t1-r1 attempt 1: load
+bonus-roof-read-65536-t1-r1 attempt 1: load
+bonus-roof-read-131072-t1-r1 attempt 1: load
+bonus-roof-read-262144-t1-r1 attempt 1: load
+bonus-roof-read-524288-t1-r1 attempt 1: load
+bonus-roof-read-1048576-t1-r1 attempt 1: load
+canary after-bonus-roof-read-1048576-t1-r1: 49.107434 us/step load
+bonus-roof-read-2097152-t1-r1 attempt 1: load
+bonus-roof-read-4194304-t1-r1 attempt 1: load
+bonus-roof-read-8388608-t1-r1 attempt 1: load
+bonus-roof-read-33554432-t1-r1 attempt 1: load|swap
+bonus-roof-read-33554432-t1-r1 attempt 2: load
+bonus-roof-read-134217728-t1-r1 attempt 1: load
+bonus-roof-fma-t1-r1 attempt 1: load
+bonus-roof-read-16384-t1-r2 attempt 1: load
+bonus-roof-read-32768-t1-r2 attempt 1: load
+bonus-roof-read-65536-t1-r2 attempt 1: load
+bonus-roof-read-131072-t1-r2 attempt 1: load
+bonus-roof-read-262144-t1-r2 attempt 1: load
+bonus-roof-read-524288-t1-r2 attempt 1: load
+bonus-roof-read-1048576-t1-r2 attempt 1: load
+bonus-roof-read-2097152-t1-r2 attempt 1: load
+bonus-roof-read-4194304-t1-r2 attempt 1: load
+bonus-roof-read-8388608-t1-r2 attempt 1: load
+bonus-roof-read-33554432-t1-r2 attempt 1: load
+bonus-roof-read-134217728-t1-r2 attempt 1: load
+bonus-roof-fma-t1-r2 attempt 1: load
+canary after-bonus-roof-fma-t1-r2: 20.537128 us/step load
+bonus-roof-read-16384-t2-r0 attempt 1: load
+bonus-roof-read-32768-t2-r0 attempt 1: load
+bonus-roof-read-65536-t2-r0 attempt 1: load
+bonus-roof-read-131072-t2-r0 attempt 1: load
+bonus-roof-read-262144-t2-r0 attempt 1: load
+bonus-roof-read-524288-t2-r0 attempt 1: load
+bonus-roof-read-1048576-t2-r0 attempt 1: load
+bonus-roof-read-2097152-t2-r0 attempt 1: load
+bonus-roof-read-4194304-t2-r0 attempt 1: load
+bonus-roof-read-8388608-t2-r0 attempt 1: load
+bonus-roof-read-33554432-t2-r0 attempt 1: load
+bonus-roof-read-134217728-t2-r0 attempt 1: load
+bonus-roof-fma-t2-r0 attempt 1: load
+bonus-roof-read-16384-t2-r1 attempt 1: load
+bonus-roof-read-32768-t2-r1 attempt 1: load
+bonus-roof-read-65536-t2-r1 attempt 1: load
+bonus-roof-read-131072-t2-r1 attempt 1: load
+bonus-roof-read-262144-t2-r1 attempt 1: load
+bonus-roof-read-524288-t2-r1 attempt 1: load
+bonus-roof-read-1048576-t2-r1 attempt 1: load
+canary after-bonus-roof-read-1048576-t2-r1: 17.167756 us/step load
+bonus-roof-read-2097152-t2-r1 attempt 1: load
+bonus-roof-read-4194304-t2-r1 attempt 1: load
+bonus-roof-read-8388608-t2-r1 attempt 1: load
+bonus-roof-read-33554432-t2-r1 attempt 1: load
+bonus-roof-read-134217728-t2-r1 attempt 1: load
+bonus-roof-fma-t2-r1 attempt 1: load
+bonus-roof-read-16384-t2-r2 attempt 1: load
+bonus-roof-read-32768-t2-r2 attempt 1: load
+bonus-roof-read-65536-t2-r2 attempt 1: load
+bonus-roof-read-131072-t2-r2 attempt 1: load
+bonus-roof-read-262144-t2-r2 attempt 1: load
+bonus-roof-read-524288-t2-r2 attempt 1: load
+bonus-roof-read-1048576-t2-r2 attempt 1: load
+bonus-roof-read-2097152-t2-r2 attempt 1: load
+bonus-roof-read-4194304-t2-r2 attempt 1: load
+bonus-roof-read-8388608-t2-r2 attempt 1: load
+bonus-roof-read-33554432-t2-r2 attempt 1: load
+bonus-roof-read-134217728-t2-r2 attempt 1: load
+bonus-roof-fma-t2-r2 attempt 1: load
+bonus-roof-read-16384-t4-r0 attempt 1: load
+canary after-bonus-roof-read-16384-t4-r0: 22.502596 us/step load
+bonus-roof-read-32768-t4-r0 attempt 1: load
+bonus-roof-read-65536-t4-r0 attempt 1: load
+bonus-roof-read-131072-t4-r0 attempt 1: load
+bonus-roof-read-262144-t4-r0 attempt 1: load
+bonus-roof-read-524288-t4-r0 attempt 1: load
+bonus-roof-read-1048576-t4-r0 attempt 1: load
+bonus-roof-read-2097152-t4-r0 attempt 1: load
+bonus-roof-read-4194304-t4-r0 attempt 1: load
+bonus-roof-read-8388608-t4-r0 attempt 1: load
+bonus-roof-read-33554432-t4-r0 attempt 1: load
+bonus-roof-read-134217728-t4-r0 attempt 1: load
+bonus-roof-fma-t4-r0 attempt 1: load
+bonus-roof-read-16384-t4-r1 attempt 1: load
+bonus-roof-read-32768-t4-r1 attempt 1: load
+bonus-roof-read-65536-t4-r1 attempt 1: load
+bonus-roof-read-131072-t4-r1 attempt 1: load
+bonus-roof-read-262144-t4-r1 attempt 1: load
+bonus-roof-read-524288-t4-r1 attempt 1: load
+bonus-roof-read-1048576-t4-r1 attempt 1: load
+bonus-roof-read-2097152-t4-r1 attempt 1: load
+canary after-bonus-roof-read-2097152-t4-r1: 17.366333 us/step load
+bonus-roof-read-4194304-t4-r1 attempt 1: load
+bonus-roof-read-8388608-t4-r1 attempt 1: load
+bonus-roof-read-33554432-t4-r1 attempt 1: load
+bonus-roof-read-134217728-t4-r1 attempt 1: load
+bonus-roof-fma-t4-r1 attempt 1: load
+bonus-roof-read-16384-t4-r2 attempt 1: load
+bonus-roof-read-32768-t4-r2 attempt 1: load
+bonus-roof-read-65536-t4-r2 attempt 1: load
+bonus-roof-read-131072-t4-r2 attempt 1: load
+bonus-roof-read-262144-t4-r2 attempt 1: load
+bonus-roof-read-524288-t4-r2 attempt 1: load
+bonus-roof-read-1048576-t4-r2 attempt 1: load
+bonus-roof-read-2097152-t4-r2 attempt 1: load
+bonus-roof-read-4194304-t4-r2 attempt 1: load
+bonus-roof-read-8388608-t4-r2 attempt 1: load
+bonus-roof-read-33554432-t4-r2 attempt 1: load
+bonus-roof-read-134217728-t4-r2 attempt 1: load
+bonus-roof-fma-t4-r2 attempt 1: load
+bonus-roof-read-16384-t8-r0 attempt 1: load
+bonus-roof-read-32768-t8-r0 attempt 1: load
+canary after-bonus-roof-read-32768-t8-r0: 21.870289 us/step load
+bonus-roof-read-65536-t8-r0 attempt 1: load
+bonus-roof-read-131072-t8-r0 attempt 1: load
+bonus-roof-read-262144-t8-r0 attempt 1: load
+bonus-roof-read-524288-t8-r0 attempt 1: load
+bonus-roof-read-1048576-t8-r0 attempt 1: load
+bonus-roof-read-2097152-t8-r0 attempt 1: load
+bonus-roof-read-4194304-t8-r0 attempt 1: load
+bonus-roof-read-8388608-t8-r0 attempt 1: load
+bonus-roof-read-33554432-t8-r0 attempt 1: load
+bonus-roof-read-134217728-t8-r0 attempt 1: load
+bonus-roof-fma-t8-r0 attempt 1: load
+bonus-roof-read-16384-t8-r1 attempt 1: load
+bonus-roof-read-32768-t8-r1 attempt 1: load
+bonus-roof-read-65536-t8-r1 attempt 1: load
+bonus-roof-read-131072-t8-r1 attempt 1: load
+bonus-roof-read-262144-t8-r1 attempt 1: load
+bonus-roof-read-524288-t8-r1 attempt 1: load
+bonus-roof-read-1048576-t8-r1 attempt 1: load
+bonus-roof-read-2097152-t8-r1 attempt 1: load
+bonus-roof-read-4194304-t8-r1 attempt 1: load
+canary after-bonus-roof-read-4194304-t8-r1: 18.217035 us/step load
+bonus-roof-read-8388608-t8-r1 attempt 1: load
+bonus-roof-read-33554432-t8-r1 attempt 1: load
+bonus-roof-read-134217728-t8-r1 attempt 1: load
+bonus-roof-fma-t8-r1 attempt 1: load
+bonus-roof-read-16384-t8-r2 attempt 1: load
+bonus-roof-read-32768-t8-r2 attempt 1: load
+bonus-roof-read-65536-t8-r2 attempt 1: load
+bonus-roof-read-131072-t8-r2 attempt 1: load
+bonus-roof-read-262144-t8-r2 attempt 1: load
+bonus-roof-read-524288-t8-r2 attempt 1: load
+bonus-roof-read-1048576-t8-r2 attempt 1: load
+bonus-roof-read-2097152-t8-r2 attempt 1: load
+bonus-roof-read-4194304-t8-r2 attempt 1: load
+bonus-roof-read-8388608-t8-r2 attempt 1: load
+bonus-roof-read-33554432-t8-r2 attempt 1: load
+bonus-roof-read-134217728-t8-r2 attempt 1: load
+bonus-roof-fma-t8-r2 attempt 1: load
+done bonus-roof
+start bonus-stream: {'time': 1795432149.5891604, 'charger': '1', 'epp': 'performance', 'governor': 'performance', 'temp_c': 65.5, 'load1': 2.24, 'mem_avail_gib': 10.985664367675781, 'swap_used_gib': 0.001140594482421875, 'pswpin': 319, 'pswpout': 605, 'throttle': 0}
+triad-t1-r0 attempt 1: load
+triad-t1-r1 attempt 1: load
+triad-t1-r2 attempt 1: load
+canary after-triad-t1-r2: 21.786733 us/step load
+triad-t2-r0 attempt 1: load
+triad-t2-r1 attempt 1: load
+triad-t2-r2 attempt 1: load
+triad-t4-r0 attempt 1: load
+triad-t4-r1 attempt 1: load
+triad-t4-r2 attempt 1: load
+triad-t8-r0 attempt 1: load
+triad-t8-r1 attempt 1: load
+triad-t8-r2 attempt 1: load
+done bonus-stream
+Traceback (most recent call last):
+  File "<project>/bench/predict_mamba3.py", line 138, in <module>
+    main()
+  File "<project>/bench/predict_mamba3.py", line 127, in main
+    work_rows, time_rows = rows(a.prefix)
+                           ^^^^^^^^^^^^^^
+  File "<project>/bench/predict_mamba3.py", line 71, in rows
+    triad = {int(t): float(r["gbs_mean"]) for (k, t), r in table(f"{prefix}stream.csv", ["kernel", "threads"]).items() if k == "triad"}
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/bench/predict_mamba3.py", line 54, in table
+    with open(summary / name) as f:
+         ^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<project>/results/summary/bonus_stream.csv'
+start: Mon Nov 23 04:41:22 PM IST 2026
+CPU at 55 C, starting
+start bonus-roof: {'time': 1795432282.2728407, 'charger': '1', 'epp': 'performance', 'governor': 'performance', 'temp_c': 55.625, 'load1': 2.65, 'mem_avail_gib': 10.975860595703125, 'swap_used_gib': 0.001140594482421875, 'pswpin': 319, 'pswpout': 605, 'throttle': 0}
+done bonus-roof
+start bonus-stream: {'time': 1795432282.410818, 'charger': '1', 'epp': 'performance', 'governor': 'performance', 'temp_c': 55.75, 'load1': 2.65, 'mem_avail_gib': 10.9759521484375, 'swap_used_gib': 0.001140594482421875, 'pswpin': 319, 'pswpout': 605, 'throttle': 0}
+done bonus-stream
+start mamba3: {'time': 1795432291.614197, 'charger': '1', 'epp': 'performance', 'governor': 'performance', 'temp_c': 59.125, 'load1': 2.6, 'mem_avail_gib': 11.286308288574219, 'swap_used_gib': 0.001140594482421875, 'pswpin': 319, 'pswpout': 605, 'throttle': 0}
+canary mamba3-start: 20.247321 us/step load
+mamba3-mamba2-130m-cache-fused-t1-r0 attempt 1: load
+mamba3-mamba2-130m-cache-m3_siso-t1-r0 attempt 1: load
+mamba3-mamba2-130m-cache-m3_mimo-t1-r0 attempt 1: load
+mamba3-mamba2-130m-cache-fused-t1-r1 attempt 1: load
+mamba3-mamba2-130m-cache-m3_siso-t1-r1 attempt 1: load
+mamba3-mamba2-130m-cache-m3_mimo-t1-r1 attempt 1: load
+mamba3-mamba2-130m-cache-fused-t1-r2 attempt 1: load
+mamba3-mamba2-130m-cache-m3_siso-t1-r2 attempt 1: load
+mamba3-mamba2-130m-cache-m3_mimo-t1-r2 attempt 1: load
+mamba3-mamba2-130m-cache-fused-t2-r0 attempt 1: load
+mamba3-mamba2-130m-cache-m3_siso-t2-r0 attempt 1: load
+mamba3-mamba2-130m-cache-m3_mimo-t2-r0 attempt 1: load
+mamba3-mamba2-130m-cache-fused-t2-r1 attempt 1: load
+mamba3-mamba2-130m-cache-m3_siso-t2-r1 attempt 1: load
+mamba3-mamba2-130m-cache-m3_mimo-t2-r1 attempt 1: load
+mamba3-mamba2-130m-cache-fused-t2-r2 attempt 1: load
+mamba3-mamba2-130m-cache-m3_siso-t2-r2 attempt 1: load
+mamba3-mamba2-130m-cache-m3_mimo-t2-r2 attempt 1: load
+mamba3-mamba2-130m-cache-fused-t4-r0 attempt 1: load
+mamba3-mamba2-130m-cache-m3_siso-t4-r0 attempt 1: load
+canary after-mamba3-mamba2-130m-cache-m3_siso-t4-r0: 19.025968 us/step load
+mamba3-mamba2-130m-cache-m3_mimo-t4-r0 attempt 1: load
+mamba3-mamba2-130m-cache-fused-t4-r1 attempt 1: load
+mamba3-mamba2-130m-cache-m3_siso-t4-r1 attempt 1: load
+mamba3-mamba2-130m-cache-m3_mimo-t4-r1 attempt 1: load
+mamba3-mamba2-130m-cache-fused-t4-r2 attempt 1: load
+mamba3-mamba2-130m-cache-m3_siso-t4-r2 attempt 1: load
+mamba3-mamba2-130m-cache-m3_mimo-t4-r2 attempt 1: load
+mamba3-mamba2-130m-cache-fused-t8-r0 attempt 1: load
+mamba3-mamba2-130m-cache-m3_siso-t8-r0 attempt 1: load
+mamba3-mamba2-130m-cache-m3_mimo-t8-r0 attempt 1: load
+mamba3-mamba2-130m-cache-fused-t8-r1 attempt 1: load
+mamba3-mamba2-130m-cache-m3_siso-t8-r1 attempt 1: load
+mamba3-mamba2-130m-cache-m3_mimo-t8-r1 attempt 1: load
+mamba3-mamba2-130m-cache-fused-t8-r2 attempt 1: load
+mamba3-mamba2-130m-cache-m3_siso-t8-r2 attempt 1: load
+mamba3-mamba2-130m-cache-m3_mimo-t8-r2 attempt 1: load
+mamba3-mamba2-130m-dram-fused-t1-r0 attempt 1: load
+mamba3-mamba2-130m-dram-m3_siso-t1-r0 attempt 1: load
+mamba3-mamba2-130m-dram-m3_mimo-t1-r0 attempt 1: load
+mamba3-mamba2-130m-dram-fused-t1-r1 attempt 1: load
+canary after-mamba3-mamba2-130m-dram-fused-t1-r1: 16.431147 us/step load
+mamba3-mamba2-130m-dram-m3_siso-t1-r1 attempt 1: load
+mamba3-mamba2-130m-dram-m3_mimo-t1-r1 attempt 1: load
+mamba3-mamba2-130m-dram-fused-t1-r2 attempt 1: load
+mamba3-mamba2-130m-dram-m3_siso-t1-r2 attempt 1: load
+mamba3-mamba2-130m-dram-m3_mimo-t1-r2 attempt 1: load
+mamba3-mamba2-130m-dram-fused-t2-r0 attempt 1: load
+mamba3-mamba2-130m-dram-m3_siso-t2-r0 attempt 1: load
+mamba3-mamba2-130m-dram-m3_mimo-t2-r0 attempt 1: load
+mamba3-mamba2-130m-dram-fused-t2-r1 attempt 1: load
+mamba3-mamba2-130m-dram-m3_siso-t2-r1 attempt 1: load
+mamba3-mamba2-130m-dram-m3_mimo-t2-r1 attempt 1: load
+mamba3-mamba2-130m-dram-fused-t2-r2 attempt 1: load
+mamba3-mamba2-130m-dram-m3_siso-t2-r2 attempt 1: load
+mamba3-mamba2-130m-dram-m3_mimo-t2-r2 attempt 1: load
+mamba3-mamba2-130m-dram-fused-t4-r0 attempt 1: load
+mamba3-mamba2-130m-dram-m3_siso-t4-r0 attempt 1: load
+mamba3-mamba2-130m-dram-m3_mimo-t4-r0 attempt 1: load
+mamba3-mamba2-130m-dram-fused-t4-r1 attempt 1: load
+mamba3-mamba2-130m-dram-m3_siso-t4-r1 attempt 1: load
+mamba3-mamba2-130m-dram-m3_mimo-t4-r1 attempt 1: load
+canary after-mamba3-mamba2-130m-dram-m3_mimo-t4-r1: 18.759519 us/step load
+mamba3-mamba2-130m-dram-fused-t4-r2 attempt 1: load
+mamba3-mamba2-130m-dram-m3_siso-t4-r2 attempt 1: load
+mamba3-mamba2-130m-dram-m3_mimo-t4-r2 attempt 1: load
+mamba3-mamba2-130m-dram-fused-t8-r0 attempt 1: load|swap
+mamba3-mamba2-130m-dram-fused-t8-r0 attempt 2: load|swap
+mamba3-mamba2-130m-dram-fused-t8-r0 attempt 3: load|swap
+mamba3-mamba2-130m-dram-m3_siso-t8-r0 attempt 1: load
+mamba3-mamba2-130m-dram-m3_mimo-t8-r0 attempt 1: load
+mamba3-mamba2-130m-dram-fused-t8-r1 attempt 1: load
+mamba3-mamba2-130m-dram-m3_siso-t8-r1 attempt 1: load
+mamba3-mamba2-130m-dram-m3_mimo-t8-r1 attempt 1: load
+mamba3-mamba2-130m-dram-fused-t8-r2 attempt 1: load
+mamba3-mamba2-130m-dram-m3_siso-t8-r2 attempt 1: load
+mamba3-mamba2-130m-dram-m3_mimo-t8-r2 attempt 1: load
+mamba3-mamba2-1.3b-cache-fused-t1-r0 attempt 1: load
+mamba3-mamba2-1.3b-cache-m3_siso-t1-r0 attempt 1: load
+mamba3-mamba2-1.3b-cache-m3_mimo-t1-r0 attempt 1: load
+mamba3-mamba2-1.3b-cache-fused-t1-r1 attempt 1: load
+mamba3-mamba2-1.3b-cache-m3_siso-t1-r1 attempt 1: load
+mamba3-mamba2-1.3b-cache-m3_mimo-t1-r1 attempt 1: load
+canary after-mamba3-mamba2-1.3b-cache-m3_mimo-t1-r1: 17.884616 us/step load
+mamba3-mamba2-1.3b-cache-fused-t1-r2 attempt 1: load
+mamba3-mamba2-1.3b-cache-m3_siso-t1-r2 attempt 1: load
+mamba3-mamba2-1.3b-cache-m3_mimo-t1-r2 attempt 1: load
+mamba3-mamba2-1.3b-cache-fused-t2-r0 attempt 1: load
+mamba3-mamba2-1.3b-cache-m3_siso-t2-r0 attempt 1: load
+mamba3-mamba2-1.3b-cache-m3_mimo-t2-r0 attempt 1: load
+mamba3-mamba2-1.3b-cache-fused-t2-r1 attempt 1: load
+mamba3-mamba2-1.3b-cache-m3_siso-t2-r1 attempt 1: load
+mamba3-mamba2-1.3b-cache-m3_mimo-t2-r1 attempt 1: load
+mamba3-mamba2-1.3b-cache-fused-t2-r2 attempt 1: load
+mamba3-mamba2-1.3b-cache-m3_siso-t2-r2 attempt 1: load
+mamba3-mamba2-1.3b-cache-m3_mimo-t2-r2 attempt 1: load
+mamba3-mamba2-1.3b-cache-fused-t4-r0 attempt 1: load
+mamba3-mamba2-1.3b-cache-m3_siso-t4-r0 attempt 1: load
+mamba3-mamba2-1.3b-cache-m3_mimo-t4-r0 attempt 1: load
+mamba3-mamba2-1.3b-cache-fused-t4-r1 attempt 1: load
+mamba3-mamba2-1.3b-cache-m3_siso-t4-r1 attempt 1: load
+mamba3-mamba2-1.3b-cache-m3_mimo-t4-r1 attempt 1: load
+mamba3-mamba2-1.3b-cache-fused-t4-r2 attempt 1: load
+mamba3-mamba2-1.3b-cache-m3_siso-t4-r2 attempt 1: load
+canary after-mamba3-mamba2-1.3b-cache-m3_siso-t4-r2: 17.343932 us/step load
+mamba3-mamba2-1.3b-cache-m3_mimo-t4-r2 attempt 1: load
+mamba3-mamba2-1.3b-cache-fused-t8-r0 attempt 1: load
+mamba3-mamba2-1.3b-cache-m3_siso-t8-r0 attempt 1: load
+mamba3-mamba2-1.3b-cache-m3_mimo-t8-r0 attempt 1: load
+mamba3-mamba2-1.3b-cache-fused-t8-r1 attempt 1: load
+mamba3-mamba2-1.3b-cache-m3_siso-t8-r1 attempt 1: load
+mamba3-mamba2-1.3b-cache-m3_mimo-t8-r1 attempt 1: load
+mamba3-mamba2-1.3b-cache-fused-t8-r2 attempt 1: load
+mamba3-mamba2-1.3b-cache-m3_siso-t8-r2 attempt 1: load
+mamba3-mamba2-1.3b-cache-m3_mimo-t8-r2 attempt 1: load
+mamba3-mamba2-1.3b-dram-fused-t1-r0 attempt 1: load
+mamba3-mamba2-1.3b-dram-m3_siso-t1-r0 attempt 1: load
+mamba3-mamba2-1.3b-dram-m3_mimo-t1-r0 attempt 1: load
+mamba3-mamba2-1.3b-dram-fused-t1-r1 attempt 1: load
+mamba3-mamba2-1.3b-dram-m3_siso-t1-r1 attempt 1: load
+mamba3-mamba2-1.3b-dram-m3_mimo-t1-r1 attempt 1: load
+mamba3-mamba2-1.3b-dram-fused-t1-r2 attempt 1: load
+mamba3-mamba2-1.3b-dram-m3_siso-t1-r2 attempt 1: load
+mamba3-mamba2-1.3b-dram-m3_mimo-t1-r2 attempt 1: load
+mamba3-mamba2-1.3b-dram-fused-t2-r0 attempt 1: load
+canary after-mamba3-mamba2-1.3b-dram-fused-t2-r0: 19.979381 us/step load
+mamba3-mamba2-1.3b-dram-m3_siso-t2-r0 attempt 1: load
+mamba3-mamba2-1.3b-dram-m3_mimo-t2-r0 attempt 1: load
+mamba3-mamba2-1.3b-dram-fused-t2-r1 attempt 1: load
+mamba3-mamba2-1.3b-dram-m3_siso-t2-r1 attempt 1: load
+mamba3-mamba2-1.3b-dram-m3_mimo-t2-r1 attempt 1: load
+mamba3-mamba2-1.3b-dram-fused-t2-r2 attempt 1: load
+mamba3-mamba2-1.3b-dram-m3_siso-t2-r2 attempt 1: load
+mamba3-mamba2-1.3b-dram-m3_mimo-t2-r2 attempt 1: load
+mamba3-mamba2-1.3b-dram-fused-t4-r0 attempt 1: load
+mamba3-mamba2-1.3b-dram-m3_siso-t4-r0 attempt 1: load
+mamba3-mamba2-1.3b-dram-m3_mimo-t4-r0 attempt 1: load
+mamba3-mamba2-1.3b-dram-fused-t4-r1 attempt 1: load
+mamba3-mamba2-1.3b-dram-m3_siso-t4-r1 attempt 1: load
+mamba3-mamba2-1.3b-dram-m3_mimo-t4-r1 attempt 1: load
+mamba3-mamba2-1.3b-dram-fused-t4-r2 attempt 1: load
+mamba3-mamba2-1.3b-dram-m3_siso-t4-r2 attempt 1: load|swap
+mamba3-mamba2-1.3b-dram-m3_siso-t4-r2 attempt 2: load
+mamba3-mamba2-1.3b-dram-m3_mimo-t4-r2 attempt 1: load
+mamba3-mamba2-1.3b-dram-fused-t8-r0 attempt 1: load
+mamba3-mamba2-1.3b-dram-m3_siso-t8-r0 attempt 1: load
+canary after-mamba3-mamba2-1.3b-dram-m3_siso-t8-r0: 29.120367 us/step load
+mamba3-mamba2-1.3b-dram-m3_mimo-t8-r0 attempt 1: load
+mamba3-mamba2-1.3b-dram-fused-t8-r1 attempt 1: load
+mamba3-mamba2-1.3b-dram-m3_siso-t8-r1 attempt 1: load
+mamba3-mamba2-1.3b-dram-m3_mimo-t8-r1 attempt 1: load
+mamba3-mamba2-1.3b-dram-fused-t8-r2 attempt 1: load
+mamba3-mamba2-1.3b-dram-m3_siso-t8-r2 attempt 1: load
+mamba3-mamba2-1.3b-dram-m3_mimo-t8-r2 attempt 1: load
+mamba3-mamba2-2.7b-cache-fused-t1-r0 attempt 1: load
+mamba3-mamba2-2.7b-cache-m3_siso-t1-r0 attempt 1: load
+mamba3-mamba2-2.7b-cache-m3_mimo-t1-r0 attempt 1: load
+mamba3-mamba2-2.7b-cache-fused-t1-r1 attempt 1: load
+mamba3-mamba2-2.7b-cache-m3_siso-t1-r1 attempt 1: load
+mamba3-mamba2-2.7b-cache-m3_mimo-t1-r1 attempt 1: load
+mamba3-mamba2-2.7b-cache-fused-t1-r2 attempt 1: load
+mamba3-mamba2-2.7b-cache-m3_siso-t1-r2 attempt 1: load
+mamba3-mamba2-2.7b-cache-m3_mimo-t1-r2 attempt 1: load
+mamba3-mamba2-2.7b-cache-fused-t2-r0 attempt 1: load
+mamba3-mamba2-2.7b-cache-m3_siso-t2-r0 attempt 1: load
+mamba3-mamba2-2.7b-cache-m3_mimo-t2-r0 attempt 1: load
+mamba3-mamba2-2.7b-cache-fused-t2-r1 attempt 1: load
+canary after-mamba3-mamba2-2.7b-cache-fused-t2-r1: 19.124224 us/step load
+mamba3-mamba2-2.7b-cache-m3_siso-t2-r1 attempt 1: load
+mamba3-mamba2-2.7b-cache-m3_mimo-t2-r1 attempt 1: load
+mamba3-mamba2-2.7b-cache-fused-t2-r2 attempt 1: load
+mamba3-mamba2-2.7b-cache-m3_siso-t2-r2 attempt 1: load
+mamba3-mamba2-2.7b-cache-m3_mimo-t2-r2 attempt 1: load
+mamba3-mamba2-2.7b-cache-fused-t4-r0 attempt 1: load
+mamba3-mamba2-2.7b-cache-m3_siso-t4-r0 attempt 1: load
+mamba3-mamba2-2.7b-cache-m3_mimo-t4-r0 attempt 1: load
+mamba3-mamba2-2.7b-cache-fused-t4-r1 attempt 1: load
+mamba3-mamba2-2.7b-cache-m3_siso-t4-r1 attempt 1: load
+mamba3-mamba2-2.7b-cache-m3_mimo-t4-r1 attempt 1: load
+mamba3-mamba2-2.7b-cache-fused-t4-r2 attempt 1: load
+mamba3-mamba2-2.7b-cache-m3_siso-t4-r2 attempt 1: load
+mamba3-mamba2-2.7b-cache-m3_mimo-t4-r2 attempt 1: load
+mamba3-mamba2-2.7b-cache-fused-t8-r0 attempt 1: load
+mamba3-mamba2-2.7b-cache-m3_siso-t8-r0 attempt 1: load
+mamba3-mamba2-2.7b-cache-m3_mimo-t8-r0 attempt 1: load
+mamba3-mamba2-2.7b-cache-fused-t8-r1 attempt 1: load
+mamba3-mamba2-2.7b-cache-m3_siso-t8-r1 attempt 1: load
+mamba3-mamba2-2.7b-cache-m3_mimo-t8-r1 attempt 1: load
+canary after-mamba3-mamba2-2.7b-cache-m3_mimo-t8-r1: 17.29606 us/step load
+mamba3-mamba2-2.7b-cache-fused-t8-r2 attempt 1: load
+mamba3-mamba2-2.7b-cache-m3_siso-t8-r2 attempt 1: load
+mamba3-mamba2-2.7b-cache-m3_mimo-t8-r2 attempt 1: load
+mamba3-mamba2-2.7b-dram-fused-t1-r0 attempt 1: load
+mamba3-mamba2-2.7b-dram-m3_siso-t1-r0 attempt 1: load
+mamba3-mamba2-2.7b-dram-m3_mimo-t1-r0 attempt 1: load
+mamba3-mamba2-2.7b-dram-fused-t1-r1 attempt 1: load
+mamba3-mamba2-2.7b-dram-m3_siso-t1-r1 attempt 1: load
+mamba3-mamba2-2.7b-dram-m3_mimo-t1-r1 attempt 1: load
+mamba3-mamba2-2.7b-dram-fused-t1-r2 attempt 1: load
+mamba3-mamba2-2.7b-dram-m3_siso-t1-r2 attempt 1: load
+mamba3-mamba2-2.7b-dram-m3_mimo-t1-r2 attempt 1: load
+mamba3-mamba2-2.7b-dram-fused-t2-r0 attempt 1: load
+mamba3-mamba2-2.7b-dram-m3_siso-t2-r0 attempt 1: load
+mamba3-mamba2-2.7b-dram-m3_mimo-t2-r0 attempt 1: load
+mamba3-mamba2-2.7b-dram-fused-t2-r1 attempt 1: load
+mamba3-mamba2-2.7b-dram-m3_siso-t2-r1 attempt 1: load
+mamba3-mamba2-2.7b-dram-m3_mimo-t2-r1 attempt 1: load
+mamba3-mamba2-2.7b-dram-fused-t2-r2 attempt 1: load
+mamba3-mamba2-2.7b-dram-m3_siso-t2-r2 attempt 1: load
+canary after-mamba3-mamba2-2.7b-dram-m3_siso-t2-r2: 17.672343 us/step load
+mamba3-mamba2-2.7b-dram-m3_mimo-t2-r2 attempt 1: load
+mamba3-mamba2-2.7b-dram-fused-t4-r0 attempt 1: load
+mamba3-mamba2-2.7b-dram-m3_siso-t4-r0 attempt 1: load
+mamba3-mamba2-2.7b-dram-m3_mimo-t4-r0 attempt 1: load
+mamba3-mamba2-2.7b-dram-fused-t4-r1 attempt 1: load
+mamba3-mamba2-2.7b-dram-m3_siso-t4-r1 attempt 1: load
+mamba3-mamba2-2.7b-dram-m3_mimo-t4-r1 attempt 1: load
+mamba3-mamba2-2.7b-dram-fused-t4-r2 attempt 1: load
+mamba3-mamba2-2.7b-dram-m3_siso-t4-r2 attempt 1: load
+mamba3-mamba2-2.7b-dram-m3_mimo-t4-r2 attempt 1: load
+mamba3-mamba2-2.7b-dram-fused-t8-r0 attempt 1: load
+mamba3-mamba2-2.7b-dram-m3_siso-t8-r0 attempt 1: load
+mamba3-mamba2-2.7b-dram-m3_mimo-t8-r0 attempt 1: load|swap
+mamba3-mamba2-2.7b-dram-m3_mimo-t8-r0 attempt 2: load
+mamba3-mamba2-2.7b-dram-fused-t8-r1 attempt 1: load
+mamba3-mamba2-2.7b-dram-m3_siso-t8-r1 attempt 1: load
+mamba3-mamba2-2.7b-dram-m3_mimo-t8-r1 attempt 1: load
+mamba3-mamba2-2.7b-dram-fused-t8-r2 attempt 1: load
+mamba3-mamba2-2.7b-dram-m3_siso-t8-r2 attempt 1: load
+mamba3-mamba2-2.7b-dram-m3_mimo-t8-r2 attempt 1: load
+canary after-mamba3-mamba2-2.7b-dram-m3_mimo-t8-r2: 18.023075 us/step load
+canary mamba3-end: 19.72445 us/step load
+done mamba3
+start spread-mamba3: {'time': 1795434071.22398, 'charger': '1', 'epp': 'performance', 'governor': 'performance', 'temp_c': 71.0, 'load1': 8.29, 'mem_avail_gib': 11.070610046386719, 'swap_used_gib': 0.000762939453125, 'pswpin': 416, 'pswpout': 605, 'throttle': 0}
+round 1: 0 cells over cv 0.05, 0 runs
+done spread-mamba3
+mamba3: 72 rows
+stream: 20 rows
+kernel: 300 rows
+speedup: 800 rows
+model: 28 rows
+model_prediction: 14 rows
+context: 4 rows
+subnormal: 12 rows
+reference: 4 rows
+op_test: 4 rows
+buffers: 7 rows
+weights: 2 rows
+repeats: 4 rows
+profiler: 12 rows
+llama_perf: 4 rows
+samples: 6 rows
+canary: 179 rows
+heat: 3 rows
+traffic: 7 rows
+profile: 96 rows
+decode: 2 rows
+experiment: 8 rows
+counters: 14 rows
+checksums: 60 rows
+health: 10 rows
+             file  attempts  healthy  flag_load  flag_temp  flag_swap  flag_throttle  flag_hot  max_rss_gib  max_temp_c
+         roof.csv       195      195        195          3          0              0         0       1.0036        78.0
+       stream.csv        20       16         20          2          4              1         0       1.1193        82.0
+       kernel.csv       979      976        979        224          3            384         0       0.4781        87.0
+ kernel-rerun.csv       537      537        537          6          0             21         0       0.1492        84.0
+      kernel2.csv       900      900        900        111          0            255         0       0.4781        86.0
+kernel2-rerun.csv       636      636        636         32          0             41         0       0.4782        86.0
+        model.csv        29       28         29          6          1             29         0       1.7182        88.0
+    reference.csv        12       12         12          2          0             12         0       1.3186        87.0
+   perplexity.csv         4        4          4          2          0              4         0       1.6860        87.0
+       canary.csv       179      179        179         26          0              0         0       0.0218        65.0
+done: Mon Nov 23 05:11:20 PM IST 2026
+power profile back to balanced: Mon Nov 23 05:11:21 PM IST 2026

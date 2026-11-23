@@ -1,0 +1,4 @@
+<project>/build/ssm-bench --kind m3avx2 --d_state 128 --head_dim 64 --n_head 64 --n_group 1 --n_layer 48 --threads 1 --steps 1000 --warmup 100 --seed 20261114 --rank 1
+
+=== stdout ===
+{"kind": "m3avx2", "d_state": 128, "head_dim": 64, "n_head": 64, "n_group": 1, "n_layer": 48, "threads": 1, "steps": 1000, "warmup": 100, "ftz": 0, "scale": 1, "seconds": 17.630313771, "us_per_step": 17630.313771, "us_per_layer": 367.298204, "check": 15.6785891, "rank": 1}
