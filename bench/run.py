@@ -27,6 +27,7 @@ ranks = {"m3_siso": 1, "m3_mimo": 4}
 meta_fields = ["wall_s", "rss_gib", "exit", "charger", "epp", "governor", "load1", "mem_avail_gib", "temp_start_c",
                "temp_max_c", "freq_mean_ghz", "freq_min_ghz", "swap_in", "swap_out", "throttle", "flags", "config", "time"]
 count = 0
+canary_file = "canary.csv"  # the bonus stages write their canaries to bonus-canary.csv
 deadline = None
 
 
@@ -209,7 +210,7 @@ def canary(tag):
     out, meta = execute(cmd, 4, logs / f"canary-{tag}.log")
     row = dict(tag=tag, rep=0, attempt=1, **meta)
     row.update(parse_bench(out) if meta["exit"] == 0 else {})
-    append(raw / "canary.csv", canary_fields, row)
+    append(raw / canary_file, canary_fields, row)
     print(f"canary {tag}: {row.get('us_per_step')} us/step {meta['flags'] or 'ok'}", flush=True)
 
 
@@ -338,8 +339,8 @@ def run_roof(name="roof", threads_list=None):
 
 def run_stream(name="stream", threads_list=None):
     fields = ["threads", "rep", "attempt", "array_size"]
-    for name in ("copy", "scale", "add", "triad"):
-        fields += [f"{name}_best_mbs", f"{name}_avg_s", f"{name}_min_s", f"{name}_max_s"]
+    for k in ("copy", "scale", "add", "triad"):
+        fields += [f"{k}_best_mbs", f"{k}_avg_s", f"{k}_min_s", f"{k}_max_s"]
     fields += meta_fields
     for threads in threads_list or sweep["kernel"]["threads"]:
         for rep in range(policy["repeats"]):
@@ -428,7 +429,7 @@ def run_ppl():
 
 
 def main():
-    global deadline
+    global deadline, canary_file
     ap = argparse.ArgumentParser()
     ap.add_argument("stages", nargs="+", choices=["roof", "stream", "kernel", "spread", "kernel2", "spread2", "canary", "model",
                                                   "reference", "ppl", "bonus-roof", "bonus-stream", "mamba3",
@@ -449,6 +450,7 @@ def main():
     try:
         for stage in args.stages:
             print(f"start {stage}: {health.snapshot()}", flush=True)
+            canary_file = "bonus-canary.csv" if stage in ("bonus-roof", "bonus-stream", "mamba3", "spread-mamba3") else "canary.csv"
             if stage == "roof":
                 run_roof()
             elif stage == "stream":
