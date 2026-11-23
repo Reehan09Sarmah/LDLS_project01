@@ -1,0 +1,4 @@
+<project>/build/roof --test fma --threads 4 --iters 200000000
+
+=== stdout ===
+{"test": "fma", "threads": 4, "iters": 200000000, "seconds": 0.235450, "gflops": 543.6395, "sink": 40.0002}

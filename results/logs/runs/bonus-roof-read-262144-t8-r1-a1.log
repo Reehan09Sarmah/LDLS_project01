@@ -1,0 +1,4 @@
+<project>/build/roof --test read --bytes 262144 --threads 8 --total 2000000000
+
+=== stdout ===
+{"test": "read", "threads": 8, "bytes_per_thread": 262144, "passes": 7630, "seconds": 0.015683, "gbs": 1020.3069, "sink": 4.00189e+09}
