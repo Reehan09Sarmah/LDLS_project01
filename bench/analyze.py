@@ -1071,6 +1071,20 @@ def mamba3_table():
     return save(t, "mamba3.csv")
 
 
+def m3ggml_table():
+    """Bonus stretch goal: the Mamba-3 step called directly against the same step as a ggml custom operator."""
+    runs = kernel_runs("m3ggml")
+    if runs is None:
+        return None
+    t = cell_table(reported(runs))
+    t["rank"] = t["variant"].map(lambda v: 4 if "mimo" in v else 1)
+    t["path"] = t["variant"].map(lambda v: "ggml" if v.endswith("_ggml") else "direct")
+    keys = ["residency", "threads", "rank"]
+    direct = t[t["path"] == "direct"].set_index(keys)["mean"]
+    t["over_direct"] = t["mean"].values / direct.reindex(pd.MultiIndex.from_frame(t[keys])).values
+    return save(t, "m3ggml.csv")
+
+
 def fig_mamba3(t, read, fma):
     if t is None:
         return
@@ -1152,6 +1166,8 @@ def main():
     m3 = mamba3_table()
     fig_mamba3(m3, bonus_read, bonus_fma)
     print(f"mamba3: {0 if m3 is None else len(m3)} rows")
+    g3 = m3ggml_table()
+    print(f"m3ggml: {0 if g3 is None else len(g3)} rows")
     for name, df in (("stream", stream), ("kernel", kernel), ("speedup", full), ("model", model), ("model_prediction", mpred),
                      ("context", context), ("subnormal", subnormal), ("reference", reference), ("op_test", ops_test),
                      ("buffers", buffers), ("weights", weights), ("repeats", repeats), ("profiler", profiler),
