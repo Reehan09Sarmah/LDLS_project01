@@ -1,0 +1,4 @@
+<project>/build/ssm-bench --kind m3ggml --d_state 128 --head_dim 64 --n_head 64 --n_group 1 --n_layer 48 --threads 4 --steps 1000 --warmup 100 --seed 20261113 --rank 4
+
+=== stdout ===
+{"kind": "m3ggml", "d_state": 128, "head_dim": 64, "n_head": 64, "n_group": 1, "n_layer": 48, "threads": 4, "steps": 1000, "warmup": 100, "ftz": 0, "scale": 1, "seconds": 11.689718596, "us_per_step": 11689.718596, "us_per_layer": 243.535804, "check": 28.167902, "rank": 4}

@@ -1,0 +1,54 @@
+start m3ggml: {'time': 1795436454.463914, 'charger': '1', 'epp': 'performance', 'governor': 'performance', 'temp_c': 58.0, 'load1': 0.84, 'mem_avail_gib': 11.001697540283203, 'swap_used_gib': 0.0007476806640625, 'pswpin': 419, 'pswpout': 605, 'throttle': 0}
+canary m3ggml-start: 18.339709 us/step load
+m3ggml-mamba2-1.3b-cache-m3_siso-t1-r0 attempt 1: load
+m3ggml-mamba2-1.3b-cache-m3_siso_ggml-t1-r0 attempt 1: load
+m3ggml-mamba2-1.3b-cache-m3_mimo-t1-r0 attempt 1: load
+m3ggml-mamba2-1.3b-cache-m3_mimo_ggml-t1-r0 attempt 1: load
+m3ggml-mamba2-1.3b-cache-m3_siso-t1-r1 attempt 1: load
+m3ggml-mamba2-1.3b-cache-m3_siso_ggml-t1-r1 attempt 1: load
+m3ggml-mamba2-1.3b-cache-m3_mimo-t1-r1 attempt 1: load
+m3ggml-mamba2-1.3b-cache-m3_mimo_ggml-t1-r1 attempt 1: load
+m3ggml-mamba2-1.3b-cache-m3_siso-t1-r2 attempt 1: load
+m3ggml-mamba2-1.3b-cache-m3_siso_ggml-t1-r2 attempt 1: load
+m3ggml-mamba2-1.3b-cache-m3_mimo-t1-r2 attempt 1: load
+m3ggml-mamba2-1.3b-cache-m3_mimo_ggml-t1-r2 attempt 1: load
+m3ggml-mamba2-1.3b-cache-m3_siso-t4-r0 attempt 1: load
+m3ggml-mamba2-1.3b-cache-m3_siso_ggml-t4-r0 attempt 1: load
+m3ggml-mamba2-1.3b-cache-m3_mimo-t4-r0 attempt 1: load
+m3ggml-mamba2-1.3b-cache-m3_mimo_ggml-t4-r0 attempt 1: load
+m3ggml-mamba2-1.3b-cache-m3_siso-t4-r1 attempt 1: load
+m3ggml-mamba2-1.3b-cache-m3_siso_ggml-t4-r1 attempt 1: load
+m3ggml-mamba2-1.3b-cache-m3_mimo-t4-r1 attempt 1: load
+m3ggml-mamba2-1.3b-cache-m3_mimo_ggml-t4-r1 attempt 1: load
+canary after-m3ggml-mamba2-1.3b-cache-m3_mimo_ggml-t4-r1: 17.091565 us/step load
+m3ggml-mamba2-1.3b-cache-m3_siso-t4-r2 attempt 1: load
+m3ggml-mamba2-1.3b-cache-m3_siso_ggml-t4-r2 attempt 1: load
+m3ggml-mamba2-1.3b-cache-m3_mimo-t4-r2 attempt 1: load
+m3ggml-mamba2-1.3b-cache-m3_mimo_ggml-t4-r2 attempt 1: load
+m3ggml-mamba2-1.3b-dram-m3_siso-t1-r0 attempt 1: load
+m3ggml-mamba2-1.3b-dram-m3_siso_ggml-t1-r0 attempt 1: load
+m3ggml-mamba2-1.3b-dram-m3_mimo-t1-r0 attempt 1: load
+m3ggml-mamba2-1.3b-dram-m3_mimo_ggml-t1-r0 attempt 1: load
+m3ggml-mamba2-1.3b-dram-m3_siso-t1-r1 attempt 1: load
+m3ggml-mamba2-1.3b-dram-m3_siso_ggml-t1-r1 attempt 1: load
+m3ggml-mamba2-1.3b-dram-m3_mimo-t1-r1 attempt 1: load
+m3ggml-mamba2-1.3b-dram-m3_mimo_ggml-t1-r1 attempt 1: load
+m3ggml-mamba2-1.3b-dram-m3_siso-t1-r2 attempt 1: load
+m3ggml-mamba2-1.3b-dram-m3_siso_ggml-t1-r2 attempt 1: load
+m3ggml-mamba2-1.3b-dram-m3_mimo-t1-r2 attempt 1: load
+m3ggml-mamba2-1.3b-dram-m3_mimo_ggml-t1-r2 attempt 1: load
+m3ggml-mamba2-1.3b-dram-m3_siso-t4-r0 attempt 1: load
+m3ggml-mamba2-1.3b-dram-m3_siso_ggml-t4-r0 attempt 1: load
+m3ggml-mamba2-1.3b-dram-m3_mimo-t4-r0 attempt 1: load
+m3ggml-mamba2-1.3b-dram-m3_mimo_ggml-t4-r0 attempt 1: load
+canary after-m3ggml-mamba2-1.3b-dram-m3_mimo_ggml-t4-r0: 18.944584 us/step load
+m3ggml-mamba2-1.3b-dram-m3_siso-t4-r1 attempt 1: load
+m3ggml-mamba2-1.3b-dram-m3_siso_ggml-t4-r1 attempt 1: load
+m3ggml-mamba2-1.3b-dram-m3_mimo-t4-r1 attempt 1: load
+m3ggml-mamba2-1.3b-dram-m3_mimo_ggml-t4-r1 attempt 1: load
+m3ggml-mamba2-1.3b-dram-m3_siso-t4-r2 attempt 1: load
+m3ggml-mamba2-1.3b-dram-m3_siso_ggml-t4-r2 attempt 1: load
+m3ggml-mamba2-1.3b-dram-m3_mimo-t4-r2 attempt 1: load
+m3ggml-mamba2-1.3b-dram-m3_mimo_ggml-t4-r2 attempt 1: load
+canary m3ggml-end: 17.74002 us/step load
+done m3ggml
