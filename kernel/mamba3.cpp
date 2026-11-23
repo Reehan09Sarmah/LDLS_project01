@@ -249,13 +249,18 @@ void apply_ftz()
 
 }  // namespace
 
+extern "C" int m3_valid(int n_head, int d_state, int n_angle, int n_group, int rank)
+{
+    return rank >= 1 && rank <= 8 && n_group >= 1 && n_head % n_group == 0 && 2 * n_angle <= d_state;
+}
+
 extern "C" int m3_layers(int kind, int n_layer, float ** ssm, double ** ang, float ** kst, float ** vst, float * y,
                          const float * q, const float * k, const float * qb, const float * kb, const float * x,
                          const float * adt, const float * dt, const float * trap, const float * angles,
                          const float * d, const float * mv, const float * mo, int n_head, int head_dim, int d_state,
                          int n_angle, int n_group, int rank, int threads)
 {
-    if (rank < 1 || rank > 8 || n_group < 1 || n_head % n_group != 0 || 2 * n_angle > d_state) {
+    if (!m3_valid(n_head, d_state, n_angle, n_group, rank)) {
         return 1;
     }
     #pragma omp parallel num_threads(threads)
@@ -275,4 +280,19 @@ extern "C" int m3_layers(int kind, int n_layer, float ** ssm, double ** ang, flo
         }
     }
     return 0;
+}
+
+// One layer, heads [h0, h1), no threading of its own: for callers that split the heads themselves (the ggml operator).
+extern "C" void m3_range(int kind, float * ssm, double * ang, float * kst, float * vst, float * y, const float * q,
+                         const float * k, const float * qb, const float * kb, const float * x, const float * adt,
+                         const float * dt, const float * trap, const float * angles, const float * d, const float * mv,
+                         const float * mo, int n_head, int head_dim, int d_state, int n_angle, int n_group, int rank,
+                         int h0, int h1)
+{
+    std::vector<float> buf((size_t) 2 * rank * d_state + 2 * rank * head_dim + 2 * n_angle);
+    const m3_job w = {ssm, ang, kst, vst, y, q, k, qb, kb, x, adt, dt, trap, angles, d, mv, mo,
+                      n_head, head_dim, d_state, n_angle, n_group, rank};
+    for (int h = h0; h < h1; h++) {
+        head(kind, w, h, buf);
+    }
 }
