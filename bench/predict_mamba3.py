@@ -5,6 +5,7 @@ roofline time per step from the bandwidths and FMA peak we already measured. Wri
 The counts follow mamba3_siso_step_ref and mamba3_MIMO_step_ref (state-spaces/mamba e9594ce1, tests/ops/triton/
 test_mamba3_siso.py:34 and tests/ops/tilelang/test_mamba3_mimo.py:326) with D, without the Z gate, all in fp32.
 """
+import argparse
 import csv
 import hashlib
 import json
@@ -64,10 +65,10 @@ def bandwidth(read, threads, bytes_per_thread):
     return float(r["mean"])
 
 
-def rows():
-    read = table("roof_read.csv", ["threads", "bytes_per_thread"])
-    fma = {int(t): float(r["mean"]) for (t,), r in table("roof_fma.csv", ["threads"]).items()}
-    triad = {int(t): float(r["gbs_mean"]) for (k, t), r in table("stream.csv", ["kernel", "threads"]).items() if k == "triad"}
+def rows(prefix=""):
+    read = table(f"{prefix}roof_read.csv", ["threads", "bytes_per_thread"])
+    fma = {int(t): float(r["mean"]) for (t,), r in table(f"{prefix}roof_fma.csv", ["threads"]).items()}
+    triad = {int(t): float(r["gbs_mean"]) for (k, t), r in table(f"{prefix}stream.csv", ["kernel", "threads"]).items() if k == "triad"}
     work_rows, time_rows = [], []
     for s in sweep["kernel"]["shapes"]:
         state_bytes = s["n_head"] * s["head_dim"] * s["d_state"] * 4
@@ -119,9 +120,15 @@ def write(name, data):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--prefix", default="", help="summary prefix of the machine's roofs, e.g. bonus_ for the Ryzen 4800H")
+    a = ap.parse_args()
     check()
-    work_rows, time_rows = rows()
-    paths = [write("mamba3_work.csv", work_rows), write("mamba3_time.csv", time_rows)]
+    work_rows, time_rows = rows(a.prefix)
+    if a.prefix:  # the work counts do not depend on the machine; only the predicted times do
+        paths = [write(f"mamba3_time-{a.prefix.strip('_')}.csv", time_rows)]
+    else:
+        paths = [write("mamba3_work.csv", work_rows), write("mamba3_time.csv", time_rows)]
     for p in paths:
         print(hashlib.sha256(p.read_bytes()).hexdigest(), p.relative_to(root))
     print(time.strftime("%Y-%m-%dT%H:%M:%S%z"))

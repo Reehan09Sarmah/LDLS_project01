@@ -110,8 +110,8 @@ def operator(symbol, op):
     return op
 
 
-def stream_table():
-    df = load("stream.csv")
+def stream_table(name="stream", prefix=""):
+    df = load(f"{name}.csv")
     if df is None:
         return None
     df = df[df["healthy"]]
@@ -129,18 +129,18 @@ def stream_table():
     out["moved_bytes"] = out["kernel"].map(lambda k: moved[k][1])
     out["moved_gbs_mean"] = out["gbs_mean"] * out["moved_bytes"] / out["counted_bytes"]
     return save(out[["kernel", "threads", "gbs_mean", "gbs_std", "gbs_min", "gbs_max", "n", "cv", "counted_bytes", "moved_bytes",
-                     "moved_gbs_mean"]], "stream.csv")
+                     "moved_gbs_mean"]], f"{prefix}stream.csv")
 
 
-def roof_table():
-    df = load("roof.csv")
+def roof_table(name="roof", prefix=""):
+    df = load(f"{name}.csv")
     if df is None:
         return None, None
     df = df[df["healthy"]]
     read = spread(df[df["test"] == "read"], ["threads", "bytes_per_thread"], "gbs")
     fma = spread(df[df["test"] == "fma"], ["threads"], "gflops")
-    save(read, "roof_read.csv")
-    save(fma, "roof_fma.csv")
+    save(read, f"{prefix}roof_read.csv")
+    save(fma, f"{prefix}roof_fma.csv")
     return read, fma
 
 
@@ -1044,6 +1044,74 @@ def health_table():
     return save(pd.DataFrame(rows), "health.csv")
 
 
+bonus_variants = ["fused", "m3_siso", "m3_mimo"]
+bonus_names = {"fused": "Mamba-2 step (ours, fused)", "m3_siso": "Mamba-3 SISO", "m3_mimo": "Mamba-3 MIMO, rank 4"}
+
+
+def mamba3_table():
+    """Bonus: the Mamba-3 decode step against our Mamba-2 step at the same state size (results/raw/mamba3.csv)."""
+    runs = kernel_runs("mamba3")
+    if runs is None:
+        return None
+    t = cell_table(reported(runs))
+    work = pd.read_csv(root / "results/predictions/mamba3_work.csv")
+    t = t.merge(work[["shape", "variant", "bytes_per_layer_step", "flops_per_layer_step"]], on=["shape", "variant"], how="left")
+    t["gflops"] = t["flops_per_layer_step"] / (t["mean"] * 1e-6) / 1e9
+    t["implied_gbs"] = t["bytes_per_layer_step"] / (t["mean"] * 1e-6) / 1e9
+    t["intensity_flop_per_byte"] = t["flops_per_layer_step"] / t["bytes_per_layer_step"]
+    path = root / "results/predictions/mamba3_time-bonus.csv"
+    if path.exists():
+        pred = pd.read_csv(path)[["shape", "variant", "residency", "threads", "predicted_us", "bound"]]
+        t = t.merge(pred, on=["shape", "variant", "residency", "threads"], how="left")
+        t["measured_over_predicted"] = t["mean"] / t["predicted_us"]
+    keys = ["shape", "residency", "threads"]
+    for base in ("m3_siso", "fused"):
+        ref = t[t["variant"] == base].set_index(keys)["mean"]
+        t[f"over_{base}"] = t["mean"].values / ref.reindex(pd.MultiIndex.from_frame(t[keys])).values
+    return save(t, "mamba3.csv")
+
+
+def fig_mamba3(t, read, fma):
+    if t is None:
+        return
+    fig, axes = plt.subplots(1, 3, figsize=(14, 3.5), squeeze=False)
+    sub = t[t["shape"] == "mamba2-1.3b"]
+    for ax, residency in zip(axes[0][:2], ["cache", "dram"]):
+        for i, v in enumerate(bonus_variants):
+            g = sub[(sub["residency"] == residency) & (sub["variant"] == v)].sort_values("threads")
+            ax.errorbar(g["threads"], g["mean"], yerr=g["std"], color=palette[i], marker=markers[i], label=bonus_names[v],
+                        capsize=2)
+        ax.set_xscale("log", base=2)
+        ax.set_xticks(sorted(set(sub["threads"])))
+        ax.set_xticklabels([str(v) for v in sorted(set(sub["threads"]))])
+        ax.set_xlabel("Threads (one per physical core)")
+        ax.set_ylabel("Time per layer step (µs)")
+        where = "One layer's state (cache)" if residency == "cache" else "All layers' states cycled (DRAM)"
+        ax.set_title(f"{where}, 1.3b shape", loc="left", fontsize=9)
+    axes[0][0].legend(fontsize=7)
+    ax = axes[0][2]
+    if read is not None and fma is not None:
+        peak = float(fma[fma["threads"] == 4]["mean"].iloc[0])
+        x = np.logspace(-1, 2, 200)
+        state = float(sub["n_head"].iloc[0] * sub["head_dim"].iloc[0] * sub["d_state"].iloc[0] * 4)
+        for bw, label, style in ((bandwidth(read, 4, state / 4), "read roof, one layer state", "--"),
+                                 (bandwidth(read, 4, 134217728), "read roof, DRAM", "-")):
+            ax.plot(x, np.minimum(peak, bw * x), style, color=ink2, linewidth=1, label=f"{label}: {bw:.0f} GB/s")
+        ax.axhline(peak, color=ink2, linewidth=0.6, linestyle=":", label=f"AVX2 FMA peak: {peak:.0f} GFLOP/s")
+        for i, v in enumerate(bonus_variants):
+            for residency, face in (("cache", palette[i]), ("dram", "none")):
+                g = sub[(sub["variant"] == v) & (sub["residency"] == residency) & (sub["threads"] == 4)]
+                ax.scatter(g["intensity_flop_per_byte"], g["gflops"], s=36, marker=markers[i], facecolors=face,
+                           edgecolors=palette[i], zorder=3)
+        ax.set_xscale("log")
+        ax.set_yscale("log")
+        ax.set_xlabel("Arithmetic intensity (FLOP/byte)")
+        ax.set_ylabel("GFLOP/s")
+        ax.set_title("Roofline, 4 threads (filled: cache, open: DRAM)", loc="left", fontsize=9)
+        ax.legend(fontsize=6.5, loc="lower right")
+    figure(fig, "mamba3")
+
+
 def main():
     stream = stream_table()
     read, fma = roof_table()
@@ -1079,6 +1147,11 @@ def main():
     fig_pred_vs_meas(kernel, mpred)
     fig_roofline(read, fma, kernel, traffic, model, stream, weights)
     fig_ops(profile)
+    stream_table("bonus-stream", "bonus_")  # bonus: roofs of the Ryzen 4800H and the Mamba-3 step
+    bonus_read, bonus_fma = roof_table("bonus-roof", "bonus_")
+    m3 = mamba3_table()
+    fig_mamba3(m3, bonus_read, bonus_fma)
+    print(f"mamba3: {0 if m3 is None else len(m3)} rows")
     for name, df in (("stream", stream), ("kernel", kernel), ("speedup", full), ("model", model), ("model_prediction", mpred),
                      ("context", context), ("subnormal", subnormal), ("reference", reference), ("op_test", ops_test),
                      ("buffers", buffers), ("weights", weights), ("repeats", repeats), ("profiler", profiler),
