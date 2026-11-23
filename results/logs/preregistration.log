@@ -84,3 +84,7 @@ note 2026-11-23T16:41:07+05:30: the entry above has no hashes. scripts/bonus_nig
 bonus prediction recomputed with the roofs of this machine (AMD Ryzen 7 4800H, results/summary/bonus_*), written by scripts/bonus_night.sh after bonus-roof and bonus-stream and before any Mamba-3 timing (no results/raw/mamba3.csv). The work counts (mamba3_work.csv) are unchanged; only the predicted times use the new roofs. The angle state is kept in float64 in the kernel (16 bytes per angle read and written instead of the 8 counted), which adds 256 bytes per head per step, under 0.4% of the 1.3b layer step.
 092822b7aadc3ea920d605a91a76def1d5957b73630dce10d49f9416263915ac results/predictions/mamba3_time-bonus.csv
 2026-11-23T16:41:31+0530
+2026-11-23T17:49:48+05:30
+change for the bonus stretch goal, before any timing of the ggml operator (no results/raw/m3ggml.csv): added the 'bonus_ggml' block to config/sweep.json (1.3b shape; threads 1 and 4; cache and DRAM; the Mamba-3 SISO and MIMO steps called directly and as a ggml custom operator; 3 repeats under the existing policy). The operator (kernel/m3ggml.cpp) is bit-identical to the direct kernel at every step of 1,000 (bench/check_m3ggml.py, 10 of 10 cases). Expected: the same time within noise, plus ggml's graph and thread start-up per step, which matters most with one layer's state in cache. config/check.json is unchanged.
+984a8ad6d2cc2a319c2c71fa1f282920db8f00e5044a4f3ba441d6c51cda912d  config/check.json
+f97e3dddd8b7b81827c2088214dd14f2889478f91ffc7e6bd882200f43738b48  config/sweep.json

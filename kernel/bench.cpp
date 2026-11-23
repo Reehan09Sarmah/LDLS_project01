@@ -116,7 +116,7 @@ int main(int argc, char ** argv)
         seconds = std::chrono::duration<double>(now() - t0).count();
         gscan_get(g, n_layer - 1, y.data(), nullptr);
         gscan_free(g);
-    } else if (kind == "m3scalar" || kind == "m3avx2") {
+    } else if (kind == "m3scalar" || kind == "m3avx2" || kind == "m3ggml") {
         // Mamba-3: per layer an ssm state (the same size as Mamba-2's) plus small angle, k and v states
         const int n_angle = d_state / 4;
         auto fill = [&](size_t n, float lo, float hi) {
@@ -151,7 +151,24 @@ int main(int argc, char ** argv)
             pv.push_back(vst[l].data());
         }
         const int k3 = kind == "m3scalar" ? M3_SCALAR : M3_AVX2;
+        void * g = nullptr;  // m3ggml: the same AVX2 step as a ggml custom operator, one graph node per layer
+        if (kind == "m3ggml") {
+            g = m3g_new(M3_AVX2, n_head, head_dim, d_state, n_angle, n_group, rank, n_layer, threads, qb.data(), kb.data(),
+                        d.data(), mv.data(), mo.data());
+            if (!g) {
+                fprintf(stderr, "invalid Mamba-3 sizes\n");
+                return 1;
+            }
+            for (int l = 0; l < n_layer; l++) {
+                m3g_set_state(g, l, ptrs[l], pa[l], pk[l], pv[l]);
+            }
+            m3g_set_inputs(g, q.data(), k.data(), x.data(), adt.data(), m3dt.data(), trap.data(), angles.data());
+        }
         auto step = [&] {
+            if (g) {
+                m3g_run(g);
+                return 0;
+            }
             return m3_layers(k3, n_layer, ptrs.data(), pa.data(), pk.data(), pv.data(), y.data(), q.data(), k.data(),
                              qb.data(), kb.data(), x.data(), adt.data(), m3dt.data(), trap.data(), angles.data(),
                              d.data(), mv.data(), mo.data(), n_head, head_dim, d_state, n_angle, n_group, rank, threads);
@@ -168,6 +185,10 @@ int main(int argc, char ** argv)
             step();
         }
         seconds = std::chrono::duration<double>(now() - t0).count();
+        if (g) {
+            m3g_get(g, n_layer - 1, y.data(), nullptr, nullptr, nullptr, nullptr);
+            m3g_free(g);
+        }
     } else {
         int k = -1;
         if (kind == "scalar") {

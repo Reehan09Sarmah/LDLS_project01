@@ -22,8 +22,8 @@ bench = root / "build/ssm-bench"
 stream = root / "third_party/stream/stream"
 rerun_flags = {"charger", "epp", "swap", "hot", "exit", "parse"}
 kinds = {"ggml": "ggml", "ggml_plus_copy": "ggml_copy", "scalar": "scalar", "avx2": "avx2", "pair": "pair", "fused": "fused",
-         "m3_siso": "m3avx2", "m3_mimo": "m3avx2"}
-ranks = {"m3_siso": 1, "m3_mimo": 4}
+         "m3_siso": "m3avx2", "m3_mimo": "m3avx2", "m3_siso_ggml": "m3ggml", "m3_mimo_ggml": "m3ggml"}
+ranks = {"m3_siso": 1, "m3_mimo": 4, "m3_siso_ggml": 1, "m3_mimo_ggml": 4}
 meta_fields = ["wall_s", "rss_gib", "exit", "charger", "epp", "governor", "load1", "mem_avail_gib", "temp_start_c",
                "temp_max_c", "freq_mean_ghz", "freq_min_ghz", "swap_in", "swap_out", "throttle", "flags", "config", "time"]
 count = 0
@@ -433,7 +433,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("stages", nargs="+", choices=["roof", "stream", "kernel", "spread", "kernel2", "spread2", "canary", "model",
                                                   "reference", "ppl", "bonus-roof", "bonus-stream", "mamba3",
-                                                  "spread-mamba3"])
+                                                  "spread-mamba3", "m3ggml"])
     ap.add_argument("--only", nargs="*", default=[])
     ap.add_argument("--extra", action="store_true")
     ap.add_argument("--dry", action="store_true")
@@ -450,7 +450,7 @@ def main():
     try:
         for stage in args.stages:
             print(f"start {stage}: {health.snapshot()}", flush=True)
-            canary_file = "bonus-canary.csv" if stage in ("bonus-roof", "bonus-stream", "mamba3", "spread-mamba3") else "canary.csv"
+            canary_file = "bonus-canary.csv" if stage in ("bonus-roof", "bonus-stream", "mamba3", "spread-mamba3", "m3ggml") else "canary.csv"
             if stage == "roof":
                 run_roof()
             elif stage == "stream":
@@ -471,6 +471,8 @@ def main():
                 run_kernel(set(args.only), "mamba3", "bonus")
             elif stage == "spread-mamba3":
                 run_spread(args.dry, "mamba3", "bonus")
+            elif stage == "m3ggml":
+                run_kernel(set(args.only), "m3ggml", "bonus_ggml")
             elif stage == "model":
                 run_model(args.extra)
             elif stage == "reference":

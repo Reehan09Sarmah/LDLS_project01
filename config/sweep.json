@@ -29,6 +29,17 @@
     "warmup_steps": 100,
     "steps": 1000
   },
+  "bonus_ggml": {
+    "written": "2026-11-23, before any timing of the ggml operator; the Mamba-3 step called directly against the same step as a ggml custom operator (kernel/m3ggml.cpp), on the AMD Ryzen 7 4800H",
+    "shapes": [
+      {"name": "mamba2-1.3b", "d_state": 128, "head_dim": 64, "n_head": 64, "n_group": 1, "n_layer": 48}
+    ],
+    "threads": [1, 4],
+    "residency": {"cache": "one layer state reused every step", "dram": "n_layer layer states cycled, as in the real model"},
+    "variants": ["m3_siso", "m3_siso_ggml", "m3_mimo", "m3_mimo_ggml"],
+    "warmup_steps": 100,
+    "steps": 1000
+  },
   "roof": {
     "read_bytes_per_thread": [16384, 32768, 65536, 131072, 262144, 524288, 1048576, 2097152, 4194304, 8388608, 33554432, 134217728],
     "read_total_bytes": 2000000000,
