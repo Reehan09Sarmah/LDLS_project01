@@ -26,7 +26,7 @@ struct job {
 
 typedef void (*rows_fn)(const float *, float *, const float *, float, float, const float *, const float *, float *, int, int);
 
-static int ftz = 0;
+int ssm_ftz = 0;  // shared with mamba3.cpp
 
 static inline float softplus(float v)
 {
@@ -224,7 +224,7 @@ static void apply_ftz()
 {
     const unsigned int bits = 0x8040;
     const unsigned int csr = _mm_getcsr();
-    _mm_setcsr(ftz ? (csr | bits) : (csr & ~bits));
+    _mm_setcsr(ssm_ftz ? (csr | bits) : (csr & ~bits));
 }
 
 extern "C" void ssm_step(int kind, float * state, float * out, const float * x, const float * dt, const float * a,
@@ -262,7 +262,7 @@ extern "C" void ssm_layers(int kind, int n_layer, float ** states, float * out, 
 
 extern "C" void ssm_set_ftz(int on)
 {
-    ftz = on;
+    ssm_ftz = on;
 }
 
 extern "C" int ssm_has_avx2(void)
