@@ -1053,7 +1053,13 @@ def mamba3_table():
     runs = kernel_runs("mamba3")
     if runs is None:
         return None
-    t = cell_table(reported(runs))
+    selected = reported(runs)
+    save(selected[~selected["healthy"]], "mamba3_excluded.csv")
+    t = cell_table(selected)
+    counts = selected.groupby(cell_keys)["healthy"].sum().reset_index(name="healthy_n")
+    t = t.merge(counts, on=cell_keys, how="left")
+    t["complete"] = t["healthy"] & (t["healthy_n"] >= 3)
+    t.loc[~t["complete"], ["mean", "std", "min", "max", "cv"]] = np.nan
     work = pd.read_csv(root / "results/predictions/mamba3_work.csv")
     t = t.merge(work[["shape", "variant", "bytes_per_layer_step", "flops_per_layer_step"]], on=["shape", "variant"], how="left")
     t["gflops"] = t["flops_per_layer_step"] / (t["mean"] * 1e-6) / 1e9

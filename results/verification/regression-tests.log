@@ -1,0 +1,2 @@
+PASS nonfinite and finite comparator regression checks
+PASS fresh/resume, overwrite refusal, empty raw results, wrong-machine rejection

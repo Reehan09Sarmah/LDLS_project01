@@ -1,0 +1,228 @@
+Checking siso-mamba2-1.3b (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 214
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+Checking siso-mamba2-130m (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 503
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+Checking siso-mamba2-2.7b (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 477
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+Checking siso-E01-ds100 (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 811
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+Checking siso-E02-hd63 (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 605
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+Checking siso-E03-g2 (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 556
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+Checking siso-E05-dt1 (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 203
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+Checking siso-E05-dt3 (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 19
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+Checking siso-E06-a-50 (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 960
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+Checking siso-E06-a-1e-6 (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: FAIL from step 137
+  implementation m3scalar vs full_f64_diagnostic: FAIL from step 174
+  implementation m3avx2 vs official_mixed_f64_inputs: FAIL from step 137
+  implementation m3avx2 vs full_f64_diagnostic: FAIL from step 174
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 132
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: FAIL from step 846
+Checking siso-E07-subnormal (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 649
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+Checking siso-E09-unaligned (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 649
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+Checking siso-E10-h64-t3 (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 214
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+Checking siso-E10-h2-t4 (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 315
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+Checking siso-E15-zero-init (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 696
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+Checking mimo-mamba2-1.3b (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 206
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+Checking mimo-mamba2-130m (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 284
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+Checking mimo-mamba2-2.7b (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 275
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+Checking mimo-E01-ds100 (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 621
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+Checking mimo-E02-hd63 (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 338
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+Checking mimo-E03-g2 (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 382
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+Checking mimo-E05-dt1 (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 62
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+Checking mimo-E05-dt3 (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 8
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+Checking mimo-E06-a-50 (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 295
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+Checking mimo-E06-a-1e-6 (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: FAIL from step 74
+  implementation m3scalar vs full_f64_diagnostic: FAIL from step 92
+  implementation m3avx2 vs official_mixed_f64_inputs: FAIL from step 74
+  implementation m3avx2 vs full_f64_diagnostic: FAIL from step 92
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 81
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: FAIL from step 504
+Checking mimo-E07-subnormal (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 285
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+Checking mimo-E09-unaligned (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 285
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+Checking mimo-E10-h64-t3 (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 206
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+Checking mimo-E10-h2-t4 (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 541
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+Checking mimo-E15-zero-init (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 615
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+rank 1 m3scalar: E11 ok, E12 ok
+rank 1 m3avx2: E11 ok, E12 ok
+Checking siso-mamba2-1.3b-E17-no-avx2-build (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+rank 4 m3scalar: E11 ok, E12 ok
+rank 4 m3avx2: E11 ok, E12 ok
+Checking mimo-mamba2-1.3b-E17-no-avx2-build (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+implementation: 120/128 passed
+self_check: 8/8 passed
+reference_precision_control: 28/60 passed
+196 rows in 1201 s, written to results/verification/check_mamba3_full.csv

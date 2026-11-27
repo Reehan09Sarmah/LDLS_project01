@@ -1,0 +1,15 @@
+Checking siso-mamba2-1.3b (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 214
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+Checking siso-mamba2-130m (1000 steps)
+  implementation m3scalar vs official_mixed_f64_inputs: PASS
+  implementation m3scalar vs full_f64_diagnostic: PASS
+  implementation m3avx2 vs official_mixed_f64_inputs: PASS
+  implementation m3avx2 vs full_f64_diagnostic: PASS
+  reference_precision_control torch_f32 vs official_mixed_f64_inputs: FAIL from step 503
+  reference_precision_control official_mixed_f64_inputs vs full_f64_diagnostic: PASS
+Checking siso-mamba2-2.7b (1000 steps)

@@ -1,0 +1,7 @@
+<home>/.config/matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /tmp/matplotlib-uydjsi2i because there was an issue with the default path (<home>/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+092822b7aadc3ea920d605a91a76def1d5957b73630dce10d49f9416263915ac results/predictions/mamba3_time-bonus.csv
+2026-11-27T23:07:23+0530
+<home>/.config/matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /tmp/matplotlib-ua0u3bpv because there was an issue with the default path (<home>/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+PASS complete fresh pipeline with archived measurement fixtures; real analysis, prediction and plotting; power profile restoration
