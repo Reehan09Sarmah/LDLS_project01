@@ -15,20 +15,21 @@
 
 \begin{frame}{What we built}
 \begin{itemize}
-\item \textbf{Mamba-3 changes the update:} trapezoidal discretization (uses the previous step's input), a rotary state (data-dependent angles rotate $B$ and $C$), and optional MIMO, which adds compute without growing the state.
-\item \textbf{Our kernel:} one decode step, SISO (rank 1) and MIMO (rank 4) in one code path, plain C++ and AVX2, OpenMP over heads, in place. Same state per head as Mamba-2 ($64 \times 128$ fp32).
-\item \textbf{Reference:} the official \texttt{mamba3\_siso\_step\_ref} and \texttt{mamba3\_MIMO\_step\_ref}, copied unchanged, run in float64.
+\item \textbf{Mamba-3 update.} Trapezoidal discretization uses the previous input, and data-dependent angles rotate $B$ and $C$. Optional MIMO adds compute without growing the main SSM state.
+\item \textbf{Our kernel.} One decode step in plain C++ and AVX2 for SISO (rank 1) and MIMO (rank 4). OpenMP splits heads, with states updated in place. The main SSM state is $64 \times 128$ fp32 values per head, as in Mamba-2.
+\item \textbf{Reference.} The unchanged official functions receive float64 inputs and cast the incoming SSM state to float32 at every step.
 \item \textbf{Prediction before measuring:} 5, 7 and 25 FLOPs per state element for Mamba-2, SISO and MIMO, all moving the same 8 bytes; time from this laptop's roofs.
 \item \textbf{Machine:} AMD Ryzen 7 4800H, 8 cores, AVX2; 32 GB/s from DRAM, 542 GFLOP/s FMA peak (4 cores).
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Correctness: 34 of 36 checks per kernel}
+\begin{frame}{Correctness across 1,000 decode steps}
 \begin{itemize}
-\item 1,000 decode steps, fresh inputs each step; output and all four states checked every step against float64 with the tolerance we pre-registered ($10^{-5} + 10^{-4}|b|$).
-\item 3 layer shapes, 12 edge cases per rank, same bytes at every thread count, no-AVX2 build.
-\item \textbf{Both failures are the no-decay case}, and the official reference run in fp32 fails it by the same amount: an fp32 limit.
-\item \textbf{The angle state must be float64:} it is a running sum over the sequence; in fp32 it drifted past the tolerance after about 650 steps. The official reference in fp32 fails every case this way.
+\item Fresh inputs each step. The output and four states are checked against the mixed-precision reference with the pre-registered tolerance ($10^{-5} + 10^{-4}|b|$).
+\item \textbf{28 of 30 independent reference cases pass} for each implementation. Two fallback checks and four self-checks also pass, giving 34 of 36 checks.
+\item The near-zero-decay case fails at both ranks. The float32-input diagnostic also exceeds the tolerance in both cases.
+\item A separate full-float64 diagnostic also fails the two near-zero-decay cases.
+\item The kernel keeps the running angle state in float64 because its float32 version drifted past the tolerance after about 650 steps.
 \end{itemize}
 \end{frame}
 
@@ -46,11 +47,11 @@ cache & 4 & 13.9 $\mu$s & 54.8 $\mu$s & 106 $\mu$s & 1.92 \\\bottomrule
 
 \begin{frame}{Answer}
 \begin{itemize}
-\item \textbf{In decode, MIMO is nearly free:} with every layer's state from DRAM and 4--8 cores, MIMO rank 4 costs \textbf{7--11\% more than SISO} for 3.6$\times$ the FLOPs, close to the 14\% we predicted. All three steps move 18--20 GB/s, the STREAM rate.
-\item \textbf{It is not free} on 1--2 cores (20--39\%) or with the state in cache (about 2$\times$): there the step is compute-bound.
-\item \textbf{Where SISO's time goes in cache:} tanh, cos and sin for 32 angles per head per step take 120 of SISO's 219 $\mu$s (1 thread). Without them MIMO costs 3.1$\times$ SISO, close to its FLOP ratio. fp32 versions were 1.5$\times$ faster but failed the tolerance at large step sizes.
-\item \textbf{Stretch goal done:} the step also runs as a ggml custom operator, bit-identical to the direct kernel over 1,000 steps and as fast ($\pm$4\% in cache, 5--9\% faster from DRAM).
-\item \textbf{Limits:} different laptop from the base project (roofs measured again); DRAM traffic inferred, not counted.
+\item \textbf{Large working set.} MIMO rank 4 took \textbf{7--11\% longer than SISO} on 4--8 physical cores, with 3.6$\times$ the estimated FLOPs. The roofline predicted 14\% more time. These timings are consistent with a bandwidth limit.
+\item MIMO took 20--39\% longer on 1--2 cores with the large working set and about twice as long when one layer's state was reused.
+\item \textbf{Angle math.} With a reused state and one core, tanh, cos and sin took 120 of SISO's 219 $\mu$s. Removing them raised the MIMO-to-SISO ratio to 3.1$\times$ in the timing probe.
+\item \textbf{ggml custom operator.} Bit-identical to the direct kernel over 1,000 steps. Timing was within $\pm$4\% in cache and 5--9\% faster with the large working set.
+\item \textbf{Scope.} These synthetic layer-step runs estimate bandwidth from modeled bytes and measured time. Full-model traffic remains unmeasured.
 \end{itemize}
 \end{frame}
 
