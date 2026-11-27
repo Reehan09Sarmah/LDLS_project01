@@ -1,11 +1,14 @@
 """Bonus stretch goal: the Mamba-3 step as a ggml custom operator (kernel/m3ggml.cpp) against our direct AVX2 kernel.
 Both run the same per-head code, so over 1,000 steps with fresh inputs every step, the output and all four states must be
-bit-identical at every step. The direct kernel itself matches the float64 reference (bench/check_mamba3.py).
-Writes results/raw/check_m3ggml.csv and exits 1 on any difference."""
+bit-identical at every step. The direct kernel has a separate reference comparison with documented near-zero-decay failures (bench/check_mamba3.py).
+Writes a new verification CSV and exits 1 on any difference."""
+import argparse
 import ctypes
 import csv
 import math
 import sys
+from pathlib import Path
+from datetime import datetime
 
 import numpy as np
 
@@ -60,6 +63,13 @@ def run(lib, case, steps):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--output", type=Path)
+    args = ap.parse_args()
+    out = args.output or root / "results/verification" / ("check_m3ggml-" + datetime.now().strftime("%Y%m%d-%H%M%S-%f") + ".csv")
+    if out.exists():
+        ap.error("output already exists")
+    out.parent.mkdir(parents=True, exist_ok=True)
     lib = bind(load("libssm.so"))
     lib.ssm_set_ftz(0)
     steps = check["steps"]
@@ -73,13 +83,12 @@ def main():
         rows.append(dict(c, steps=steps, first_diff_step=first, passed=int(first < 0)))
         print(f"rank {c['rank']} threads {c['threads']} heads {c['n_head']} groups {c['n_group']}: "
               f"{'bit-identical' if first < 0 else f'differs from step {first}'}", flush=True)
-    out = root / "results/raw/check_m3ggml.csv"
-    with open(out, "w", newline="") as f:
+    with open(out, "x", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
     bad = [r for r in rows if not r["passed"]]
-    print(f"{len(rows) - len(bad)} of {len(rows)} cases bit-identical over {steps} steps; written to {out.relative_to(root)}")
+    print(f"{len(rows) - len(bad)} of {len(rows)} cases bit-identical over {steps} steps; written to {out}")
     sys.exit(1 if bad else 0)
 
 
