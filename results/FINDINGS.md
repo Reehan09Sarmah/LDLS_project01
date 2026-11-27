@@ -16,6 +16,44 @@ The bonus asks for one Mamba-3 decode step on CPU, SISO and MIMO, checked agains
   - The official reference run in fp32 fails **every** case through the same drift (`k_state` ratio 1.7–3.6; its SISO `angle_state` ratio of 6e5 is an angle that fp32 and float64 wrap to opposite ends of [0, 2π)). So a straight fp32 port of the reference would not pass the pre-registered tolerance.
 - **Run 1** (kept as `results/raw/check_mamba3-run1.csv` and `results/logs/check_mamba3-run1.log`) also failed one more row: the plain C++ kernel at MIMO, dt = 3 (output ratio 1.09; AVX2 passed at 0.42). Its output dot product added 128 products in one serial sum. It now uses `fmaf` and 8 partial sums, like the AVX2 lanes and the base project's plain C++ row, and passes at 0.42 (B4).
 
+## F22. The answer: MIMO is nearly free when decode streams the state from DRAM, and about 2x slower in cache (23 Nov)
+
+- **Setup** (`results/raw/mamba3.csv`, summary `results/summary/mamba3.csv`, figure `figures/mamba3.png`): our Mamba-2 fused step, Mamba-3 SISO and Mamba-3 MIMO rank 4, all AVX2 and in place, at the 130m, 1.3b and 2.7b layer shapes (d_state 128, head_dim 64), so all three hold **the same state** (2 MiB per layer at 1.3b). Threads 1, 2, 4 and 8, one per physical core; one layer's state reused (cache) or all layers' states cycled (DRAM, as in decode); 100 warm-up and 1,000 timed steps; 3 repeats. 220 runs: every one of the 72 cells has a CV under 5% (largest 4.7%), so no spread reruns were needed. Three cells had a repeat run again for swap activity; one of them was flagged in all 3 attempts (B6).
+- **Work per step** (pre-registered, `results/predictions/mamba3_work.csv`): per state element Mamba-2 does 5 FLOPs, SISO 7 and MIMO rank 4 25, and all three read and write the same 8 bytes. MIMO's arithmetic intensity is 2.7 FLOP/byte against SISO's 0.85.
+
+| State | Threads | Mamba-2 (µs) | SISO (µs) | MIMO-4 (µs) | MIMO ÷ SISO (130m / 1.3b / 2.7b) | Predicted MIMO ÷ SISO |
+|---|---|---|---|---|---|---|
+| DRAM | 1 | 315 | 367 | 502 | 1.37 / 1.37 / 1.39 | 1.14 |
+| DRAM | 2 | 233 | 234 | 282 | 1.22 / 1.20 / 1.20 | 1.14 |
+| DRAM | 4 | 221 | 242 | 261 | **1.07 / 1.08 / 1.11** | 1.14 |
+| DRAM | 8 | 246 | 258 | 282 | 1.10 / 1.09 / 1.09 | 1.14 |
+| cache | 4 | 13.9 | 54.8 | 106 | 1.97 / 1.92 / 1.93 | 2.5–2.9 |
+
+(Times are per layer step at the 1.3b shape.)
+
+- **DRAM, 4 or more cores: MIMO costs 7–11% more than SISO.** The prediction, logged before any Mamba-3 timing (`results/predictions/mamba3_time-bonus.csv`), was 14%. Measured MIMO time is 0.98–1.00x its predicted time at 4 threads, and all three variants move 18.3–19.7 GB/s, the same as STREAM Triad here (19.3 GB/s). The step waits on memory, so MIMO's 3.6x FLOPs hide behind the state reads; what it adds is mostly its larger k and v states (rank 4) and its MIMO weights.
+- **DRAM, 1–2 cores: the extra compute starts to show** (1.37x on one core, 1.20x on two). On one core MIMO runs at 27 GFLOP/s, far below the 125 GFLOP/s FMA peak of a core, because of its per-head angle math and scalar work (F23); it takes 1.83x its memory-bound predicted time, so even from DRAM one core is compute-bound.
+- **Cache: MIMO is about 2x slower than SISO** (1.82–2.03x over all thread counts and shapes). With the state in cache, the step is limited by compute, so MIMO's extra FLOPs cost time. The measured ratio is below the predicted 2.5x because SISO also pays a fixed per-head cost that the prediction gave no time (F23).
+- **Answer to the bonus question:** on this laptop CPU, MIMO's extra compute comes at little cost in decode, where every layer's state comes from DRAM: 7–11% over SISO at 4–8 cores, close to the 14% we predicted from the roofline. It is not free on 1–2 cores (20–39%) or when the state fits in cache (about 2x), where the step is compute-bound.
+
+## F23. Where SISO's time goes in cache: the per-head angle math (23 Nov, after the data were seen)
+
+- **The puzzle:** in cache, SISO is 3.6–4.0x slower than our Mamba-2 step at 1–4 threads (54.8 against 13.9 µs at 4 threads, 1.3b), though it does only 7 FLOPs per element against 5, and it ran 4.4–7.8x its predicted time (all shapes and thread counts).
+- **Fixed cost per head:** timing SISO at head_dim 32, 64 and 128 (1 thread, 64 heads) gives about 120 µs per step that does not grow with head_dim, about 1.9 µs per head; the Mamba-2 step has none.
+- **Breakdown** (`scripts/mamba3_overhead.sh`, `results/raw/mamba3_overhead.csv`; the kernel rebuilt with parts of the per-head angle math removed, as timing probes only; 1 thread, 1.3b, cache, mean of 3, spread ≤ 5 µs):
+
+| Variant | SISO (µs) | MIMO-4 (µs) |
+|---|---|---|
+| full kernel | 219.2 | 422.7 |
+| without cos/sin | 135.8 | 343.5 |
+| without tanh | 160.2 | 362.7 |
+| without any angle math | 99.8 | 312.4 |
+| Mamba-2 fused step | 56.4 | |
+
+- **Reading:** the data-dependent rotation needs tanh, cos and sin for 32 angles per head per step, about 6,000 float64 transcendental calls per 1.3b step. They take ~120 µs of SISO's 219 and ~110 of MIMO's 423. Without them MIMO costs 3.1x SISO (312 against 100 µs), close to its 3.6x FLOPs, and SISO costs 1.8x the Mamba-2 step.
+- **Can they be made fp32?** We tried keeping the angle sum in float64 and computing tanh, cos and sin in fp32 after a float64 range reduction. It was 1.5x faster (145 against 219 µs) but failed the dt = 3 cases (SISO `angle_state` ratio 1.02 and `k_state` 1.77; MIMO state 6.3): at dt = 3 each step adds up to 9 rad, and fp32 tanh's relative error on that increment accumulates over 1,000 steps. So we kept the measured kernel, which passes. A faster version would need cos and sin in fp32 but tanh in float64 (about 40 µs saved), or a vectorised float64 tanh; we did not measure either.
+- **What this means for the answer:** the fixed angle cost is the same for SISO and MIMO, so it dilutes the cache ratio (2x measured, 3.1x without it). It hides in DRAM, where both are memory-bound.
+
 ## F24. The roofs of the Ryzen 7 4800H (23 Nov)
 
 - `results/raw/bonus-roof.csv`, `bonus-stream.csv`; summaries `results/summary/bonus_roof_read.csv`, `bonus_roof_fma.csv`, `bonus_stream.csv`. Same benchmarks and rules as the base project's `roof` and `stream` stages, at 1, 2, 4 and 8 threads, one per physical core.
@@ -41,6 +79,14 @@ The bonus asks for one Mamba-3 decode step on CPU, SISO and MIMO, checked agains
 
 Logged in `results/logs/preregistration.log` before the runs they affect: B1, B2, B7 and the ggml-operator timing (F25). Found or changed after data were seen: B3–B6, B8 and B9; none changes raw data.
 
+- **B1. A different machine.** The bonus ran on an AMD Ryzen 7 4800H, not the base project's i7-7700HQ. Its roofs were measured again (F24). The prediction's work counts were pre-registered on 23 Nov 14:14 from the base project's roofs (`mamba3_time.csv`, kept); its times were recomputed with this machine's roofs and logged at 16:41:31, after the roof and STREAM runs and before any Mamba-3 timing (`mamba3_time-bonus.csv`).
 - **B2. Pinning and health on AMD.** On this CPU, logical CPUs 0 and 1 are the two threads of one core, so `bench/run.py` now pins one thread per physical core from the CPU topology (the Intel laptop's pinning is unchanged). `bench/health.py` reads the k10temp sensor and the `ADP0` adapter. AMD has no thermal-throttle counters, so the `throttle` column is 0 by construction here. 8 threads means 8 physical cores here, not SMT.
+- **B3. The angle state is float64** (F21), changed during development after the fp32 version failed. It adds 256 bytes per head per step that the pre-registered work count does not include (under 0.4% at 1.3b).
+- **B4. The plain C++ row uses `fmaf` and 8 partial sums** after correctness run 1 (F21).
+- **B5. The `torch_f32` rows** (the official reference run in fp32) were added to the check after run 1, as a diagnostic. They replace no data.
 - **B6. Hygiene.** Steam, Discord, the browser, a phone-link agent and a download manager were closed, and `avahi-daemon` (about half a core of network discovery) was stopped for the timing runs. Every run carries the `load` flag (the 1-minute load average includes the previous run and the session that ran the measurements), which is recorded but never rerun, as in the base project. Three Mamba-3 runs and one roof run were repeated for swap activity. One cell (130m, DRAM, Mamba-2 step, 8 threads, repeat 0) was swap-flagged in all 3 attempts, so its last attempt is reported with the flag, as the base rules say.
 - **B7. A bug in our runner** wrote the bonus STREAM rows to `results/raw/triad.csv`; the file and its run logs were renamed to `bonus-stream` and the bonus canary rows were moved from `canary.csv` to `bonus-canary.csv`, all before any Mamba-3 timing (logged at 16:40). No measurement changed.
+- **B8. The overhead breakdown (F23)** was added after the data were seen. It uses throwaway rebuilds of the kernel and replaces no data.
+- **B9. Not done:**
+  - the perf profile and memory-controller counts of the base project (`bench/perfrun.py`): `perf` is not installed on this machine and the Ryzen has no `uncore_imc` counters, so the bonus DRAM traffic is inferred from the measured time and the counted bytes, not measured.
+  - The stretch goal is done (F25); the operator is not wired into a Mamba-3 model, since llama.cpp has no Mamba-3 architecture.

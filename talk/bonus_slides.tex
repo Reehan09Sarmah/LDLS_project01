@@ -1,0 +1,57 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{booktabs}
+\title{Bonus: a Mamba-3 decode step on CPU}
+\subtitle{Does MIMO's extra compute come at little cost?}
+\author{Pinaksh Kumar (MT25075) \and Reehan Sarmah (MT25036) \and Ishan Kumar (MT25069)}
+\date{CSE 589 Large Deep Learning Systems, Project 1 bonus}
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{What we built}
+\begin{itemize}
+\item \textbf{Mamba-3 changes the update:} trapezoidal discretization (uses the previous step's input), a rotary state (data-dependent angles rotate $B$ and $C$), and optional MIMO, which adds compute without growing the state.
+\item \textbf{Our kernel:} one decode step, SISO (rank 1) and MIMO (rank 4) in one code path, plain C++ and AVX2, OpenMP over heads, in place. Same state per head as Mamba-2 ($64 \times 128$ fp32).
+\item \textbf{Reference:} the official \texttt{mamba3\_siso\_step\_ref} and \texttt{mamba3\_MIMO\_step\_ref}, copied unchanged, run in float64.
+\item \textbf{Prediction before measuring:} 5, 7 and 25 FLOPs per state element for Mamba-2, SISO and MIMO, all moving the same 8 bytes; time from this laptop's roofs.
+\item \textbf{Machine:} AMD Ryzen 7 4800H, 8 cores, AVX2; 32 GB/s from DRAM, 542 GFLOP/s FMA peak (4 cores).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Correctness: 34 of 36 checks per kernel}
+\begin{itemize}
+\item 1,000 decode steps, fresh inputs each step; output and all four states checked every step against float64 with the tolerance we pre-registered ($10^{-5} + 10^{-4}|b|$).
+\item 3 layer shapes, 12 edge cases per rank, same bytes at every thread count, no-AVX2 build.
+\item \textbf{Both failures are the no-decay case}, and the official reference run in fp32 fails it by the same amount: an fp32 limit.
+\item \textbf{The angle state must be float64:} it is a running sum over the sequence; in fp32 it drifted past the tolerance after about 650 steps. The official reference in fp32 fails every case this way.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Results (1.3b shape)}
+\centering
+\includegraphics[width=\textwidth]{../figures/mamba3.pdf}\\[4pt]
+\small
+\begin{tabular}{llrrrr}\toprule
+State & Threads & Mamba-2 & SISO & MIMO-4 & MIMO $\div$ SISO \\\midrule
+DRAM & 4 & 221 $\mu$s & 242 $\mu$s & 261 $\mu$s & \textbf{1.08} (predicted 1.14) \\
+DRAM & 1 & 315 $\mu$s & 367 $\mu$s & 502 $\mu$s & 1.37 \\
+cache & 4 & 13.9 $\mu$s & 54.8 $\mu$s & 106 $\mu$s & 1.92 \\\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Answer}
+\begin{itemize}
+\item \textbf{In decode, MIMO is nearly free:} with every layer's state from DRAM and 4--8 cores, MIMO rank 4 costs \textbf{7--11\% more than SISO} for 3.6$\times$ the FLOPs, close to the 14\% we predicted. All three steps move 18--20 GB/s, the STREAM rate.
+\item \textbf{It is not free} on 1--2 cores (20--39\%) or with the state in cache (about 2$\times$): there the step is compute-bound.
+\item \textbf{Where SISO's time goes in cache:} tanh, cos and sin for 32 angles per head per step take 120 of SISO's 219 $\mu$s (1 thread). Without them MIMO costs 3.1$\times$ SISO, close to its FLOP ratio. fp32 versions were 1.5$\times$ faster but failed the tolerance at large step sizes.
+\item \textbf{Stretch goal done:} the step also runs as a ggml custom operator, bit-identical to the direct kernel over 1,000 steps and as fast ($\pm$4\% in cache, 5--9\% faster from DRAM).
+\item \textbf{Limits:} different laptop from the base project (roofs measured again); DRAM traffic inferred, not counted.
+\end{itemize}
+\end{frame}
+
+\end{document}
